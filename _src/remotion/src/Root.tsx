@@ -7,6 +7,8 @@ import { PhoneSplash } from "./PhoneSplash";
 import { fontCss } from "./theme";
 import { StageStill } from "./Stages";
 import { Still } from "remotion";
+import { COVER_END, Cover2, DealChapter, Escrow, ReferralChapter, NotesChapter, MarketStill, PaymentsStill, FLOW, ESC_END, REF_END, NT_END, FPS2 } from "./sd2/scenes";
+import { SdAccount, SdCover, SdDeal, SdReferral, SdStill, DURS, SD_FPS } from "./sd/clips";
 
 const PhoneStill: React.FC = () => (
   <AbsoluteFill>
@@ -35,6 +37,20 @@ export const RemotionRoot: React.FC = () => {
       <Still id="S3m" component={StageStill} width={393} height={852} defaultProps={{ stage: 3, kind: "m" as const }} />
       <Still id="S4d" component={StageStill} width={1366} height={800} defaultProps={{ stage: 4, kind: "d" as const }} />
       <Still id="S4m" component={StageStill} width={393} height={852} defaultProps={{ stage: 4, kind: "m" as const }} />
+      <Composition id="Sd2Cover" component={Cover2} durationInFrames={Math.round(COVER_END * FPS2)} fps={FPS2} width={1440} height={900} />
+      <Composition id="Sd2Deal" component={DealChapter} durationInFrames={Math.round(FLOW.end * FPS2)} fps={FPS2} width={2000} height={1196} />
+      <Composition id="Sd2Escrow" component={Escrow} durationInFrames={Math.round(ESC_END * FPS2)} fps={FPS2} width={2000} height={1196} />
+      <Composition id="Sd2Referral" component={ReferralChapter} durationInFrames={Math.round(REF_END * FPS2)} fps={FPS2} width={2000} height={1196} />
+      <Composition id="Sd2Notes" component={NotesChapter} durationInFrames={Math.round(NT_END * FPS2)} fps={FPS2} width={2000} height={1196} />
+      <Still id="Sd2Market" component={MarketStill} width={2000} height={1196} />
+      <Still id="Sd2Payments" component={PaymentsStill} width={2000} height={1196} />
+      <Composition id="SdCover" component={SdCover} durationInFrames={Math.round(DURS.deal * SD_FPS)} fps={SD_FPS} width={1440} height={900} />
+      <Composition id="SdDeal" component={SdDeal} durationInFrames={Math.round(DURS.deal * SD_FPS)} fps={SD_FPS} width={2000} height={1196} />
+      <Composition id="SdReferral" component={SdReferral} durationInFrames={Math.round(DURS.ref * SD_FPS)} fps={SD_FPS} width={2000} height={1196} />
+      <Composition id="SdAccount" component={SdAccount} durationInFrames={Math.round(DURS.acc * SD_FPS)} fps={SD_FPS} width={2000} height={1196} />
+      {["confirm", "status0", "status3", "sent", "ref1", "ref2", "pay0", "pay1", "notif"].map((w) => (
+        <Still key={w} id={`sd-${w}`} component={SdStill} width={750} height={2400} defaultProps={{ which: w }} />
+      ))}
       <Composition id="PhoneStill" component={PhoneStill} durationInFrames={1} fps={FPS} width={824} height={1460} />
     </>
   );
