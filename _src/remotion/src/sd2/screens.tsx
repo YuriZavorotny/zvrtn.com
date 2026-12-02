@@ -1,6 +1,7 @@
 import React from "react";
 import { F, T } from "./theme";
-import { AppBar, Av, Badge, BellBtn, Btn, Card, Chip, Coin, Ic, P, Stars, StatusBar, TabBar } from "./ui";
+import { MF } from "./theme";
+import { AppBar, Av, Badge, BellBtn, Btn, Card, Chip, Coin, Ic, P, Stars, TabBar } from "./ui";
 
 export const W = 375;
 export const H = 812;
@@ -19,7 +20,7 @@ export const OFFERS: Offer[] = [
 ];
 export const CARD_Y = (i: number) => 255 + i * 152;
 export const OfferCard: React.FC<{ o: Offer; hl?: number; press?: number }> = ({ o, hl = 0, press = 0 }) => (
-  <Card p={14} style={{ height: 140, boxSizing: "border-box", boxShadow: hl ? `0 0 0 2px rgba(107,78,255,${hl}), 0 10px 28px rgba(107,78,255,${0.18 * hl})` : undefined }}>
+  <Card p={14} style={{ height: 140, boxSizing: "border-box", boxShadow: hl ? `0 0 0 2px rgba(38,128,235,${hl}), 0 10px 28px rgba(38,128,235,${0.18 * hl})` : undefined }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <Av src={o.av} s={34} ok />
       <div style={{ flex: 1 }}>
@@ -32,7 +33,7 @@ export const OfferCard: React.FC<{ o: Offer; hl?: number; press?: number }> = ({
     </div>
     <div style={{ display: "flex", alignItems: "flex-end", marginTop: 12 }}>
       <div style={{ flex: 1 }}>
-        <div style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.02em" }}>
+        <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 21, letterSpacing: "-0.02em" }}>
           {o.price} <span style={{ fontSize: 12, color: T.mute, fontWeight: 700 }}>USD</span>
         </div>
         <div style={{ fontSize: 11.5, color: T.mute, fontWeight: 600, marginTop: 2 }}>Limit {o.lim} USD</div>
@@ -52,7 +53,7 @@ export const OfferCard: React.FC<{ o: Offer; hl?: number; press?: number }> = ({
 );
 
 /* ---------------- BTC/USD chart card (cover only); det 0..3 adds layers of detail ---------------- */
-const CANDLES = (() => {
+export const CANDLES = (() => {
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
   const out: { o: number; c: number; h: number; l: number; v: number }[] = [];
@@ -90,16 +91,16 @@ export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w =
     <div style={{ background: "#fff", borderRadius: 20, padding: "12px 14px 10px", boxShadow: "0 1px 2px rgba(22,20,46,.04), 0 6px 18px rgba(22,20,46,.05)", width: w, boxSizing: "border-box", position: "relative" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <Coin k="btc" s={22} />
-        <div style={{ fontWeight: 800, fontSize: 13.5 }}>BTC / USD</div>
+        <div style={{ fontWeight: 700, fontSize: 13.5 }}>BTC / USD</div>
         <div style={{ flex: 1 }} />
         <div style={{ display: "flex", gap: 3, opacity: L3, scale: `${0.8 + 0.2 * L3}` }}>
           {["1H", "1D", "1W"].map((x, i) => (
-            <div key={x} style={{ padding: "2px 6px", borderRadius: 6, fontSize: 9.5, fontWeight: 800, background: i === 1 ? T.ink : "transparent", color: i === 1 ? "#fff" : T.mute }}>{x}</div>
+            <div key={x} style={{ padding: "2px 6px", borderRadius: 6, fontSize: 9.5, fontWeight: 700, background: i === 1 ? T.ink : "transparent", color: i === 1 ? "#fff" : T.mute }}>{x}</div>
           ))}
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 4 }}>
-        <div style={{ fontWeight: 800, fontSize: 20, letterSpacing: "-0.02em" }}>10,366.18</div>
+        <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 20, letterSpacing: "-0.02em" }}>10,366.18</div>
         <div style={{ opacity: L1, scale: `${0.7 + 0.3 * L1}`, transformOrigin: "0 50%" }}>
           <Badge tone="green">+2.41%</Badge>
         </div>
@@ -123,21 +124,21 @@ export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w =
               </g>
             );
           })}
-          <path d={ma.map((v, i) => `${i ? "L" : "M"}${(i * cw + cw / 2).toFixed(1)} ${y(v).toFixed(1)}`).join(" ")} stroke={T.violet} strokeWidth="1.4" fill="none" opacity={L2} strokeDasharray={`${400 * L2} 400`} />
+          <path d={ma.map((v, i) => `${i ? "L" : "M"}${(i * cw + cw / 2).toFixed(1)} ${y(v).toFixed(1)}`).join(" ")} stroke="#2f6bff" strokeWidth="1.6" fill="none" opacity={L2} strokeDasharray={`${400 * L2} 400`} />
           <line x1="0" x2={w - 28} y1={y(last.c)} y2={y(last.c)} stroke={T.green} strokeWidth="0.8" strokeDasharray="3 2" opacity={L1} />
           <line x1={(CANDLES.length - 4) * cw + cw / 2} x2={(CANDLES.length - 4) * cw + cw / 2} y1="0" y2={ch} stroke={T.ink} strokeWidth="0.6" strokeDasharray="2 2" opacity={L1 * 0.6} />
           <circle cx={(CANDLES.length - 4) * cw + cw / 2} cy={y(CANDLES[CANDLES.length - 4].c)} r={3 * L1} fill={T.ink} stroke="#fff" strokeWidth="1.2" />
         </svg>
-        <div style={{ position: "absolute", right: -6, top: y(last.c) - 9, padding: "2px 5px", borderRadius: 5, background: T.green, color: "#fff", fontSize: 8.5, fontWeight: 800, opacity: L1, scale: `${0.6 + 0.4 * L1}` }}>10,366</div>
-        <div style={{ position: "absolute", left: hiI * cw - 14, top: y(CANDLES[hiI].h) - 14, fontSize: 8, fontWeight: 800, color: T.mute, opacity: L3 }}>H 10,412</div>
-        <div style={{ position: "absolute", left: loI * cw - 4, top: y(CANDLES[loI].l) + 2, fontSize: 8, fontWeight: 800, color: T.mute, opacity: L3 }}>L 9,402</div>
+        <div style={{ position: "absolute", right: -6, top: y(last.c) - 9, padding: "2px 5px", borderRadius: 5, background: T.green, color: "#fff", fontSize: 8.5, fontWeight: 700, opacity: L1, scale: `${0.6 + 0.4 * L1}` }}>10,366</div>
+        <div style={{ position: "absolute", left: hiI * cw - 14, top: y(CANDLES[hiI].h) - 14, fontSize: 8, fontWeight: 700, color: T.mute, opacity: L3 }}>H 10,412</div>
+        <div style={{ position: "absolute", left: loI * cw - 4, top: y(CANDLES[loI].l) + 2, fontSize: 8, fontWeight: 700, color: T.mute, opacity: L3 }}>L 9,402</div>
         <div style={{ position: "absolute", left: (CANDLES.length - 4) * cw - 64, top: 4, padding: "4px 7px", borderRadius: 7, background: T.ink, color: "#fff", fontSize: 8.5, fontWeight: 700, lineHeight: "12px", opacity: L1, scale: `${0.7 + 0.3 * L1}`, transformOrigin: "100% 0" }}>
           O 10,201 · C 10,288
           <br />
           27 Jan, 14:00
         </div>
-        <div style={{ position: "absolute", left: 0, top: 0, display: "flex", gap: 6, fontSize: 8.5, fontWeight: 800, opacity: L2 }}>
-          <span style={{ color: T.violet }}>MA 7</span>
+        <div style={{ position: "absolute", left: 0, top: 0, display: "flex", gap: 6, fontSize: 8.5, fontWeight: 700, opacity: L2 }}>
+          <span style={{ color: "#2f6bff" }}>MA 7</span>
           <span style={{ color: T.green }}>Last</span>
         </div>
       </div>
@@ -147,8 +148,7 @@ export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w =
 export const CHART_DY = 222;
 export const Market: React.FC<{ hl?: number; press?: number; scroll?: number; chart?: number }> = ({ hl = 0, press = 0, scroll = 0, chart }) => (
   <Scr>
-    <StatusBar />
-    <AppBar logo title="StreamDesk" right={<BellBtn />} />
+        <AppBar logo right={<BellBtn />} />
     <div style={{ translate: `0 ${-scroll}px` }}>
       {chart !== undefined && (
         <div style={{ margin: "8px 18px 0", height: 214 }}>
@@ -156,7 +156,7 @@ export const Market: React.FC<{ hl?: number; press?: number; scroll?: number; ch
         </div>
       )}
       <div style={{ margin: "8px 18px 0", height: 44, borderRadius: 14, background: "#e9e7f6", padding: 4, display: "flex", boxSizing: "border-box" }}>
-        <div style={{ flex: 1, borderRadius: 11, background: "#fff", boxShadow: "0 2px 6px rgba(22,20,46,.08)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, color: T.green }}>Buy</div>
+        <div style={{ flex: 1, borderRadius: 11, background: "#fff", boxShadow: "0 2px 6px rgba(22,20,46,.08)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: T.green }}>Buy</div>
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: T.mute }}>Sell</div>
       </div>
       <div style={{ display: "flex", gap: 7, margin: "12px 18px 0" }}>
@@ -202,8 +202,7 @@ export const Order: React.FC<{ press?: number; typed?: number }> = ({ press = 0,
   const btc = ((240 * typed) / 10366.18).toFixed(8);
   return (
     <Scr>
-      <StatusBar />
-      <AppBar back title="Buy BTC" />
+            <AppBar back title="Buy BTC" />
       <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
         <Card p={14}>
           <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
@@ -221,7 +220,7 @@ export const Order: React.FC<{ press?: number; typed?: number }> = ({ press = 0,
           <div style={{ padding: "14px 16px" }}>
             <Lbl>You pay</Lbl>
             <div style={{ display: "flex", alignItems: "center", marginTop: 6 }}>
-              <div style={{ flex: 1, fontWeight: 800, fontSize: 28, letterSpacing: "-0.02em" }}>{usd}</div>
+              <div style={{ flex: 1, fontFamily: MF, fontWeight: 500, fontSize: 28, letterSpacing: "-0.02em" }}>{usd}</div>
               <Chip>
                 <Coin k="usd" s={18} /> USD
               </Chip>
@@ -235,7 +234,7 @@ export const Order: React.FC<{ press?: number; typed?: number }> = ({ press = 0,
           <div style={{ padding: "16px 16px 14px" }}>
             <Lbl>You receive</Lbl>
             <div style={{ display: "flex", alignItems: "center", marginTop: 6 }}>
-              <div style={{ flex: 1, fontWeight: 800, fontSize: 28, letterSpacing: "-0.02em" }}>{btc}</div>
+              <div style={{ flex: 1, fontFamily: MF, fontWeight: 500, fontSize: 28, letterSpacing: "-0.02em" }}>{btc}</div>
               <Chip>
                 <Coin k="btc" s={18} /> BTC
               </Chip>
@@ -245,7 +244,7 @@ export const Order: React.FC<{ press?: number; typed?: number }> = ({ press = 0,
         </Card>
         <Card p={14}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 36, height: 36, borderRadius: 11, background: "#e8eefb", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontStyle: "italic", color: "#1e3f8f" }}>P</div>
+            <div style={{ width: 36, height: 36, borderRadius: 11, background: "#e8eefb", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontStyle: "italic", color: "#1e3f8f" }}>P</div>
             <div style={{ flex: 1 }}>
               <Lbl>Payment method</Lbl>
               <div style={{ fontWeight: 700, fontSize: 14.5 }}>PayPal</div>
@@ -253,12 +252,12 @@ export const Order: React.FC<{ press?: number; typed?: number }> = ({ press = 0,
             <Ic d={P.chevR} s={18} c={T.faint} />
           </div>
         </Card>
-        <div style={{ borderRadius: 20, padding: 14, background: "linear-gradient(135deg, #efebff 0%, #e6f8ee 100%)", display: "flex", gap: 12 }}>
+        <div style={{ borderRadius: 20, padding: 14, background: "linear-gradient(135deg, #e7f0fd 0%, #e6f8ee 100%)", display: "flex", gap: 12 }}>
           <div style={{ width: 36, height: 36, borderRadius: 11, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Ic d={P.shield} s={20} c={T.violet} w={2} />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 800, fontSize: 13.5 }}>Protected by a smart contract</div>
+            <div style={{ fontWeight: 700, fontSize: 13.5 }}>Protected by a smart contract</div>
             <div style={{ fontSize: 12, lineHeight: "17px", color: T.ink2, fontWeight: 500, marginTop: 3 }}>The seller’s BTC is locked until your payment arrives. If you don’t pay in 15 min, it goes back to the seller.</div>
           </div>
         </div>
@@ -284,8 +283,7 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
   const accent = { violet: T.violet, amber: T.amber, green: T.green }[s.tone];
   return (
     <Scr>
-      <StatusBar />
-      <AppBar back title="Order #48213" right={<Badge tone={s.tone === "violet" ? "violet" : s.tone}>{s.b}</Badge>} />
+            <AppBar back title="Order #48213" right={<Badge tone={s.tone === "violet" ? "violet" : s.tone}>{s.b}</Badge>} />
       <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
         <Card p={16}>
           <div style={{ position: "relative", height: 26, margin: "4px 8px 0" }}>
@@ -294,7 +292,7 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
             {STEPS.map((x, i) => {
               const done = prog >= i;
               return (
-                <div key={x} style={{ position: "absolute", left: `calc(10px + (100% - 20px) * ${i / 3})`, top: 0, translate: "-50% 0", width: 26, height: 26, borderRadius: "50%", background: done ? (i === 3 ? T.green : T.violet) : "#fff", boxShadow: done ? "0 3px 8px rgba(107,78,255,.35)" : `inset 0 0 0 2px ${T.line}`, display: "flex", alignItems: "center", justifyContent: "center", scale: `${done && prog - i < 0.25 ? 1 + (0.25 - (prog - i)) * 1.2 : 1}` }}>
+                <div key={x} style={{ position: "absolute", left: `calc(10px + (100% - 20px) * ${i / 3})`, top: 0, translate: "-50% 0", width: 26, height: 26, borderRadius: "50%", background: done ? (i === 3 ? T.green : T.violet) : "#fff", boxShadow: done ? "0 3px 8px rgba(38,128,235,.35)" : `inset 0 0 0 2px ${T.line}`, display: "flex", alignItems: "center", justifyContent: "center", scale: `${done && prog - i < 0.25 ? 1 + (0.25 - (prog - i)) * 1.2 : 1}` }}>
                   {done ? <Ic d={P.check} s={13} c="#fff" w={3.2} /> : <div style={{ width: 6, height: 6, borderRadius: 3, background: T.faint }} />}
                 </div>
               );
@@ -312,7 +310,7 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
               <Ic d={st === 0 ? P.lock : st === 1 ? P.card : st === 2 ? P.clock : P.check} s={21} c={accent} w={2.2} />
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 800, fontSize: 16.5 }}>{s.t}</div>
+              <div style={{ fontWeight: 700, fontSize: 16.5 }}>{s.t}</div>
               <div style={{ fontSize: 12.5, lineHeight: "18px", color: T.ink2, fontWeight: 500, marginTop: 4 }}>{s.s}</div>
             </div>
           </div>
@@ -357,8 +355,7 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
 /* ---------------- Done ---------------- */
 export const Done: React.FC<{ pop?: number; press?: number }> = ({ pop = 1, press = 0 }) => (
   <Scr bg="linear-gradient(180deg, #e9fbf2 0%, #f5f4ff 46%)">
-    <StatusBar />
-    <AppBar title="" right={<div style={{ width: 36, height: 36, borderRadius: 12, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}><Ic d={P.x} s={18} w={2.2} /></div>} />
+        <AppBar title="Done" right={<Ic d={P.x} s={22} c="#fff" w={2.2} />} />
     <div style={{ textAlign: "center", padding: "26px 18px 0" }}>
       <div style={{ position: "relative", width: 116, height: 116, margin: "0 auto", scale: `${0.4 + 0.6 * pop}`, opacity: Math.min(1, pop * 2) }}>
         <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: T.green, boxShadow: "0 18px 40px rgba(18,183,106,.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -369,7 +366,7 @@ export const Done: React.FC<{ pop?: number; press?: number }> = ({ pop = 1, pres
         </div>
       </div>
       <div style={{ fontWeight: 600, fontSize: 14, color: T.mute, marginTop: 24 }}>You received</div>
-      <div style={{ fontWeight: 800, fontSize: 32, letterSpacing: "-0.03em", marginTop: 4 }}>0.02315213 BTC</div>
+      <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 32, letterSpacing: "-0.03em", marginTop: 4 }}>0.02315213 BTC</div>
       <div style={{ fontWeight: 600, fontSize: 13, color: T.mute, marginTop: 4 }}>for 240.00 USD via PayPal</div>
     </div>
     <div style={{ padding: "26px 18px 0" }}>
@@ -420,13 +417,12 @@ export const Referral: React.FC<{ draw?: number; count?: number; level?: number 
   const list = level < 0.5 ? L1 : L2;
   return (
     <Scr>
-      <StatusBar />
-      <AppBar title="Referral program" right={<BellBtn n={0} />} />
+            <AppBar title="Referral program" right={<BellBtn n={0} />} />
       <div style={{ padding: "8px 18px 0" }}>
-        <div style={{ borderRadius: 24, padding: 18, height: 200, boxSizing: "border-box", background: "linear-gradient(140deg, #7d63ff 0%, #5a3cf0 60%, #4428d6 100%)", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(90,60,240,.35)" }}>
+        <div style={{ borderRadius: 24, padding: 18, height: 200, boxSizing: "border-box", background: "linear-gradient(140deg, #2a4a9e 0%, #1a2f6e 60%, #102257 100%)", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(16,34,87,.35)" }}>
           <div style={{ position: "absolute", right: -40, top: -50, width: 180, height: 180, borderRadius: "50%", background: "rgba(255,255,255,.08)" }} />
           <div style={{ fontWeight: 600, fontSize: 12.5, opacity: 0.8 }}>Earned in December</div>
-          <div style={{ fontWeight: 800, fontSize: 34, letterSpacing: "-0.03em", marginTop: 2 }}>${(990.99 * count).toFixed(2)}</div>
+          <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 34, letterSpacing: "-0.03em", marginTop: 2 }}>${(990.99 * count).toFixed(2)}</div>
           <div style={{ fontWeight: 700, fontSize: 13, opacity: 0.85 }}>{(9.9 * count).toFixed(1)} STM</div>
           <svg width="290" height="60" viewBox="0 0 290 60" style={{ position: "absolute", left: 18, bottom: 40 }}>
             <path d={d} stroke="#c8f5dc" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -444,7 +440,7 @@ export const Referral: React.FC<{ draw?: number; count?: number; level?: number 
             ["56.23", "STM total"],
           ].map(([v, l]) => (
             <Card key={l} p={12} style={{ flex: 1 }}>
-              <div style={{ fontWeight: 800, fontSize: 18 }}>{v}</div>
+              <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 18 }}>{v}</div>
               <div style={{ fontSize: 11, color: T.mute, fontWeight: 600 }}>{l}</div>
             </Card>
           ))}
@@ -462,7 +458,7 @@ export const Referral: React.FC<{ draw?: number; count?: number; level?: number 
                 <div style={{ fontSize: 11, color: T.mute, fontWeight: 600 }}>{r.sub ? `${r.sub} invited` : "No invites yet"}</div>
               </div>
               <div style={{ textAlign: "right" }}>
-                <div style={{ fontWeight: 800, fontSize: 13.5 }}>{r.usd}</div>
+                <div style={{ fontWeight: 700, fontSize: 13.5 }}>{r.usd}</div>
                 <div style={{ fontSize: 11, color: T.violet, fontWeight: 700 }}>{r.stm}</div>
               </div>
             </div>
@@ -477,20 +473,19 @@ export const Referral: React.FC<{ draw?: number; count?: number; level?: number 
 /* ---------------- Payment details ---------------- */
 export const Payments: React.FC<{ verified?: boolean }> = ({ verified = true }) => (
   <Scr>
-    <StatusBar />
-    <AppBar back title="Payment details" />
+        <AppBar back title="Payment details" />
     <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ borderRadius: 20, padding: 14, background: verified ? "linear-gradient(135deg,#e6f8ee,#f1fbf6)" : "linear-gradient(135deg,#fff4e0,#fffaf0)", display: "flex", gap: 12, alignItems: "center" }}>
         <div style={{ width: 40, height: 40, borderRadius: 12, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Ic d={P.idcard} s={21} c={verified ? T.green : T.amber} w={1.9} />
         </div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 800, fontSize: 14 }}>{verified ? "Identity verified" : "Verify your identity"}</div>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>{verified ? "Identity verified" : "Verify your identity"}</div>
           <div style={{ fontSize: 12, color: T.ink2, fontWeight: 500 }}>{verified ? "Bank cards and higher limits are on" : "Needed for bank cards and limits over $1,000"}</div>
         </div>
         {!verified && <Ic d={P.chevR} s={18} c={T.amber} w={2.2} />}
       </div>
-      <div style={{ fontWeight: 800, fontSize: 15, margin: "6px 2px 0" }}>Crypto addresses</div>
+      <div style={{ fontWeight: 700, fontSize: 15, margin: "6px 2px 0" }}>Crypto addresses</div>
       <Card p={0}>
         {[
           ["btc", "Bitcoin", "1Cu2AAoSv8LPY…jAvZyAA"],
@@ -507,14 +502,14 @@ export const Payments: React.FC<{ verified?: boolean }> = ({ verified = true }) 
           </div>
         ))}
       </Card>
-      <div style={{ fontWeight: 800, fontSize: 15, margin: "6px 2px 0" }}>Payment methods</div>
+      <div style={{ fontWeight: 700, fontSize: 15, margin: "6px 2px 0" }}>Payment methods</div>
       <Card p={0}>
         {[
           ["P", "PayPal", "y.parker@mail.com", "#e8eefb", "#1e3f8f"],
           ["card", "Bank card", verified ? "Visa •••• 4417" : "Verify identity to add", "#fff4e0", "#c26b00"],
         ].map(([ic, n, a, bg, c], i) => (
           <div key={n} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
-            <div style={{ width: 34, height: 34, borderRadius: 11, background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontStyle: "italic", color: c }}>{ic === "card" ? <Ic d={P.card} s={18} c={c} /> : ic}</div>
+            <div style={{ width: 34, height: 34, borderRadius: 11, background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontStyle: "italic", color: c }}>{ic === "card" ? <Ic d={P.card} s={18} c={c} /> : ic}</div>
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 700, fontSize: 14 }}>{n}</div>
               <div style={{ fontSize: 11.5, color: !verified && i === 1 ? T.amber : T.mute, fontWeight: 600 }}>{a}</div>
@@ -551,7 +546,7 @@ export const NoteCard: React.FC<{ n: Note; w?: number }> = ({ n, w = 340 }) => (
     )}
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <div style={{ fontWeight: 800, fontSize: 14, color: T.ink, flex: 1 }}>{n.t}</div>
+        <div style={{ fontWeight: 700, fontSize: 14, color: T.ink, flex: 1 }}>{n.t}</div>
         <div style={{ fontSize: 11, color: T.faint, fontWeight: 700 }}>{n.when}</div>
       </div>
       <div style={{ fontSize: 12.5, color: T.ink2, fontWeight: 500, marginTop: 2 }}>{n.s}</div>

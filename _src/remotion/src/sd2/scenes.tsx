@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, T, fontCss2 } from "./theme";
+import { MF } from "./theme";
 import { Av, Coin, Ic, Mark, P as Pth } from "./ui";
 import { CHART_DY, Deal, Done, H, Market, NOTES, NoteCard, OFFERS, OfferCard, Order, Payments, Referral, W } from "./screens";
 import { Coins3D, CoinSpec } from "./three";
@@ -22,14 +23,18 @@ export const Device: React.FC<{ k: number; children: React.ReactNode; taps?: { x
   const b = 11;
   return (
     <div style={{ width: (W + 2 * b) * k, height: (H + 2 * b) * k, position: "relative", transformStyle: "preserve-3d" }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: 60 * k, background: "linear-gradient(145deg,#2a2638 0%,#0f0d17 45%,#1d1a28 100%)", boxShadow: `0 ${50 * k}px ${110 * k}px rgba(40,24,120,.28), 0 ${14 * k}px ${30 * k}px rgba(22,20,46,.22), inset 0 0 0 ${1.5 * k}px rgba(255,255,255,.18), 0 0 0 ${1 * k}px rgba(255,255,255,.06)` }} />
-      <div style={{ position: "absolute", left: b * k, top: b * k, width: W * k, height: H * k, borderRadius: 50 * k, overflow: "hidden", background: "#fff" }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 54 * k, background: "linear-gradient(145deg,#2a2638 0%,#0f0d17 45%,#1d1a28 100%)", boxShadow: `0 ${50 * k}px ${110 * k}px rgba(40,24,120,.28), 0 ${14 * k}px ${30 * k}px rgba(22,20,46,.22), inset 0 0 0 ${1.5 * k}px rgba(255,255,255,.18), 0 0 0 ${1 * k}px rgba(255,255,255,.06)` }} />
+      <div style={{ position: "absolute", left: b * k, top: b * k, width: W * k, height: H * k, borderRadius: 42 * k, overflow: "hidden", background: "#fff" }}>
         <div style={{ width: W, height: H, transformOrigin: "0 0", scale: `${k}`, position: "relative" }}>
           {children}
-          <div style={{ position: "absolute", left: "50%", top: 11, width: 122, height: 35, borderRadius: 18, background: "#0b0a10", translate: "-50% 0" }} />
+          <svg width="210" height="31" viewBox="0 0 210 31" style={{ position: "absolute", left: "50%", top: 0, translate: "-50% 0" }}>
+            <path d="M0 0 H210 C203 0 201 3 201 8 C201 21 193 30 180 30 H30 C17 30 9 21 9 8 C9 3 7 0 0 0 Z" fill="#0b0a10" />
+            <circle cx="150" cy="14" r="4.2" fill="#1b1a2a" />
+            <rect x="83" y="10" width="44" height="5" rx="2.5" fill="#1b1a2a" />
+          </svg>
           {taps.map((p, i) =>
             p.q >= 0 && p.q <= 1 ? (
-              <div key={i} style={{ position: "absolute", left: p.x - (14 + p.q * 26), top: p.y - (14 + p.q * 26), width: 2 * (14 + p.q * 26), height: 2 * (14 + p.q * 26), borderRadius: "50%", background: `rgba(107,78,255,${0.22 * (1 - p.q)})`, border: `2px solid rgba(107,78,255,${0.45 * (1 - p.q)})` }} />
+              <div key={i} style={{ position: "absolute", left: p.x - (14 + p.q * 26), top: p.y - (14 + p.q * 26), width: 2 * (14 + p.q * 26), height: 2 * (14 + p.q * 26), borderRadius: "50%", background: `rgba(38,128,235,${0.22 * (1 - p.q)})`, border: `2px solid rgba(38,128,235,${0.45 * (1 - p.q)})` }} />
             ) : null,
           )}
         </div>
@@ -97,7 +102,7 @@ const Dark: React.FC = () => (
   <>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 75% at 50% 42%, #24203a 0%, #121019 55%, #08070c 100%)" }} />
     <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.09) 1.3px, transparent 1.4px)", backgroundSize: "34px 34px", maskImage: "radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 80%)" }} />
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 55%, rgba(107,78,255,.35) 0%, rgba(107,78,255,0) 38%)" }} />
+    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 55%, rgba(38,128,235,.35) 0%, rgba(38,128,235,0) 38%)" }} />
   </>
 );
 export const COVER = { intro: 5.6, out: 1.7 };
@@ -189,7 +194,7 @@ export const DealChapter: React.FC = () => {
                 <Ic d={c.icon} s={36} c={c.c} w={2.2} />
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: 38, color: T.ink, letterSpacing: "-0.02em" }}>{c.t}</div>
+                <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 38, color: T.ink, letterSpacing: "-0.02em" }}>{c.t}</div>
                 <div style={{ fontWeight: 500, fontSize: 25, lineHeight: "36px", color: T.ink2, marginTop: 8 }}>{c.s}</div>
               </div>
             </div>
@@ -199,7 +204,7 @@ export const DealChapter: React.FC = () => {
       <div style={{ position: "absolute", left: 1090, top: 330, display: "flex", gap: 12 }}>
         {CALL.map((c, i) => {
           const on = t >= c.from && t < c.to;
-          return <div key={i} style={{ width: on ? 54 : 14, height: 14, borderRadius: 7, background: on ? T.violet : "#cfc7f5" }} />;
+          return <div key={i} style={{ width: on ? 54 : 14, height: 14, borderRadius: 7, background: on ? T.violet : "#c3cde8" }} />;
         })}
       </div>
     </AbsoluteFill>
@@ -224,12 +229,12 @@ const Party: React.FC<{ av: string; role: string; name: string; note?: React.Rea
       <Av src={av} s={110} ok />
     </div>
     <div style={{ fontWeight: 700, fontSize: 24, color: T.mute, marginTop: 20 }}>{role}</div>
-    <div style={{ fontWeight: 800, fontSize: 36, color: T.ink, marginTop: 2 }}>{name}</div>
+    <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 36, color: T.ink, marginTop: 2 }}>{name}</div>
     <div style={{ height: 52, marginTop: 16, display: "flex", justifyContent: "center", alignItems: "center" }}>{note}</div>
   </div>
 );
 const Pill: React.FC<{ c: string; bg: string; children: React.ReactNode; o: number }> = ({ c, bg, children, o }) => (
-  <div style={{ opacity: o, scale: `${0.8 + 0.2 * o}`, padding: "10px 20px", borderRadius: 16, background: bg, color: c, fontWeight: 800, fontSize: 24, display: "flex", alignItems: "center", gap: 10 }}>{children}</div>
+  <div style={{ opacity: o, scale: `${0.8 + 0.2 * o}`, padding: "10px 20px", borderRadius: 16, background: bg, color: c, fontFamily: MF, fontWeight: 500, fontSize: 24, display: "flex", alignItems: "center", gap: 10 }}>{children}</div>
 );
 export const Escrow: React.FC = () => {
   const t = useT();
@@ -259,11 +264,11 @@ export const Escrow: React.FC = () => {
       <Party x={bx} av="wendy" role="Buyer" name="Wendy" note={<Pill c={T.violet} bg={T.violetSoft} o={ramp(t, ESC.relB - 0.1, ESC.relB + 0.3)}>+0.02315213 BTC</Pill>} />
       <div style={{ position: "absolute", left: cx - 200, top: 330, width: 400, textAlign: "center" }}>
         <div style={{ position: "relative", width: 260, height: 290, margin: "0 auto" }}>
-          <svg width="260" height="290" viewBox="0 0 260 290" style={{ position: "absolute", inset: 0, filter: "drop-shadow(0 30px 50px rgba(90,60,240,.35))" }}>
+          <svg width="260" height="290" viewBox="0 0 260 290" style={{ position: "absolute", inset: 0, filter: "drop-shadow(0 30px 50px rgba(16,34,87,.35))" }}>
             <defs>
               <linearGradient id="hx" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#8a72ff" />
-                <stop offset="1" stopColor="#4a2fe0" />
+                <stop offset="0" stopColor="#3a5bb5" />
+                <stop offset="1" stopColor="#102257" />
               </linearGradient>
             </defs>
             <path d="M130 8 L246 75 L246 215 L130 282 L14 215 L14 75 Z" fill="url(#hx)" />
@@ -274,7 +279,7 @@ export const Escrow: React.FC = () => {
             <Ic d={locked ? Pth.lock : "M7 11V8a5 5 0 0 1 9.6-1.9M5.5 11h13v9.5h-13z"} s={52} c={locked ? T.violet : T.faint} w={2.4} />
           </div>
         </div>
-        <div style={{ fontWeight: 800, fontSize: 36, color: "#fff", marginTop: 26 }}>Smart contract</div>
+        <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 36, color: "#fff", marginTop: 26 }}>Smart contract</div>
         <div style={{ fontWeight: 600, fontSize: 24, color: "#9d98bd", marginTop: 4 }}>Ethereum · NEO</div>
         <div style={{ height: 60, display: "flex", justifyContent: "center", alignItems: "center", marginTop: 10 }}>
           <Pill c={T.violet} bg={T.violetSoft} o={locked ? 1 : 0}>
@@ -293,13 +298,13 @@ export const Escrow: React.FC = () => {
         </div>
       )}
       {payP > 0 && payP < 1 && (
-        <div style={{ position: "absolute", left: pay.x - 90, top: pay.y - 40, width: 180, height: 80, borderRadius: 22, background: "linear-gradient(135deg,#23c47c,#12a35f)", color: "#fff", fontWeight: 800, fontSize: 32, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 18px 40px rgba(18,183,106,.35)", rotate: `${(payP - 0.5) * -14}deg` }}>
+        <div style={{ position: "absolute", left: pay.x - 90, top: pay.y - 40, width: 180, height: 80, borderRadius: 22, background: "linear-gradient(135deg,#23c47c,#12a35f)", color: "#fff", fontFamily: MF, fontWeight: 500, fontSize: 32, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 18px 40px rgba(18,183,106,.35)", rotate: `${(payP - 0.5) * -14}deg` }}>
           $240
         </div>
       )}
       <div style={{ position: "absolute", left: 0, right: 0, top: 88, display: "flex", justifyContent: "center", gap: 18 }}>
         {["1  Seller’s BTC goes into the smart contract", "2  Buyer pays the seller directly", "3  Contract releases BTC to the buyer"].map((s, i) => (
-          <div key={i} style={{ padding: "16px 26px", borderRadius: 20, fontWeight: 800, fontSize: 25, background: stage === i ? T.violet : "rgba(255,255,255,.07)", color: stage === i ? "#fff" : "#9d98bd", whiteSpace: "pre" }}>{s}</div>
+          <div key={i} style={{ padding: "16px 26px", borderRadius: 20, fontFamily: MF, fontWeight: 500, fontSize: 25, background: stage === i ? T.violet : "rgba(255,255,255,.07)", color: stage === i ? "#fff" : "#9d98bd", whiteSpace: "pre" }}>{s}</div>
         ))}
       </div>
       <AbsoluteFill style={{ background: "#121019", opacity: (1 - fade) * 0.85 }} />
@@ -313,7 +318,7 @@ const REF = { draw0: 0.4, draw1: 2.2, l2: 4.6, l1: 8.6, end: 10 };
 const Node: React.FC<{ x: number; y: number; av: string; s: number; label?: string; o?: number; ring?: string }> = ({ x, y, av, s, label, o = 1, ring }) => (
   <div style={{ position: "absolute", left: x - s / 2, top: y - s / 2, opacity: o, scale: `${0.6 + 0.4 * o}`, textAlign: "center", width: s }}>
     <Av src={av} s={s} ring={ring} />
-    {label && <div style={{ position: "absolute", left: -60, right: -60, top: s + 10, fontWeight: 800, fontSize: 22, color: "#fff" }}>{label}</div>}
+    {label && <div style={{ position: "absolute", left: -60, right: -60, top: s + 10, fontFamily: MF, fontWeight: 500, fontSize: 22, color: "#fff" }}>{label}</div>}
   </div>
 );
 export const ReferralChapter: React.FC = () => {
@@ -362,19 +367,19 @@ export const ReferralChapter: React.FC = () => {
         );
       })}
       <Node x={you.x} y={you.y} av="alex" s={130} ring={T.violet} />
-      <div style={{ position: "absolute", left: you.x + 90, top: you.y - 50, fontWeight: 800, fontSize: 36, color: "#fff" }}>
+      <div style={{ position: "absolute", left: you.x + 90, top: you.y - 50, fontFamily: MF, fontWeight: 500, fontSize: 36, color: "#fff" }}>
         You
-        <div style={{ fontWeight: 700, fontSize: 24, color: "#a996ff" }}>+{(9.9 * draw).toFixed(1)} STM this month</div>
+        <div style={{ fontWeight: 700, fontSize: 24, color: "#8fb6ff" }}>+{(9.9 * draw).toFixed(1)} STM this month</div>
       </div>
       {l1.map((n) => (
-        <Node key={n.av} x={n.x} y={n.y} av={n.av} s={110} label={n.n} ring={n.av === "helen" ? `rgba(107,78,255,${0.3 + 0.7 * lv})` : undefined} />
+        <Node key={n.av} x={n.x} y={n.y} av={n.av} s={110} label={n.n} ring={n.av === "helen" ? `rgba(38,128,235,${0.3 + 0.7 * lv})` : undefined} />
       ))}
       {l2.map((n, i) => (
         <Node key={n.av} x={n.x} y={n.y} av={n.av} s={84} o={ramp(lv, i * 0.12, i * 0.12 + 0.5, ease)} />
       ))}
-      <div style={{ position: "absolute", left: 940 - 60, top: 990, opacity: lv, fontWeight: 800, fontSize: 24, color: "#9d98bd" }}>Level 2 · Helen’s referrals</div>
+      <div style={{ position: "absolute", left: 940 - 60, top: 990, opacity: lv, fontFamily: MF, fontWeight: 500, fontSize: 24, color: "#9d98bd" }}>Level 2 · Helen’s referrals</div>
       <div style={{ position: "absolute", left: 1080, top: 680, display: "flex", gap: 14, opacity: 1 - lv * 0.4 }}>
-        <div style={{ padding: "10px 18px", borderRadius: 14, background: "#fff", fontWeight: 800, fontSize: 22, color: T.ink }}>Level 1 · 3 people</div>
+        <div style={{ padding: "10px 18px", borderRadius: 14, background: "#fff", fontFamily: MF, fontWeight: 500, fontSize: 22, color: T.ink }}>Level 1 · 3 people</div>
       </div>
     </AbsoluteFill>
   );
@@ -390,18 +395,18 @@ export const NotesChapter: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: F }}>
       <style>{fontCss2}</style>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 90% at 50% 30%, #5b3df0 0%, #2a1a8a 45%, #0d0a1c 100%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 90% at 50% 30%, #1d3a8a 0%, #132a66 45%, #0d0a1c 100%)" }} />
       <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.5px)", backgroundSize: "34px 34px", maskImage: "radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 80%)" }} />
       <div style={{ position: "absolute", left: 1000 - ((W + 22) * k) / 2, top: 120, perspective: 2400 }}>
         <div style={{ transform: `rotateX(14deg)`, transformOrigin: "50% 0%" }}>
           <Device k={k} glare={1}>
-            <div style={{ width: W, height: H, background: "linear-gradient(170deg, #2b1f6e 0%, #1a1540 60%, #120f2a 100%)", position: "relative", fontFamily: F }}>
+            <div style={{ width: W, height: H, background: "linear-gradient(170deg, #16285e 0%, #0f1a40 60%, #0a1230 100%)", position: "relative", fontFamily: F }}>
               <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", color: "#fff" }}>
                 <div style={{ fontWeight: 600, fontSize: 15, opacity: 0.8 }}>Tuesday, 10 February</div>
-                <div style={{ fontWeight: 800, fontSize: 76, letterSpacing: "-0.03em", lineHeight: "84px" }}>9:41</div>
+                <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 76, letterSpacing: "-0.03em", lineHeight: "84px" }}>9:41</div>
               </div>
               <div style={{ position: "absolute", left: 0, right: 0, top: 200, display: "flex", justifyContent: "center", opacity: 0.5 }}>
-                <Mark s={40} c="#b9a8ff" />
+                <Mark s={40} c="#9fb4e8" />
               </div>
               {NOTES.map((n, i) => {
                 const at = NT.start + i * NT.gap;
@@ -464,7 +469,7 @@ export const MarketStill: React.FC = () => {
         { x: 1000, y: 640, t: "Price and limits in USD" },
         { x: 1430, y: 640, t: "One tap to buy" },
       ].map((c) => (
-        <div key={c.t} style={{ position: "absolute", left: c.x, top: c.y, padding: "12px 20px", borderRadius: 16, background: T.violet, color: "#fff", fontWeight: 800, fontSize: 24 }}>{c.t}</div>
+        <div key={c.t} style={{ position: "absolute", left: c.x, top: c.y, padding: "12px 20px", borderRadius: 16, background: T.violet, color: "#fff", fontFamily: MF, fontWeight: 500, fontSize: 24 }}>{c.t}</div>
       ))}
       <div style={{ position: "absolute", left: 1000, top: 760, display: "flex", gap: 12, transformOrigin: "0 0", scale: "1.6" }}>
         {["PayPal", "Bank card", "Skrill"].map((p, i) => (

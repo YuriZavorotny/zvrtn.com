@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
-import { F, T } from "./theme";
+import { F, MF, T } from "./theme";
+import { LogoMark } from "../sd/ui";
 
 export const P = {
   check: "M5 12.5l4.5 4.5L19 7.5",
@@ -59,7 +60,7 @@ export const Av: React.FC<{ src: string; s?: number; ok?: boolean; ring?: string
 
 export const Btn: React.FC<{ children: React.ReactNode; kind?: "primary" | "soft" | "ghost" | "green"; h?: number; press?: number; w?: number | string; fs?: number }> = ({ children, kind = "primary", h = 52, press = 0, w = "100%", fs = 16 }) => {
   const st = {
-    primary: { bg: `linear-gradient(180deg, #7a5fff 0%, ${T.violet} 100%)`, c: "#fff", sh: "0 8px 20px rgba(107,78,255,.32)" },
+    primary: { bg: `linear-gradient(180deg, #3d8ff0 0%, ${T.violet} 100%)`, c: "#fff", sh: "0 8px 20px rgba(38,128,235,.32)" },
     green: { bg: `linear-gradient(180deg, #23c47c 0%, ${T.green} 100%)`, c: "#fff", sh: "0 8px 20px rgba(18,183,106,.3)" },
     soft: { bg: T.violetSoft, c: T.violet, sh: "none" },
     ghost: { bg: "#fff", c: T.ink, sh: `inset 0 0 0 1.5px ${T.line}` },
@@ -108,38 +109,32 @@ export const StatusBar: React.FC<{ dark?: boolean; time?: string }> = ({ dark, t
   );
 };
 
-/** StreamDesk wordmark: a ring of dots plus the name */
-export const Mark: React.FC<{ s?: number; c?: string }> = ({ s = 26, c = T.violet }) => (
-  <svg width={s} height={s} viewBox="0 0 32 32">
-    {Array.from({ length: 3 }).flatMap((_, ri) => {
-      const n = [6, 12, 18][ri];
-      const r = [4.5, 9, 13.5][ri];
-      return Array.from({ length: n }).map((__, i) => {
-        const a = (i / n) * Math.PI * 2 + ri * 0.3;
-        return <circle key={`${ri}${i}`} cx={16 + r * Math.cos(a)} cy={16 + r * Math.sin(a)} r={[2, 1.6, 1.2][ri]} fill={c} opacity={[1, 0.8, 0.55][ri]} />;
-      });
-    })}
-    <circle cx="16" cy="16" r="2.2" fill={c} />
-  </svg>
+/** StreamDesk logo: the dotted sphere from the original mockups */
+export const Mark: React.FC<{ s?: number; c?: string }> = ({ s = 26, c = "#5b8def" }) => <LogoMark size={s} color={c} />;
+export const Wordmark: React.FC<{ s?: number }> = ({ s = 16 }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: s * 0.6 }}>
+    <Mark s={s * 2.1} />
+    <div style={{ fontFamily: MF, fontWeight: 400, fontSize: s, letterSpacing: "0.32em", color: "#e8ecff" }}>STREAMDESK</div>
+  </div>
 );
 
+/** Navy top of the original design: status bar + bar with the logo or a back button and title */
 export const AppBar: React.FC<{ title?: string; back?: boolean; right?: React.ReactNode; logo?: boolean }> = ({ title, back, right, logo }) => (
-  <div style={{ height: 56, display: "flex", alignItems: "center", padding: "0 18px", gap: 12 }}>
-    {back && (
-      <div style={{ width: 36, height: 36, borderRadius: 12, background: "#fff", boxShadow: `inset 0 0 0 1.2px ${T.line}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Ic d={P.chevL} s={18} w={2.2} />
-      </div>
-    )}
-    {logo && <Mark s={28} />}
-    <div style={{ fontFamily: F, fontWeight: 800, fontSize: logo ? 19 : 18, color: T.ink, flex: 1, letterSpacing: logo ? "-0.01em" : 0 }}>{title}</div>
-    {right}
+  <div style={{ background: `linear-gradient(180deg, ${T.navy} 0%, #142a66 100%)` }}>
+    <StatusBar dark />
+    <div style={{ height: 56, display: "flex", alignItems: "center", padding: "0 16px", gap: 12 }}>
+      {back && <Ic d={P.chevL} s={24} c="#fff" w={2.2} />}
+      {logo ? <Wordmark s={15} /> : <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 18, color: "#fff", flex: 1 }}>{title}</div>}
+      {logo && <div style={{ flex: 1 }} />}
+      {right}
+    </div>
   </div>
 );
 
 export const BellBtn: React.FC<{ n?: number }> = ({ n = 2 }) => (
-  <div style={{ position: "relative", width: 38, height: 38, borderRadius: 12, background: "#fff", boxShadow: `inset 0 0 0 1.2px ${T.line}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-    <Ic d={P.bell} s={19} />
-    {n > 0 && <div style={{ position: "absolute", top: 6, right: 7, width: 8, height: 8, borderRadius: 4, background: T.red, border: "1.5px solid #fff" }} />}
+  <div style={{ position: "relative", width: 38, height: 38, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <Ic d={P.bell} s={22} c="#fff" />
+    {n > 0 && <div style={{ position: "absolute", top: 3, right: 2, minWidth: 16, height: 16, borderRadius: 8, background: T.violet, color: "#fff", fontSize: 10, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F }}>{n}</div>}
   </div>
 );
 

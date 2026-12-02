@@ -34,7 +34,7 @@ CASES = [
       product="Webka, live-streaming platform", link=("webka.com", "https://webka.com/air/3CZW98Zhk4"),
       stores=[("Google Play", "https://play.google.com/store/apps/details?id=com.webka.app"), ("App Store", "https://apps.apple.com/ru/app/webka-com/id1534358718?l=en-GB")]),
  dict(slug="it-test", title="IT Test", role="Lead UX/UI Designer", period="Dec 2015 – Oct 2017", video="v/streamdesk.mp4",
-      product="StreamDesk, P2P crypto exchange", link=("ittest-team.ru/streamdesk", "https://en.ittest-team.ru/streamdesk")),
+      product="StreamDesk, P2P crypto exchange", link=("ittest-team.ru", "https://en.ittest-team.ru/")),
  dict(slug="inter-rao", title="Inter RAO", role="UX/UI Designer", period="Feb 2013 – Dec 2015", video="v/inter-rao.mp4",
       product="Mobile document management", link=("interrao.lt", "https://interrao.lt")),
 ]
@@ -276,6 +276,9 @@ img,video{display:block;max-width:100%%}
 .panel{background:var(--panel);margin:calc(84*var(--u)) var(--m) 0;padding:calc(34*var(--u)) calc(40*var(--u)) calc(38*var(--u))}
 .panel>.lbl{margin-bottom:calc(26*var(--u))}
 .study{margin:calc(130*var(--u)) var(--m) 0;padding-left:calc(100*var(--u))}
+.projsep{margin:calc(220*var(--u)) var(--m) 0;padding-top:calc(60*var(--u));border-top:1px solid rgba(0,0,0,.14)}
+.projsep h2{font-family:var(--serif);font-weight:400;font-size:max(56px,calc(110*var(--u)));line-height:.95;letter-spacing:-.02em;margin:calc(18*var(--u)) 0 calc(14*var(--u))}
+.study .vshot.fz{margin-top:calc(56*var(--u))}
 .study>h2{max-width:calc(700*var(--u))}.study>.body{max-width:58ch}
 .study h2{font-family:var(--serif);font-weight:400;font-size:max(28px,calc(32*var(--u)));line-height:1;letter-spacing:-.01em;margin:calc(14*var(--u)) 0 calc(28*var(--u));text-wrap:balance}
 .chap{display:grid;grid-template-columns:calc(250*var(--u)) 1fr;column-gap:calc(60*var(--u));margin:calc(120*var(--u)) var(--m) 0;align-items:start}
@@ -436,6 +439,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .cintro{grid-template-columns:1fr;row-gap:40px;padding:0;margin-top:64px}
   .panel{margin:56px 0 0;padding:24px 20px 28px}
   .study{padding:0;margin-top:80px}
+  .projsep{margin-top:120px;padding-top:36px}
   .chap{grid-template-columns:1fr;row-gap:22px;margin-top:84px}
   .chap .ct{position:static}
   .shots,.shots.c3{grid-template-columns:1fr;gap:8px}.shots.c5{grid-template-columns:1fr 1fr}
@@ -1127,12 +1131,12 @@ def content(slug):
             return ('<div class="vshot"><video src="v/streamdesk-%s.mp4" poster="v/streamdesk-%s.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video></div>' % (n, n, label))
         return (
           company(body(ps("IT Test is a mobile and software development studio. I joined as the sole UX/UI designer and later built and led the internal design team. Two products from that time are below: StreamDesk, a peer-to-peer crypto exchange, and Freezio, a 3D training app for figure skaters."))) +
-          role(body(ps("My role covered the full product cycle: user research, translating domain-specific workflows into interface logic, prototyping interaction models, creating UI, and supporting engineering during implementation. On StreamDesk, I designed the whole mobile web version.",
+          role(body(ps("My role covered the full product cycle: user research, translating domain-specific workflows into interface logic, prototyping interaction models, creating UI, and supporting engineering during implementation. On StreamDesk, I designed the web and mobile web versions.",
               "Over time, I formalized design practices inside the company, mentored new designers, and aligned multiple products around a consistent UX approach."))) +
           study('<p class="state">Buying crypto from a stranger without having to trust them</p>' +
                 body(ps("StreamDesk is a peer-to-peer exchange where people trade crypto for fiat money directly with each other. It is part of the Streamity ecosystem. Smart contracts on Ethereum and NEO hold the seller’s crypto until the buyer’s payment arrives, so neither side has to rely on the other’s good faith.",
-                        "Previous teams had left the product in poor shape, and the studio had four months to relaunch it. I designed the mobile web version end to end: the market of offers, the deal flow, the referral program, notifications and the account with payment details.",
-                        "The screens here are rebuilt for this portfolio in an updated visual style. The flows and the logic follow the product I designed."))) +
+                        "Previous teams had left the product in poor shape, and the studio had four months to relaunch it. I designed the web and mobile web versions end to end: the market of offers, the deal flow, the referral program, notifications and the account with payment details.",
+                        "The screens here are rebuilt for this portfolio in an updated StreamDesk visual style. The flows and the logic follow the product I designed. Each video starts on a phone and unfolds into the desktop layout."))) +
           chapter("Picking an offer", body(ps("The market is a list of offers from real people, so the card has to answer two questions at once: is the price good, and can I trust this seller.",
               "Each offer shows the price and limits in fiat, the payment methods, the number of deals and the completion rate, and whether the seller is online right now. Filters by coin, payment method and amount leave only the offers that fit the deal.")) +
               '<div class="vshot"><img src="big/streamdesk-01.jpg" alt="Market of offers with filters, and one offer card in detail" style="display:block;width:100%;height:auto"></div>') +
@@ -1141,20 +1145,22 @@ def content(slug):
               sdv("escrow", "Animation: the seller’s BTC goes into the smart contract, the buyer pays, the contract releases BTC")) +
           chapter("A deal you can follow step by step", body(ps("A P2P deal is mostly waiting: for the seller to lock the crypto, for the payment, for the release. Every wait is a moment when people get nervous and write to support.",
               "So the deal screen answers the main question first: what is happening right now and what comes next. A progress bar shows the stage, the next action is the only button on the screen, and a timer shows how long the buyer has to pay. Payment details can be copied in one tap.")) +
-              sdv("deal", "Walkthrough: picking an offer, creating an order, paying, getting the crypto")) +
+              sdv("deal", "Walkthrough: picking an offer, creating an order, paying, getting the crypto, on mobile and then on desktop")) +
           chapter("Referral program with two levels", body(ps("StreamDesk rewarded users for bringing others to the platform, with payouts in STM, the platform’s token, once a month.",
-              "The mobile screen answers three questions: how much I earned this month and from what, how big my network is, and who brings the most. Switching to the second level shows the people my referrals invited. The full tree and the analytics stay in the desktop version.")) +
-              sdv("referral", "Animation: referral earnings and the two levels of the network")) +
+              "The mobile screen answers three questions: how much I earned this month and from what, how big my network is, and who brings the most. Switching to the second level shows the people my referrals invited. The full tree of the network lives in the desktop version.")) +
+              sdv("referral", "Animation: referral earnings and the two levels of the network, then the full tree on desktop")) +
           chapter("Notifications that keep the deal moving", body(ps("Deals move while the user is away. Every change that needs attention lands in a notification: crypto locked in the smart contract, a new reply to an order, a completed or cancelled deal, a referral reward.",
               "Each notification says what happened and what to do next, so the user can act without opening the app first.")) +
-              sdv("notes", "Animation: deal and referral notifications on the lock screen")) +
+              sdv("notes", "Animation: deal and referral notifications on the lock screen, then in the desktop notification panel")) +
           chapter("Payment details and identity check", body(ps("Payment details keep crypto addresses and payment methods in one place, so nobody has to enter them for every deal.",
               "Some methods, like bank cards, need an identity check. Instead of hiding them, the list shows what is locked and why, and the check unlocks them along with higher limits.")) +
               '<div class="vshot"><img src="big/streamdesk-02.jpg" alt="Payment details before and after the identity check" style="display:block;width:100%;height:auto"></div>') +
+          '  <section class="projsep"><p class="lbl gray">Another project at IT Test</p><h2>Freezio</h2><p class="lbl gray">Figure skating · 3D · iOS and Android</p></section>\n' +
           study('<p class="state">Making a jump readable on a phone screen</p>' +
                 body(ps("Freezio shows figure skating elements as animated 3D models. You can rotate a model around its axes, zoom in and look at a jump from any angle. Freezio.Move adds video analysis on top: slow motion, side-by-side comparison of runs, measuring tools and markup over the frame.",
                         "I designed the interfaces for working with the 3D scene and the video: controls that stay out of the way of the model, gestures that feel natural on a small screen, and a balance between the detail a coach needs and what a beginner can take in. The app shipped on iOS and Android.")) +
-                ('<a class="lbl ul lk" href="https://apps.apple.com/us/app/freezio-figure-skating-3d-app/id1465212617" target="_blank" rel="noopener">Freezio on the App Store%s</a>' % ICO_OUT)) +
+                ('<a class="lbl ul lk" href="https://apps.apple.com/us/app/freezio-figure-skating-3d-app/id1465212617" target="_blank" rel="noopener">Freezio on the App Store%s</a>' % ICO_OUT) +
+                '<div class="vshot fz"><video src="v/freezio.mp4" poster="v/freezio.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Freezio: 3D models of figure skating elements" style="aspect-ratio:852/532"></video></div>', "Case study") +
           marquee("freezio", range(1, 6), "min(32vh,calc(210*var(--u)))", "27vh"))
     if slug == "inter-rao":
         return (

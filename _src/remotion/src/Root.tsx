@@ -7,6 +7,8 @@ import { PhoneSplash } from "./PhoneSplash";
 import { fontCss } from "./theme";
 import { StageStill } from "./Stages";
 import { Still } from "remotion";
+import { DeskCover, DT } from "./sd2/desktop";
+import { CoverUnfold, CU, DealUnfold, DU, RefUnfold, RU, NotesUnfold, NU } from "./sd2/unfold";
 import { COVER_END, Cover2, DealChapter, Escrow, ReferralChapter, NotesChapter, MarketStill, PaymentsStill, FLOW, ESC_END, REF_END, NT_END, FPS2 } from "./sd2/scenes";
 import { SdAccount, SdCover, SdDeal, SdReferral, SdStill, DURS, SD_FPS } from "./sd/clips";
 
@@ -38,6 +40,11 @@ export const RemotionRoot: React.FC = () => {
       <Still id="S4d" component={StageStill} width={1366} height={800} defaultProps={{ stage: 4, kind: "d" as const }} />
       <Still id="S4m" component={StageStill} width={393} height={852} defaultProps={{ stage: 4, kind: "m" as const }} />
       <Composition id="Sd2Cover" component={Cover2} durationInFrames={Math.round(COVER_END * FPS2)} fps={FPS2} width={1440} height={900} />
+      <Composition id="Sd2Desk" component={DeskCover} durationInFrames={Math.round(DT.end * FPS2)} fps={FPS2} width={1440} height={900} />
+      <Composition id="SdUCover" component={CoverUnfold} durationInFrames={Math.round(CU.end * FPS2)} fps={FPS2} width={1440} height={900} />
+      <Composition id="SdUDeal" component={DealUnfold} durationInFrames={Math.round(DU.end * FPS2)} fps={FPS2} width={2000} height={1196} />
+      <Composition id="SdURef" component={RefUnfold} durationInFrames={Math.round(RU.end * FPS2)} fps={FPS2} width={2000} height={1196} />
+      <Composition id="SdUNotes" component={NotesUnfold} durationInFrames={Math.round(NU.end * FPS2)} fps={FPS2} width={2000} height={1196} />
       <Composition id="Sd2Deal" component={DealChapter} durationInFrames={Math.round(FLOW.end * FPS2)} fps={FPS2} width={2000} height={1196} />
       <Composition id="Sd2Escrow" component={Escrow} durationInFrames={Math.round(ESC_END * FPS2)} fps={FPS2} width={2000} height={1196} />
       <Composition id="Sd2Referral" component={ReferralChapter} durationInFrames={Math.round(REF_END * FPS2)} fps={FPS2} width={2000} height={1196} />
