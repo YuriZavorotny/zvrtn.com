@@ -1177,6 +1177,7 @@ def content(slug):
 # ------------------------------------------------------------------ Профи: AI-подбор репетиторов
 PERSONAS = [
  {"name": "Oksana", "seg": "Parent, 47", "ctx": "Looking for a maths tutor for her daughter before the final exams",
+  "bio": "Looking for a maths tutor before her daughter’s final exams. Wants a real teacher, skips anyone over 5,000 ₽ an hour, and her daughter has the last word.",
   "traits": [["Trusts", "Education, reviews, a friend’s advice"], ["Puts off", "Template offers, prices over 5,000"], ["Decides", "Her daughter has the last word"]],
   "modes": {
    "interview": [
@@ -1196,10 +1197,11 @@ PERSONAS = [
      "Photos, then education, then reviews, then price. If the price says 5,000 I’m gone, you can find one for 2,500. And where do I save the two I like? I want to show them to my daughter, right now I take screenshots."),
    ],
    "hypothesis": [
-    ("Idea: AI picks three tutors and writes a short note on why each one fits. Would you write to one of them?",
-     "If the note says something real, education, reviews, how they are with kids, then yes, that’s exactly “bring it to me on a plate”. If it says “a perfect fit for you”, I scroll past. That’s the same dead text as the offers."),
+    ("Idea: AI picks three tutors and explains why each fits. Would you write to one?",
+     "If it says something real, education, reviews, how they are with kids, then yes. If it says “a perfect fit for you”, I scroll past."),
    ]}},
  {"name": "Roman", "seg": "Student, 17", "ctx": "Preparing for computer science and physics exams on his own, on his phone",
+  "bio": "Final year of school, stuck just below 80 on mock computer science exams. Picks a tutor on his phone, about five profiles in fifteen minutes.",
   "traits": [["Trusts", "Proven exam results, a 4.8 to 4.9 rating"], ["Puts off", "Auto-replies, reviews without results"], ["Decides", "Alone, in about fifteen minutes"]],
   "modes": {
    "interview": [
@@ -1218,8 +1220,8 @@ PERSONAS = [
      "Rating and number of reviews. A 5.0 means he adapts to everyone, a 4.9 means he has character. Then I want a trial lesson. Writing the first message is a big step, I’d rather close the tab and ask my classmates."),
    ],
    "hypothesis": [
-    ("Idea: AI picks three tutors and writes a short note on why each one fits. Would you write to one of them?",
-     "Depends what’s in the note. “Explains clearly” tells me nothing. “Came with 65, passed with 89” is a reason to write. And show where it’s from, otherwise it’s just the AI talking."),
+    ("Idea: AI picks three tutors and explains why each fits. Would you write to one?",
+     "“Explains clearly” tells me nothing. “Came with 65, passed with 89” is a reason to write."),
    ]}},
 ]
 
@@ -1259,36 +1261,51 @@ SR_CSS = """<style>
 .syn .pp button.on{background:var(--k2)}
 .syn .av{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%%;display:flex;align-items:center;justify-content:center;color:var(--k0);font-weight:600;font-size:14px}
 .syn .pp b{display:block;font-weight:600;line-height:1.3}.syn .pp span{display:block;color:var(--kg);font-size:.87em;line-height:1.3}
-.syn .cv{display:flex;flex-direction:column;min-height:calc(360*var(--u))}
-.syn .log{flex:1;display:flex;flex-direction:column;gap:18px;padding:22px 24px;overflow:auto;max-height:calc(480*var(--u))}
-.syn .t{max-width:36em}
-.syn .t small{display:block;font-size:.85em;font-weight:600;color:var(--kg);margin-bottom:3px}
-.syn .t.q p{color:var(--kg)}
+.syn .cv{display:flex;flex-direction:column;min-width:0}
+.syn .log{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 24px 14px;min-height:calc(150*var(--u))}
+.syn .log{gap:14px}
+.syn .t{max-width:min(36em,82%)}
+.syn .t small{display:block;font-size:.8em;font-weight:600;color:var(--kg);margin:0 0 5px 4px}
+.syn .t p{padding:.7em 1em;line-height:1.5}
+.syn .t.q{align-self:flex-end}
+.syn .t.q small{display:none}
+.syn .t.q p{background:#e9e8e3;color:#14161b;border-radius:16px 16px 4px 16px}
+.syn .t.a{align-self:flex-start}
 .syn .t.a small{color:var(--ac)}
-.syn .t.a p{font-size:1.1em;line-height:1.5;color:var(--kt)}
+.syn .t.a p{background:var(--k2);color:var(--kt);border-radius:16px 16px 16px 4px;font-size:1.04em}
+.syn .t.a p.dots{padding:.9em 1.1em}
 .syn .t.in{animation:si .45s cubic-bezier(.16,1,.3,1) both}
 @keyframes si{from{opacity:0;transform:translateY(6px)}}
 .syn .dots{display:inline-flex;gap:5px;padding:.5em 0}.syn .dots i{width:6px;height:6px;border-radius:50%%;background:var(--ac);animation:sd 1s infinite}.syn .dots i:nth-child(2){animation-delay:.15s}.syn .dots i:nth-child(3){animation-delay:.3s}
 @keyframes sd{0%%,100%%{opacity:.25}50%%{opacity:1}}
-.syn .sg{display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 22px}
+.syn .sg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:0 24px 14px}
+.syn .sg::-webkit-scrollbar{display:none}
+.syn .sg button{flex:none;white-space:nowrap}
+.syn .sg{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
 .syn .sg:empty{display:none}
 .syn .sg button{text-align:left;border:1px solid var(--kl);border-radius:10px;padding:.5em .85em;color:var(--kt);line-height:1.35}
 .syn .sg button:hover{border-color:var(--ac)}
 .syn .sg button[disabled]{display:none}
-.syn .ask{display:flex;gap:8px;margin:0 24px 20px;padding:6px 6px 6px 14px;border:1px solid var(--kl);border-radius:12px;background:var(--k1)}
+.syn .sg button:nth-child(n+6){display:none}
+.syn .phd{padding:18px 24px 16px;border-bottom:1px solid var(--kl)}
+.syn .phd .hn{display:block}
+.syn .phd .hn b{font-weight:600}
+.syn .phd .hn span{color:var(--kg)}
+.syn .phd p{margin-top:6px;color:var(--kg);max-width:48em;font-size:max(13px,.86em);line-height:1.45}
+.syn .ask{display:flex;gap:8px;margin:0 24px 20px;padding:7px 7px 7px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#24262d;box-shadow:0 0 0 4px rgba(255,255,255,.03)}
 .syn .ask:focus-within{border-color:var(--ac)}
 .syn .ask input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--kt);font:inherit;font-size:16px}
-.syn .ask input::placeholder{color:var(--kg)}
-.syn .ask button{padding:.45em .9em;border-radius:8px;background:var(--kt);color:var(--k0);font-weight:600;font-size:.9em}
+.syn .ask input::placeholder{color:#b4b6c0}
+.syn .ask button{padding:.5em 1em;border-radius:8px;background:var(--ac);color:var(--k0);font-weight:600;font-size:.9em}
 .syn .t small .src{font-style:normal;font-weight:500;color:var(--kg);margin-left:.7em;padding:.1em .45em;border:1px solid var(--kl);border-radius:5px;font-size:.92em}
-.syn .t.nt small{color:var(--kg)}.syn .t.nt p{color:var(--kg);font-size:.95em}
+.syn .t.nt small{color:var(--kg)}.syn .t.nt p{color:var(--kg);font-size:.92em;background:transparent;border:1px dashed var(--kl)}
 .syn button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.syn .dots i,.syn .t.in{animation:none}}
 @media (max-width:700px){
  .pipe{grid-template-columns:1fr}
  .syn .tb{flex-wrap:wrap;padding:12px}.syn .md{margin-left:0;width:100%%}.syn .md button{flex:1;padding:.5em .2em;font-size:.84em}
- .syn .bd{grid-template-columns:1fr}.syn .pp{flex-direction:row;border-right:0;border-bottom:1px solid var(--kl);padding:8px}
- .syn .log{padding:18px 16px;max-height:none}.syn .sg{padding:0 16px 14px}.syn .ask{margin:0 16px 16px}.syn .cv{min-height:400px}
+ .syn .bd{grid-template-columns:minmax(0,1fr)}.syn .pp{flex-direction:row;border-right:0;border-bottom:1px solid var(--kl);padding:8px}
+ .syn .log{padding:18px 16px;max-height:none}.syn .phd{padding:16px}.syn .pp .hd span,.syn .pp button span{display:none}.syn .sg{padding:0 16px 14px}.syn .ask{margin:0 16px 16px}.syn .log{min-height:0}.syn .sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}.syn .sg::-webkit-scrollbar{display:none}.syn .sg button{flex:none;white-space:nowrap}
 }
 /* stages */
 .chb{margin-top:calc(56*var(--u))}
@@ -1331,24 +1348,22 @@ SR_CSS = """<style>
 </style>""".replace("%%", "%")
 
 SR_JS = """<script>(function(){var P=__P__,COL=['#f5b641','#8fb3ff'],M=[['interview','Interview'],['prototype','Prototype test'],['hypothesis','Hypothesis check']],
-r=document.getElementById('syn'),pp=r.querySelector('.pp'),cv=r.querySelector('.cv'),md=r.querySelector('.md'),cur=0,mode='hypothesis',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+r=document.getElementById('syn'),pp=r.querySelector('.pp'),cv=r.querySelector('.cv'),cur=0,mode='hypothesis',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function turn(k,who,txt,anim,src){var d=el('div','t '+k+(anim?' in':''));var sm=el('small',null,who);if(src){sm.appendChild(el('em','src','From the interview'))}d.appendChild(sm);d.appendChild(el('p',null,txt));return d}
 function show(){var p=P[cur];r.dataset.p=cur;
 [].forEach.call(pp.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});
-[].forEach.call(md.querySelectorAll('button'),function(b){var on=b.dataset.m==mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-cv.innerHTML='';var log=el('div','log');log.setAttribute('aria-live','polite');cv.appendChild(log);var sg=el('div','sg');cv.appendChild(sg);
+cv.innerHTML='';var hd=el('div','phd'),hn=el('div','hn');hn.appendChild(el('b',null,p.name));hn.appendChild(el('span',null,', '+p.seg.toLowerCase()));hd.appendChild(hn);hd.appendChild(el('p',null,p.bio));cv.appendChild(hd);var log=el('div','log');log.setAttribute('aria-live','polite');cv.appendChild(log);var sg=el('div','sg');cv.appendChild(sg);
 var fm=el('form','ask');var inp=el('input');inp.type='text';inp.placeholder='Ask '+p.name+' a question';inp.setAttribute('aria-label','Ask '+p.name+' a question');var sb=el('button',null,'Send');sb.type='submit';fm.appendChild(inp);fm.appendChild(sb);cv.appendChild(fm);
-function reply(q,a,note,src){log.appendChild(turn('q','You',q,1));var d=turn('a'+(note?' nt':''),note?'Demo':p.name,'',1,src);d.lastChild.className='dots';d.lastChild.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;
+function reply(q,a,note,src){log.innerHTML='';log.appendChild(turn('q','You',q,1));var d=turn('a'+(note?' nt':''),note?'Demo':p.name,'',1,src);d.lastChild.className='dots';d.lastChild.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;
  setTimeout(function(){d.lastChild.className='';d.lastChild.textContent=a;log.scrollTop=log.scrollHeight},RM?0:1100)}
 fm.onsubmit=function(ev){ev.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';
  var SW=' about would could their there which think these those where what when your with from have that this then like just them they does into very much more some only also than make want need'.split(' '),W=function(t){return (t.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(function(x){return SW.indexOf(x)<0})},qw=W(q),best=null,bs=0;
  Object.keys(p.modes).forEach(function(m){p.modes[m].forEach(function(qa){var w=W(qa[0]+' '+qa[1]),sc=0;qw.forEach(function(x){if(w.indexOf(x)>-1)sc++});if(sc>bs){bs=sc;best=qa}})});
  if(best&&bs>0){[].forEach.call(sg.querySelectorAll('button'),function(x){if(x.textContent===best[0])x.remove()});reply(q,best[1],0,best[2])}else reply(q,'This page answers from a fixed set of interview-based replies. The live tool on Claude answers any question. Try asking about tutors, offers, reviews or price.',1)};
-p.modes[mode].forEach(function(qa,n){
+[].concat(p.modes.hypothesis,p.modes.interview,p.modes.prototype).forEach(function(qa,n){
  if(n==0){log.appendChild(turn('q','You',qa[0]));log.appendChild(turn('a',p.name,qa[1],0,qa[2]));return}
  var b=el('button',null,qa[0]);b.type='button';b.onclick=function(){b.remove();reply(qa[0],qa[1],0,qa[2])};sg.appendChild(b)});}
-M.forEach(function(m){var b=el('button',null,m[1]);b.type='button';b.dataset.m=m[0];b.onclick=function(){mode=m[0];show()};md.appendChild(b)});
 P.forEach(function(p,i){var b=el('button');b.type='button';var a=el('i','av',p.name[0]);a.style.background=COL[i];b.appendChild(a);var w=el('div');w.appendChild(el('b',null,p.name));w.appendChild(el('span',null,p.seg));b.appendChild(w);b.onclick=function(){cur=i;show()};pp.appendChild(b)});
 show()})();</script>"""
 
@@ -1393,7 +1408,7 @@ PULLS.update({
 })
 
 def profi_content():
-    syn = ('<div class="syn" id="syn"><div class="tb"><b>Synthetic respondents</b><small>AI</small><div class="md" role="group" aria-label="Session mode"></div></div>'
+    syn = ('<div class="syn" id="syn"><div class="tb"><b>Synthetic respondents</b><small>AI</small></div>'
            '<div class="bd"><div class="pp"></div><div class="cv"></div></div></div>'
            '<p class="lbl gray cap">Try it: pick a question or type your own. Replies marked “From the interview” are real quotes, translated; the rest paraphrase the personas’ prompts. The real tool runs live on Claude.</p>'
            + SR_JS.replace("__P__", json.dumps(PERSONAS, ensure_ascii=False)))
