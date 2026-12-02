@@ -2,8 +2,9 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, MF, T, fontCss2 } from "./theme";
 import { Av, Coin, Mark } from "./ui";
-import { H, L1, L2, NOTES, NoteCard, Referral, W } from "./screens";
-import { DeskApp } from "./desktop";
+import { H, INVITED, InviteLink, NOTES, NoteCard, Referral, W } from "./screens";
+import { DeskApp, DW, DH } from "./desktop";
+import { Backdrop, INK_CARD } from "./brand";
 import { FLOW, flowScreen, flowTaps } from "./scenes";
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -17,12 +18,7 @@ const useT = () => {
   return f / fps;
 };
 
-export const Dark: React.FC = () => (
-  <>
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 75% at 50% 42%, #18264f 0%, #0d1430 52%, #070a16 100%)" }} />
-    <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.08) 1.3px, transparent 1.4px)", backgroundSize: "34px 34px", maskImage: "radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 80%)" }} />
-  </>
-);
+export const Dark: React.FC = () => <Backdrop />;
 
 /**
  * A phone that unfolds into a desktop window and back. p: 0 = phone, 1 = desktop.
@@ -30,47 +26,48 @@ export const Dark: React.FC = () => (
  */
 export const Unfold: React.FC<{ p: number; k: number; dw: number; cx: number; cy: number; phone: React.ReactNode; desk: (enter: number) => React.ReactNode; taps?: { x: number; y: number; q: number }[] }> = ({ p, k, dw, cx, cy, phone, desk, taps = [] }) => {
   const e = ease(Math.max(0, Math.min(1, p)));
-  const pw = (W + 22) * k;
-  const ph = (H + 22) * k;
-  const dh = (dw * 1200) / 1920;
-  const b = lerp(11 * k, 9, e);
-  const w = lerp(pw, dw + 18, e);
-  const h = lerp(ph, dh + 18, e);
-  const rad = lerp(54 * k, 20, e);
-  const irad = lerp(42 * k, 12, e);
-  const sw = w - 2 * b;
-  const sh = h - 2 * b;
-  const phoneO = 1 - Math.max(0, Math.min(1, (e - 0.1) / 0.35));
-  const deskO = Math.max(0, Math.min(1, (e - 0.18) / 0.3));
-  const enter = Math.max(0, Math.min(1, (e - 0.2) / 0.8));
+  const dh = (dw * DH) / DW;
+  // the desktop window grows out of the phone's footprint; its content always covers the frame
+  const w = lerp(W * k, dw, e);
+  const h = lerp(H * k, dh, e);
+  const rad = lerp(40 * k, 18, e);
+  const ds = Math.max(w / DW, h / DH);
+  const deskO = Math.max(0, Math.min(1, e / 0.28));
+  // the phone stays a phone and dissolves on top
+  const phoneO = 1 - Math.max(0, Math.min(1, (e - 0.04) / 0.24));
+  const pk = k * (1 + 0.08 * e);
+  const shadow = "0 70px 140px rgba(0,0,0,.7), 0 20px 50px rgba(0,0,0,.45), 0 0 140px rgba(47,107,255,.10)";
   return (
-    <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: rad, background: "linear-gradient(145deg,#2a2c3c 0%,#0e0f18 45%,#1b1d2a 100%)", boxShadow: "0 60px 120px rgba(0,0,0,.45), 0 0 0 1.5px rgba(255,255,255,.12)" }} />
-      <div style={{ position: "absolute", left: b, top: b, width: sw, height: sh, borderRadius: irad, overflow: "hidden", background: T.page }}>
-        {deskO > 0 && (
-          <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1200, transformOrigin: "0 0", scale: `${sw / 1920}`, opacity: deskO }}>{desk(enter)}</div>
-        )}
-        {phoneO > 0 && (
-          <div style={{ position: "absolute", left: sw / 2 - (W * k * (1 + 0.25 * e)) / 2, top: 0, width: W, height: H, transformOrigin: "0 0", scale: `${k * (1 + 0.25 * e)}`, opacity: phoneO }}>
-            {phone}
-            <svg width="210" height="31" viewBox="0 0 210 31" style={{ position: "absolute", left: "50%", top: 0, translate: "-50% 0", opacity: 1 - Math.min(1, e / 0.15) }}>
-              <path d="M0 0 H210 C203 0 201 3 201 8 C201 21 193 30 180 30 H30 C17 30 9 21 9 8 C9 3 7 0 0 0 Z" fill="#0b0a10" />
-            </svg>
-            {taps.map((tp, i) =>
-              tp.q >= 0 && tp.q <= 1 ? (
-                <div key={i} style={{ position: "absolute", left: tp.x - (14 + tp.q * 26), top: tp.y - (14 + tp.q * 26), width: 2 * (14 + tp.q * 26), height: 2 * (14 + tp.q * 26), borderRadius: "50%", background: `rgba(38,128,235,${0.22 * (1 - tp.q)})`, border: `2px solid rgba(38,128,235,${0.45 * (1 - tp.q)})` }} />
-              ) : null,
-            )}
+    <>
+      {deskO > 0 && (
+        <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: deskO }}>
+          <div style={{ position: "absolute", inset: 0, borderRadius: rad, boxShadow: shadow }} />
+          <div style={{ position: "absolute", inset: 0, borderRadius: rad, overflow: "hidden", isolation: "isolate" }}>
+            <div style={{ position: "absolute", left: (w - DW * ds) / 2, top: 0, width: DW, height: DH, transformOrigin: "0 0", scale: `${ds}` }}>{desk(1)}</div>
           </div>
-        )}
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 35%)", pointerEvents: "none" }} />
-      </div>
-    </div>
+        </div>
+      )}
+      {phoneO > 0 && (
+        <div style={{ position: "absolute", left: cx - (W * pk) / 2, top: cy - (H * pk) / 2, width: W * pk, height: H * pk, opacity: phoneO }}>
+          <div style={{ position: "absolute", inset: 0, borderRadius: 40 * pk, boxShadow: shadow }} />
+          <div style={{ position: "absolute", inset: 0, borderRadius: 40 * pk, overflow: "hidden", isolation: "isolate" }}>
+            <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transformOrigin: "0 0", scale: `${pk}` }}>
+              {phone}
+              {taps.map((tp, i) =>
+                tp.q >= 0 && tp.q <= 1 ? (
+                  <div key={i} style={{ position: "absolute", left: tp.x - (14 + tp.q * 26), top: tp.y - (14 + tp.q * 26), width: 2 * (14 + tp.q * 26), height: 2 * (14 + tp.q * 26), borderRadius: "50%", background: `rgba(38,128,235,${0.22 * (1 - tp.q)})`, border: `2px solid rgba(38,128,235,${0.45 * (1 - tp.q)})` }} />
+                ) : null,
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
 /* ================= cover: chart close-up → phone → desktop → back ================= */
-export const CU = { pullA: 1.0, pullB: 4.8, unfA: 5.8, unfB: 7.8, foldA: 18.6, foldB: 20.2, pushA: 20.4, end: 22.2 };
+export const CU = { pullA: 1.0, pullB: 4.8, unfA: 5.8, unfB: 7.8, foldA: 18.4, foldB: 20.8, pushA: 20.5, end: 23.6 };
 const DESK_SHIFT = 7.8 - 5.6; // desktop timeline time = t - DESK_SHIFT
 export const CoverUnfold: React.FC = () => {
   const t = useT();
@@ -82,12 +79,13 @@ export const CoverUnfold: React.FC = () => {
   const m = (s - 1) / (S0 - 1);
   const det = Math.min(interpolate(t, [1.3, 2.3, 3.1, 4.0], [0, 1, 2, 3], cl), 3 - 3 * push);
   const p = r(t, CU.unfA, CU.unfB) * (1 - r(t, CU.foldA, CU.foldB));
-  const u = Math.min(16.0, Math.max(5.6, t - DESK_SHIFT));
+  const u = Math.min(16.8, Math.max(5.6, t - DESK_SHIFT));
+  const tip = r(t, 2.5, 3.1, out) * (1 - r(t, 4.4, 5.0));
   const cx = 720;
   const cy = 450;
   // chart centre inside the phone: screen x 187, y ≈ 56 + 47 + 8 + 107
-  const TX = cx - ((W + 22) * k) / 2 + (11 + 187) * k;
-  const TY = cy - ((H + 22) * k) / 2 + (11 + 218) * k;
+  const TX = cx - (W * k) / 2 + 187 * k;
+  const TY = cy - (H * k) / 2 + 218 * k;
   return (
     <AbsoluteFill style={{ fontFamily: F, overflow: "hidden" }}>
       <style>{fontCss2}</style>
@@ -101,7 +99,7 @@ export const CoverUnfold: React.FC = () => {
           dw={1280}
           cx={cx}
           cy={cy}
-          phone={flowScreen(0, det)}
+          phone={flowScreen(0, det, tip)}
           desk={(enter) => <DeskApp t={u} enter={enter} cursor={p > 0.98 ? undefined : 0} />}
         />
       </AbsoluteFill>
@@ -125,55 +123,50 @@ export const DealUnfold: React.FC = () => {
   );
 };
 
-/* ================= referral chapter: phone → desktop page with the full network tree ================= */
-const RefMain: React.FC<{ t: number; enter: number }> = ({ t, enter }) => {
-  const lv = r(t, 1.2, 2.0);
-  const flowT = (t % 2.4) / 2.4;
-  const you = { x: 470, y: 130 };
-  const l1 = [
-    { x: 200, y: 400, av: "helen", n: "Helen Dominik", usd: "$660.66" },
-    { x: 470, y: 400, av: "wendy", n: "Wendy Bekken", usd: "$220.22" },
-    { x: 740, y: 400, av: "sara", n: "Sara Bailey", usd: "$110.11" },
-  ];
-  const l2 = L2.map((x, i) => ({ ...x, x: 60 + i * 140, y: 700 }));
-  const e2 = Math.max(0, Math.min(1, (enter - 0.4) / 0.6));
+/* ================= referral chapter: phone → desktop page with earnings and payout history ================= */
+const PAYOUTS = [
+  { m: "Dec", v: 9.9, st: "Next payout · 1 Jan" },
+  { m: "Nov", v: 12.4, st: "Paid" },
+  { m: "Oct", v: 10.8, st: "Paid" },
+  { m: "Sep", v: 9.6, st: "Paid" },
+  { m: "Aug", v: 7.3, st: "Paid" },
+  { m: "Jul", v: 6.2, st: "Paid" },
+];
+const RefMain: React.FC<{ t: number }> = ({ t }) => {
+  const grow = r(t, 0.2, 1.6, out);
+  const rows = (i: number) => r(t, 0.6 + i * 0.12, 1.1 + i * 0.12, out);
+  const bars = [...PAYOUTS].reverse();
+  const box = { background: "#fff", borderRadius: 20, boxShadow: "0 8px 24px rgba(17,18,24,.06)" } as const;
   return (
-    <div style={{ display: "flex", gap: 22 }}>
-      <div style={{ width: 560, display: "flex", flexDirection: "column", gap: 20, opacity: e2, translate: `${-40 * (1 - e2)}px 0` }}>
-        <div style={{ borderRadius: 24, padding: 28, color: "#fff", background: `linear-gradient(140deg, #2a4a9e 0%, ${T.navy} 100%)`, boxShadow: "0 16px 40px rgba(16,34,87,.3)" }}>
-          <div style={{ fontSize: 15, opacity: 0.75 }}>Earned in December</div>
+    <div style={{ display: "flex", gap: 24 }}>
+      <div style={{ width: 480, display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ borderRadius: 22, padding: 28, color: "#fff", background: INK_CARD, boxShadow: "0 16px 40px rgba(38,128,235,.28)", position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", right: -40, top: -46, opacity: 0.22 }}>
+            <Mark s={220} c="#cfe0ff" />
+          </div>
+          <div style={{ fontSize: 15, opacity: 0.8 }}>Earned in December</div>
           <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 46 }}>$990.99</div>
           <div style={{ fontSize: 18, opacity: 0.85 }}>9.9 STM</div>
           <div style={{ display: "flex", gap: 30, marginTop: 22, fontSize: 15 }}>
             <div>
-              <div style={{ opacity: 0.7 }}>From deals</div>
+              <div style={{ opacity: 0.75 }}>From deals</div>
               <b>$0.99 · 0.9 STM</b>
             </div>
             <div>
-              <div style={{ opacity: 0.7 }}>From tariffs</div>
+              <div style={{ opacity: 0.75 }}>From tariffs</div>
               <b>$990.00 · 9.0 STM</b>
             </div>
           </div>
         </div>
-        <div style={{ display: "flex", gap: 14 }}>
-          {[
-            ["42", "Network members"],
-            ["3", "Invited by you"],
-            ["56.23", "STM total"],
-          ].map(([v, l]) => (
-            <div key={l} style={{ flex: 1, background: "#fff", borderRadius: 18, padding: 18, boxShadow: "0 8px 24px rgba(22,20,46,.06)" }}>
-              <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 28 }}>{v}</div>
-              <div style={{ fontSize: 14, color: T.mute }}>{l}</div>
-            </div>
-          ))}
-        </div>
-        <div style={{ background: "#fff", borderRadius: 22, boxShadow: "0 8px 24px rgba(22,20,46,.06)", padding: "6px 0" }}>
-          {L1.map((x, i) => (
-            <div key={x.n} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 22px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
-              <Av src={x.av} s={42} />
+        <InviteLink big copied={r(t, 2.2, 2.3) * (1 - r(t, 4.2, 4.3))} />
+        <div style={{ ...box, padding: "6px 0" }}>
+          <div style={{ padding: "14px 22px 6px", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.faint }}>Friends you invited</div>
+          {INVITED.map((x, i) => (
+            <div key={x.n} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 22px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
+              <Av src={x.av} s={40} />
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 16 }}>{x.n}</div>
-                <div style={{ fontSize: 13, color: T.mute }}>{x.sub} invited</div>
+                <div style={{ fontSize: 13, color: T.mute }}>{x.since}</div>
               </div>
               <div style={{ textAlign: "right" }}>
                 <div style={{ fontWeight: 700, fontSize: 16 }}>{x.usd}</div>
@@ -183,66 +176,53 @@ const RefMain: React.FC<{ t: number; enter: number }> = ({ t, enter }) => {
           ))}
         </div>
       </div>
-      <div style={{ flex: 1, height: 1000, background: "#fff", borderRadius: 24, boxShadow: "0 8px 24px rgba(22,20,46,.06)", position: "relative", overflow: "hidden", opacity: e2, translate: `${60 * (1 - e2)}px 0` }}>
-        <div style={{ position: "absolute", left: 30, top: 26, fontFamily: MF, fontWeight: 500, fontSize: 24 }}>Your network</div>
-        <div style={{ position: "absolute", right: 30, top: 26, display: "flex", gap: 8 }}>
-          {["Level 1 · 3", "Level 2 · 39"].map((x, i) => (
-            <div key={x} style={{ padding: "8px 14px", borderRadius: 12, fontSize: 14, fontWeight: 700, background: (i === 0 ? lv < 0.5 : lv >= 0.5) ? T.ink : T.page, color: (i === 0 ? lv < 0.5 : lv >= 0.5) ? "#fff" : T.mute }}>{x}</div>
-          ))}
+      <div style={{ flex: 1, ...box, padding: "26px 30px", height: 700, boxSizing: "border-box" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
+          <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 24, flex: 1 }}>Payouts in STM</div>
+          <div style={{ fontSize: 14, color: T.mute, fontWeight: 600 }}>Paid once a month · 56.23 STM earned in total</div>
         </div>
-        <svg width="1000" height="1000" style={{ position: "absolute", left: 30, top: 60 }}>
-          {l1.map((n, i) => (
-            <path key={i} d={`M${you.x} ${you.y + 60} C ${you.x} ${you.y + 170}, ${n.x} ${n.y - 170}, ${n.x} ${n.y - 56}`} stroke="#b7c6ea" strokeWidth="3" fill="none" />
-          ))}
-          {l2.map((n, i) => (
-            <path key={i} d={`M${l1[0].x} ${l1[0].y + 70} C ${l1[0].x} ${l1[0].y + 170}, ${n.x} ${n.y - 150}, ${n.x} ${n.y - 44}`} stroke="#d3dcf2" strokeWidth="3" fill="none" opacity={lv} />
-          ))}
-        </svg>
-        <div style={{ position: "absolute", left: 30, top: 60, width: 1000, height: 1000 }}>
-          {l1.map((n, i) => {
-            const q = (flowT + i * 0.33) % 1;
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 26, height: 220, marginTop: 30, padding: "0 6px", borderBottom: `1px solid ${T.line}` }}>
+          {bars.map((b, i) => {
+            const last = i === bars.length - 1;
+            const g = Math.max(0, Math.min(1, grow * 1.6 - i * 0.12));
             return (
-              <div key={i} style={{ position: "absolute", left: n.x + (you.x - n.x) * q - 15, top: n.y - 56 + (you.y + 60 - (n.y - 56)) * q - 15, opacity: Math.sin(q * Math.PI) }}>
-                <Coin k="stm" s={30} />
+              <div key={b.m} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: last ? T.violet : T.ink2, opacity: g }}>{b.v.toFixed(1)}</div>
+                <div style={{ width: "100%", height: b.v * 14 * g, borderRadius: "10px 10px 0 0", background: last ? "repeating-linear-gradient(135deg, #cfe2fb 0 8px, #e7f0fd 8px 16px)" : "linear-gradient(180deg,#3a8df2,#2680eb)", boxShadow: last ? `inset 0 0 0 1.5px ${T.violet}` : "none" }} />
               </div>
             );
           })}
-          <div style={{ position: "absolute", left: you.x - 60, top: you.y - 60 }}>
-            <Av src="simon" s={120} ring={T.violet} />
-          </div>
-          <div style={{ position: "absolute", left: you.x + 80, top: you.y - 34, fontFamily: MF, fontWeight: 500, fontSize: 26 }}>
-            You
-            <div style={{ fontFamily: F, fontSize: 16, color: T.violet, fontWeight: 700 }}>+9.9 STM this month</div>
-          </div>
-          {l1.map((n) => (
-            <div key={n.av} style={{ position: "absolute", left: n.x - 50, top: n.y - 50, width: 100, textAlign: "center" }}>
-              <Av src={n.av} s={100} ring={n.av === "helen" ? `rgba(38,128,235,${0.25 + 0.75 * lv})` : undefined} />
-              <div style={{ position: "absolute", left: -60, right: -60, top: 110, fontWeight: 700, fontSize: 16 }}>{n.n}</div>
-              <div style={{ position: "absolute", left: -60, right: -60, top: 132, fontSize: 14, color: T.mute }}>{n.usd}</div>
+        </div>
+        <div style={{ display: "flex", gap: 26, padding: "10px 6px 0" }}>
+          {bars.map((b) => (
+            <div key={b.m} style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: T.mute }}>{b.m}</div>
+          ))}
+        </div>
+        <div style={{ marginTop: 26 }}>
+          {PAYOUTS.slice(0, 5).map((x, i) => (
+            <div key={x.m} style={{ display: "flex", alignItems: "center", padding: "13px 0", borderTop: `1px solid ${T.line}`, opacity: rows(i), translate: `0 ${10 * (1 - rows(i))}px` }}>
+              <div style={{ width: 40, height: 40, borderRadius: 12, background: T.violetSoft, display: "flex", alignItems: "center", justifyContent: "center", marginRight: 14 }}>
+                <Coin k="stm" s={24} />
+              </div>
+              <div style={{ flex: 1, fontWeight: 700, fontSize: 16 }}>{x.m} 2018</div>
+              <div style={{ width: 120, fontWeight: 700, fontSize: 16 }}>{x.v.toFixed(1)} STM</div>
+              <div style={{ width: 210, textAlign: "right" }}>
+                <span style={{ padding: "5px 10px", borderRadius: 8, fontSize: 13, fontWeight: 700, background: i === 0 ? T.violetSoft : T.greenSoft, color: i === 0 ? T.violet : T.green }}>{x.st}</span>
+              </div>
             </div>
           ))}
-          {l2.map((n, i) => {
-            const o = Math.max(0, Math.min(1, (lv - i * 0.12) / 0.5));
-            return (
-              <div key={n.av} style={{ position: "absolute", left: n.x - 40, top: n.y - 40, width: 80, textAlign: "center", opacity: o, scale: `${0.7 + 0.3 * o}` }}>
-                <Av src={n.av} s={80} />
-                <div style={{ position: "absolute", left: -50, right: -50, top: 88, fontWeight: 700, fontSize: 14 }}>{n.n.split(" ")[0]}</div>
-                <div style={{ position: "absolute", left: -50, right: -50, top: 106, fontSize: 13, color: T.mute }}>{n.usd}</div>
-              </div>
-            );
-          })}
         </div>
-        <div style={{ position: "absolute", left: 30, bottom: 26, fontSize: 15, color: T.mute, opacity: lv }}>Level 2 · people invited by Helen Dominik</div>
       </div>
     </div>
   );
 };
-export const RU = { lvA: 1.4, lvB: 3.2, unfA: 4.4, unfB: 6.2, foldA: 11.8, foldB: 13.5, end: 14.1 };
+export const RU = { unfA: 4.4, unfB: 6.2, foldA: 11.8, foldB: 13.5, end: 14.1 };
 export const RefUnfold: React.FC = () => {
   const t = useT();
   const p = r(t, RU.unfA, RU.unfB) * (1 - r(t, RU.foldA, RU.foldB));
-  const lvl = r(t, RU.lvA, RU.lvA + 0.4) * (1 - r(t, RU.lvB, RU.lvB + 0.4));
-  const dt = Math.max(0, t - RU.unfB);
+  const draw = r(t, 0.3, 1.8, out);
+  const copied = r(t, 2.4, 2.5) * (1 - r(t, 3.9, 4.0));
+  const dt = Math.max(0, t - RU.unfA - 0.6);
   return (
     <AbsoluteFill style={{ fontFamily: F }}>
       <style>{fontCss2}</style>
@@ -253,8 +233,9 @@ export const RefUnfold: React.FC = () => {
         dw={1740}
         cx={1000}
         cy={598}
-        phone={<Referral level={lvl} />}
-        desk={(enter) => <DeskApp t={5.6} enter={enter} cursor={0} active={2} crumb="StreamDesk / Referrals" title="Referral program" main={<RefMain t={dt} enter={enter} />} />}
+        phone={<Referral draw={draw} count={draw} copied={copied} />}
+        taps={[{ x: 300, y: 422, q: (t - 2.35) / 0.5 }]}
+        desk={() => <DeskApp t={5.6} cursor={0} active={2} title="Referral program" tabs={["Overview", "Payouts"]} main={<RefMain t={dt} />} />}
       />
     </AbsoluteFill>
   );
@@ -263,7 +244,7 @@ export const RefUnfold: React.FC = () => {
 /* ================= notifications chapter: lock screen → desktop with the notification centre ================= */
 export const NU = { gap: 1.0, start: 0.4, unfA: 5.0, unfB: 6.8, foldA: 11.4, foldB: 13.0, clear: 13.2, end: 14.0 };
 const Lock: React.FC<{ t: number; clear: number }> = ({ t, clear }) => (
-  <div style={{ width: W, height: H, background: "linear-gradient(170deg, #16285e 0%, #0f1a40 60%, #0a1230 100%)", position: "relative", fontFamily: F }}>
+  <div style={{ width: W, height: H, background: "radial-gradient(90% 60% at 80% 0%, rgba(47,107,255,.35) 0%, rgba(47,107,255,0) 60%), linear-gradient(170deg, #1e2028 0%, #0d0e12 60%, #050506 100%)", position: "relative", fontFamily: F }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", color: "#fff" }}>
       <div style={{ fontWeight: 500, fontSize: 15, opacity: 0.8 }}>Saturday, 10 February</div>
       <div style={{ fontFamily: MF, fontWeight: 300, fontSize: 76, lineHeight: "84px" }}>9:41</div>
@@ -288,11 +269,11 @@ export const NotesUnfold: React.FC = () => {
   const t = useT();
   const p = r(t, NU.unfA, NU.unfB) * (1 - r(t, NU.foldA, NU.foldB));
   const clear = r(t, NU.clear, NU.end - 0.1);
-  const dt = Math.max(0, t - NU.unfB + 0.6);
+  const dt = Math.max(0, t - NU.unfA - 0.2);
   const panel = (enter: number) => {
     const e = Math.max(0, Math.min(1, (enter - 0.5) / 0.5));
     return (
-      <div style={{ position: "absolute", right: 34, top: 92, width: 520, borderRadius: 24, background: "#fff", boxShadow: "0 30px 70px rgba(16,34,87,.22)", padding: "18px 16px", opacity: e, translate: `0 ${-20 * (1 - e)}px`, zIndex: 25 }}>
+      <div style={{ position: "absolute", right: 160, top: 92, width: 480, borderRadius: 24, background: "#fff", boxShadow: "0 30px 70px rgba(10,12,20,.25)", padding: "18px 16px", opacity: e, translate: `0 ${-20 * (1 - e)}px`, zIndex: 25 }}>
         <div style={{ display: "flex", alignItems: "center", margin: "0 6px 12px" }}>
           <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 22, flex: 1 }}>Notifications</div>
           <div style={{ fontSize: 14, color: T.violet, fontWeight: 700 }}>Mark all as read</div>
@@ -301,7 +282,7 @@ export const NotesUnfold: React.FC = () => {
           const v = Math.max(0, Math.min(1, (dt - i * 0.18) / 0.5));
           return (
             <div key={i} style={{ marginBottom: 10, opacity: v, translate: `${20 * (1 - v)}px 0` }}>
-              <NoteCard n={n} w={488} />
+              <NoteCard n={n} w={448} />
             </div>
           );
         })}

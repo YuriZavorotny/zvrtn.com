@@ -3,30 +3,15 @@ import { Img, staticFile } from "remotion";
 import { MONT, ROB, S } from "./theme";
 
 /** Dotted-sphere logo mark: rings of dots, bigger and brighter towards the middle */
-export const LogoMark: React.FC<{ size?: number; spin?: number; color?: string }> = ({ size = 36, spin = 0, color = "#5b8def" }) => {
-  const dots: React.ReactNode[] = [];
-  const rings = [
-    { r: 0, n: 1, d: 2.2 },
-    { r: 4.2, n: 7, d: 2.0 },
-    { r: 8.2, n: 13, d: 1.8 },
-    { r: 12.2, n: 19, d: 1.5 },
-    { r: 16, n: 25, d: 1.1 },
-  ];
-  rings.forEach((ring, ri) =>
-    Array.from({ length: ring.n }).forEach((_, i) => {
-      const a = (i / ring.n) * Math.PI * 2 + spin * (ri % 2 ? 1 : -1) + ri * 0.4;
-      const x = 18 + ring.r * Math.cos(a);
-      const y = 18 + ring.r * Math.sin(a);
-      const op = ri === 0 ? 1 : 1 - ri * 0.13;
-      dots.push(<circle key={`${ri}-${i}`} cx={x} cy={y} r={ring.d / 2 + 0.2} fill={ri < 2 ? "#ffffff" : color} opacity={op} />);
-    }),
-  );
-  return (
-    <svg width={size} height={size} viewBox="0 0 36 36">
-      {dots}
-    </svg>
-  );
-};
+/** StreamDesk logo, dot for dot from the original artwork (viewBox 0..100) */
+const LOGO_DOTS: [number, number, number, number][] = [[42.67,2.31,1.61,1],[54.17,2.15,1.53,1],[66.76,4.63,1.44,1],[31.43,5.57,1.68,1],[77.48,9.53,1.37,1],[21.52,11.63,1.75,1],[53.81,14.24,2.46,0],[42.19,14.89,2.54,0],[65.16,16.66,2.38,0],[31.12,19.67,2.62,0],[13.57,19.99,1.84,1],[75.14,21.75,2.3,0],[49.11,25.93,3.16,1],[60.15,27.88,3.09,1],[22.9,27.91,2.69,0],[37.86,29.48,3.25,1],[83.38,28.74,2.23,0],[8.49,29.75,1.92,1],[69.43,33.38,3.01,1],[31.5,38.14,3.32,1],[49.65,38.07,3.56,0],[18.58,37.62,2.77,0],[89.58,37.73,2.15,0],[60.68,41.5,3.48,0],[6.08,40.77,1.99,1],[76.27,41.77,2.93,1],[42.13,46.16,3.65,0],[18.16,48.13,2.86,0],[31.05,49.58,3.41,1],[93.23,47.85,2.06,0],[68.2,50.44,3.41,0],[79.68,51.9,2.86,1],[6.72,52.15,2.07,1],[56.51,53.88,3.64,1],[38.27,58.52,3.48,1],[21.64,58.22,2.92,0],[93.92,59.23,1.99,0],[49.1,61.93,3.55,1],[67.67,61.83,3.34,0],[79.26,62.41,2.77,1],[10.15,62.34,2.15,1],[28.7,66.62,3.02,0],[61.1,70.52,3.24,0],[91.39,70.31,1.91,0],[38.25,72.14,3.1,0],[16.28,71.32,2.23,1],[75.11,72.1,2.71,1],[49.57,74.08,3.16,0],[24.23,78.33,2.3,1],[67.02,80.41,2.62,1],[86.08,80.09,1.83,0],[34.02,83.32,2.38,1],[56.35,85.15,2.55,1],[44.99,85.83,2.47,1],[77.89,88.41,1.75,0],[20.36,90.48,1.36,0],[67.81,94.41,1.66,0],[31.51,95.37,1.44,0],[44.32,97.85,1.5,0],[56.19,97.64,1.6,0]];
+export const LogoMark: React.FC<{ size?: number; spin?: number; color?: string }> = ({ size = 36, spin = 0, color = "#6b9bf0" }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ rotate: `${(spin * 180) / Math.PI}deg`, flexShrink: 0 }}>
+    {LOGO_DOTS.map(([x, y, r, w], i) => (
+      <circle key={i} cx={x} cy={y} r={r} fill={w ? "#ffffff" : color} />
+    ))}
+  </svg>
+);
 
 const Ico: React.FC<{ d: string; size?: number; color?: string; w?: number }> = ({ d, size = 24, color = "#fff", w = 1.8 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">

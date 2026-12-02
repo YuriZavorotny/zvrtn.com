@@ -1146,9 +1146,9 @@ def content(slug):
           chapter("A deal you can follow step by step", body(ps("A P2P deal is mostly waiting: for the seller to lock the crypto, for the payment, for the release. Every wait is a moment when people get nervous and write to support.",
               "So the deal screen answers the main question first: what is happening right now and what comes next. A progress bar shows the stage, the next action is the only button on the screen, and a timer shows how long the buyer has to pay. Payment details can be copied in one tap.")) +
               sdv("deal", "Walkthrough: picking an offer, creating an order, paying, getting the crypto, on mobile and then on desktop")) +
-          chapter("Referral program with two levels", body(ps("StreamDesk rewarded users for bringing others to the platform, with payouts in STM, the platform’s token, once a month.",
-              "The mobile screen answers three questions: how much I earned this month and from what, how big my network is, and who brings the most. Switching to the second level shows the people my referrals invited. The full tree of the network lives in the desktop version.")) +
-              sdv("referral", "Animation: referral earnings and the two levels of the network, then the full tree on desktop")) +
+          chapter("Referral program", body(ps("StreamDesk rewarded users for bringing friends to the platform, with payouts in STM, the platform’s token, once a month.",
+              "The screen answers three questions: how much I earned this month and from what, when the next payout comes, and who I invited. The invite link sits right under the numbers. On desktop, the same page adds the history of monthly payouts.")) +
+              sdv("referral", "Animation: referral earnings and the invite link on mobile, then the payout history on desktop")) +
           chapter("Notifications that keep the deal moving", body(ps("Deals move while the user is away. Every change that needs attention lands in a notification: crypto locked in the smart contract, a new reply to an order, a completed or cancelled deal, a referral reward.",
               "Each notification says what happened and what to do next, so the user can act without opening the app first.")) +
               sdv("notes", "Animation: deal and referral notifications on the lock screen, then in the desktop notification panel")) +

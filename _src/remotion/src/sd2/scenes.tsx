@@ -2,9 +2,10 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, T, fontCss2 } from "./theme";
 import { MF } from "./theme";
-import { Av, Coin, Ic, Mark, P as Pth } from "./ui";
+import { Av, Coin, Ic, Mark, P as Pth, PayIco } from "./ui";
 import { CHART_DY, Deal, Done, H, Market, NOTES, NoteCard, OFFERS, OfferCard, Order, Payments, Referral, W } from "./screens";
 import { Coins3D, CoinSpec } from "./three";
+import { Backdrop } from "./brand";
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -20,25 +21,20 @@ const pressAt = (t: number, at: number) => (t > at - 0.12 && t < at + 0.16 ? 1 :
 
 /* ---------------- device ---------------- */
 export const Device: React.FC<{ k: number; children: React.ReactNode; taps?: { x: number; y: number; q: number }[]; glare?: number }> = ({ k, children, taps = [], glare = 0.5 }) => {
-  const b = 11;
+  const b = 0;
   return (
     <div style={{ width: (W + 2 * b) * k, height: (H + 2 * b) * k, position: "relative", transformStyle: "preserve-3d" }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: 54 * k, background: "linear-gradient(145deg,#2a2638 0%,#0f0d17 45%,#1d1a28 100%)", boxShadow: `0 ${50 * k}px ${110 * k}px rgba(40,24,120,.28), 0 ${14 * k}px ${30 * k}px rgba(22,20,46,.22), inset 0 0 0 ${1.5 * k}px rgba(255,255,255,.18), 0 0 0 ${1 * k}px rgba(255,255,255,.06)` }} />
-      <div style={{ position: "absolute", left: b * k, top: b * k, width: W * k, height: H * k, borderRadius: 42 * k, overflow: "hidden", background: "#fff" }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 40 * k, boxShadow: `0 ${60 * k}px ${120 * k}px rgba(0,0,0,.7), 0 ${16 * k}px ${40 * k}px rgba(0,0,0,.4)` }} />
+      <div style={{ position: "absolute", left: b * k, top: b * k, width: W * k, height: H * k, borderRadius: 40 * k, overflow: "hidden", isolation: "isolate" }}>
         <div style={{ width: W, height: H, transformOrigin: "0 0", scale: `${k}`, position: "relative" }}>
           {children}
-          <svg width="210" height="31" viewBox="0 0 210 31" style={{ position: "absolute", left: "50%", top: 0, translate: "-50% 0" }}>
-            <path d="M0 0 H210 C203 0 201 3 201 8 C201 21 193 30 180 30 H30 C17 30 9 21 9 8 C9 3 7 0 0 0 Z" fill="#0b0a10" />
-            <circle cx="150" cy="14" r="4.2" fill="#1b1a2a" />
-            <rect x="83" y="10" width="44" height="5" rx="2.5" fill="#1b1a2a" />
-          </svg>
           {taps.map((p, i) =>
             p.q >= 0 && p.q <= 1 ? (
               <div key={i} style={{ position: "absolute", left: p.x - (14 + p.q * 26), top: p.y - (14 + p.q * 26), width: 2 * (14 + p.q * 26), height: 2 * (14 + p.q * 26), borderRadius: "50%", background: `rgba(38,128,235,${0.22 * (1 - p.q)})`, border: `2px solid rgba(38,128,235,${0.45 * (1 - p.q)})` }} />
             ) : null,
           )}
         </div>
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(115deg, rgba(255,255,255,${0.16 * glare}) 0%, rgba(255,255,255,0) 38%)`, pointerEvents: "none" }} />
+        
       </div>
     </div>
   );
@@ -62,9 +58,9 @@ export const FLOW = { hl: 0.9, tapBuy: 1.9, order: 2.05, type0: 2.6, type1: 3.4,
 const TR = 0.55;
 const BUY = { x: 301, y: 368 };
 const CTA = { x: 187, y: 754 };
-export const flowScreen = (t: number, chart?: number): React.ReactNode => {
+export const flowScreen = (t: number, chart?: number, tip?: number): React.ReactNode => {
   const F_ = FLOW;
-  const market = (hl: number) => <Market hl={hl} press={pressAt(t, F_.tapBuy)} chart={chart} />;
+  const market = (hl: number) => <Market hl={hl} press={pressAt(t, F_.tapBuy)} chart={chart} tip={tip} />;
   const order = <Order typed={ramp(t, F_.type0, F_.type1, ease)} press={pressAt(t, F_.tapCreate)} />;
   const prog = ramp(t, F_.deal + 0.4, F_.esc1) + (t > F_.tapPaid ? ramp(t, F_.rel0, F_.rel1) : 0) + ramp(t, F_.done0, F_.done1);
   const secs = Math.max(0, 899 - Math.floor(Math.max(0, t - F_.esc1) * 1));
@@ -98,13 +94,7 @@ const COVER_COINS: CoinSpec[] = [
   { sym: "₮", color: "#26a17b", edge: "#16795a", x: 4.0, y: -2.0, z: 1, r: 0.6, spin: 0.6, tilt: 0.4, bob: 0.16, ph: 3.1 },
   { sym: "S", color: "#6b4eff", edge: "#4529d8", x: -4.0, y: -2.2, z: 1.2, r: 0.55, spin: 0.9, tilt: -0.35, bob: 0.2, ph: 4.4 },
 ];
-const Dark: React.FC = () => (
-  <>
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 75% at 50% 42%, #24203a 0%, #121019 55%, #08070c 100%)" }} />
-    <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.09) 1.3px, transparent 1.4px)", backgroundSize: "34px 34px", maskImage: "radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 80%)" }} />
-    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 55%, rgba(38,128,235,.35) 0%, rgba(38,128,235,0) 38%)" }} />
-  </>
-);
+const Dark: React.FC = () => <Backdrop />;
 export const COVER = { intro: 5.6, out: 1.7 };
 export const COVER_END = COVER.intro + FLOW.end + COVER.out;
 const cine = Easing.bezier(0.7, 0, 0.18, 1);
@@ -256,22 +246,22 @@ export const Escrow: React.FC = () => {
       <style>{fontCss2}</style>
       <Dark />
       <svg width="2000" height="1196" style={{ position: "absolute", inset: 0 }}>
-        <path d={`M${sx} 560 Q ${(sx + cx) / 2} 120 ${cx} 560`} stroke="#5a4aa8" strokeWidth="4" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
-        <path d={`M${cx} 560 Q ${(cx + bx) / 2} 120 ${bx} 560`} stroke="#5a4aa8" strokeWidth="4" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
+        <path d={`M${sx} 560 Q ${(sx + cx) / 2} 120 ${cx} 560`} stroke="#3a4a6e" strokeWidth="4" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
+        <path d={`M${cx} 560 Q ${(cx + bx) / 2} 120 ${bx} 560`} stroke="#3a4a6e" strokeWidth="4" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
         <path d={`M${bx} 900 Q ${cx} 1240 ${sx} 900`} stroke="#2c7a58" strokeWidth="4" strokeDasharray="4 14" strokeLinecap="round" fill="none" />
       </svg>
       <Party x={sx} av="alex" role="Seller" name="Alexander" note={<Pill c={T.green} bg={T.greenSoft} o={ramp(t, ESC.payB - 0.1, ESC.payB + 0.3)}><Ic d={Pth.check} s={24} c={T.green} w={3} /> 240 USD received</Pill>} />
       <Party x={bx} av="wendy" role="Buyer" name="Wendy" note={<Pill c={T.violet} bg={T.violetSoft} o={ramp(t, ESC.relB - 0.1, ESC.relB + 0.3)}>+0.02315213 BTC</Pill>} />
       <div style={{ position: "absolute", left: cx - 200, top: 330, width: 400, textAlign: "center" }}>
         <div style={{ position: "relative", width: 260, height: 290, margin: "0 auto" }}>
-          <svg width="260" height="290" viewBox="0 0 260 290" style={{ position: "absolute", inset: 0, filter: "drop-shadow(0 30px 50px rgba(16,34,87,.35))" }}>
+          <svg width="260" height="290" viewBox="0 0 260 290" style={{ position: "absolute", inset: 0, filter: "drop-shadow(0 30px 60px rgba(47,107,255,.28))" }}>
             <defs>
               <linearGradient id="hx" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#3a5bb5" />
-                <stop offset="1" stopColor="#102257" />
+                <stop offset="0" stopColor="#2b2e39" />
+                <stop offset="1" stopColor="#0b0c10" />
               </linearGradient>
             </defs>
-            <path d="M130 8 L246 75 L246 215 L130 282 L14 215 L14 75 Z" fill="url(#hx)" />
+            <path d="M130 8 L246 75 L246 215 L130 282 L14 215 L14 75 Z" fill="url(#hx)" stroke="rgba(91,141,239,.55)" strokeWidth="2" />
             <path d="M130 8 L246 75 L130 142 L14 75 Z" fill="rgba(255,255,255,.16)" />
             <path d="M130 142 L130 282" stroke="rgba(255,255,255,.18)" strokeWidth="2" />
           </svg>
@@ -280,7 +270,7 @@ export const Escrow: React.FC = () => {
           </div>
         </div>
         <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 36, color: "#fff", marginTop: 26 }}>Smart contract</div>
-        <div style={{ fontWeight: 600, fontSize: 24, color: "#9d98bd", marginTop: 4 }}>Ethereum · NEO</div>
+        <div style={{ fontWeight: 600, fontSize: 24, color: "#8b8f9e", marginTop: 4 }}>Ethereum · NEO</div>
         <div style={{ height: 60, display: "flex", justifyContent: "center", alignItems: "center", marginTop: 10 }}>
           <Pill c={T.violet} bg={T.violetSoft} o={locked ? 1 : 0}>
             <Ic d={Pth.lock} s={22} c={T.violet} w={2.6} /> 0.02315213 BTC locked
@@ -304,10 +294,10 @@ export const Escrow: React.FC = () => {
       )}
       <div style={{ position: "absolute", left: 0, right: 0, top: 88, display: "flex", justifyContent: "center", gap: 18 }}>
         {["1  Seller’s BTC goes into the smart contract", "2  Buyer pays the seller directly", "3  Contract releases BTC to the buyer"].map((s, i) => (
-          <div key={i} style={{ padding: "16px 26px", borderRadius: 20, fontFamily: MF, fontWeight: 500, fontSize: 25, background: stage === i ? T.violet : "rgba(255,255,255,.07)", color: stage === i ? "#fff" : "#9d98bd", whiteSpace: "pre" }}>{s}</div>
+          <div key={i} style={{ padding: "16px 26px", borderRadius: 20, fontFamily: MF, fontWeight: 500, fontSize: 25, background: stage === i ? T.violet : "rgba(255,255,255,.07)", color: stage === i ? "#fff" : "#8b8f9e", whiteSpace: "pre" }}>{s}</div>
         ))}
       </div>
-      <AbsoluteFill style={{ background: "#121019", opacity: (1 - fade) * 0.85 }} />
+      <AbsoluteFill style={{ background: "#050506", opacity: (1 - fade) * 0.85 }} />
     </AbsoluteFill>
   );
 };
@@ -377,7 +367,7 @@ export const ReferralChapter: React.FC = () => {
       {l2.map((n, i) => (
         <Node key={n.av} x={n.x} y={n.y} av={n.av} s={84} o={ramp(lv, i * 0.12, i * 0.12 + 0.5, ease)} />
       ))}
-      <div style={{ position: "absolute", left: 940 - 60, top: 990, opacity: lv, fontFamily: MF, fontWeight: 500, fontSize: 24, color: "#9d98bd" }}>Level 2 · Helen’s referrals</div>
+      <div style={{ position: "absolute", left: 940 - 60, top: 990, opacity: lv, fontFamily: MF, fontWeight: 500, fontSize: 24, color: "#8b8f9e" }}>Level 2 · Helen’s referrals</div>
       <div style={{ position: "absolute", left: 1080, top: 680, display: "flex", gap: 14, opacity: 1 - lv * 0.4 }}>
         <div style={{ padding: "10px 18px", borderRadius: 14, background: "#fff", fontFamily: MF, fontWeight: 500, fontSize: 22, color: T.ink }}>Level 1 · 3 people</div>
       </div>
@@ -469,11 +459,16 @@ export const MarketStill: React.FC = () => {
         { x: 1000, y: 640, t: "Price and limits in USD" },
         { x: 1430, y: 640, t: "One tap to buy" },
       ].map((c) => (
-        <div key={c.t} style={{ position: "absolute", left: c.x, top: c.y, padding: "12px 20px", borderRadius: 16, background: T.violet, color: "#fff", fontFamily: MF, fontWeight: 500, fontSize: 24 }}>{c.t}</div>
+        <div key={c.t} style={{ position: "absolute", left: c.x, top: c.y, height: 52, padding: "0 22px 0 18px", borderRadius: 26, background: "rgba(255,255,255,.06)", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.14)", backdropFilter: "blur(8px)", color: "#e8ecf6", fontFamily: MF, fontWeight: 500, fontSize: 23, display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ width: 8, height: 8, borderRadius: 4, background: "#6b9bf0", boxShadow: "0 0 12px #6b9bf0" }} />
+          {c.t}
+        </div>
       ))}
       <div style={{ position: "absolute", left: 1000, top: 760, display: "flex", gap: 12, transformOrigin: "0 0", scale: "1.6" }}>
-        {["PayPal", "Bank card", "Skrill"].map((p, i) => (
-          <div key={p} style={{ height: 34, padding: "0 14px", borderRadius: 17, background: i === 0 ? T.violet : "#fff", color: i === 0 ? "#fff" : T.ink2, fontWeight: 700, fontSize: 13, display: "flex", alignItems: "center", boxShadow: "0 6px 16px rgba(60,40,160,.1)" }}>{p}</div>
+        {["PayPal", "Bank card", "Skrill"].map((p) => (
+          <div key={p} style={{ height: 36, padding: "0 14px 0 8px", borderRadius: 18, background: "#fff", color: T.ink, fontWeight: 700, fontSize: 13, display: "flex", alignItems: "center", gap: 8, boxShadow: "0 6px 16px rgba(0,0,0,.25)" }}>
+            <PayIco m={p} s={22} /> {p}
+          </div>
         ))}
       </div>
       <div style={{ position: "absolute", left: 1000, top: 850, width: 700, fontWeight: 600, fontSize: 26, lineHeight: "38px", color: "#c9c5e0" }}>Filters by coin, payment method and amount keep only the offers that fit the deal.</div>

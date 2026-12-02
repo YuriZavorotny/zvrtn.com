@@ -1,11 +1,13 @@
+import { INK_CARD } from "./brand";
 import React from "react";
 import { F, T } from "./theme";
 import { MF } from "./theme";
-import { AppBar, Av, Badge, BellBtn, Btn, Card, Chip, Coin, Ic, P, Stars, TabBar } from "./ui";
+import { AppBar, Av, Badge, BellBtn, Btn, Card, Chip, Coin, Ic, Mark, P, Pay, PayIco, Stars, TabBar } from "./ui";
 
 export const W = 375;
 export const H = 812;
-const Scr: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = T.page }) => (
+// the top 103px sit under the dark app bar: painting them dark keeps the clipped edge free of light seams
+const Scr: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = `linear-gradient(180deg, #111218 0, #111218 102px, ${T.page} 102px)` }) => (
   <div style={{ position: "relative", width: W, height: H, background: bg, overflow: "hidden", fontFamily: F, color: T.ink }}>{children}</div>
 );
 const Lbl: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <div style={{ fontSize: 12, fontWeight: 600, color: T.mute, ...style }}>{children}</div>;
@@ -20,7 +22,7 @@ export const OFFERS: Offer[] = [
 ];
 export const CARD_Y = (i: number) => 255 + i * 152;
 export const OfferCard: React.FC<{ o: Offer; hl?: number; press?: number }> = ({ o, hl = 0, press = 0 }) => (
-  <Card p={14} style={{ height: 140, boxSizing: "border-box", boxShadow: hl ? `0 0 0 2px rgba(38,128,235,${hl}), 0 10px 28px rgba(38,128,235,${0.18 * hl})` : undefined }}>
+  <Card p={16} style={{ height: 140, boxSizing: "border-box", position: "relative", boxShadow: hl ? `0 0 0 2px rgba(38,128,235,${hl}), 0 10px 28px rgba(38,128,235,${0.18 * hl})` : undefined }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <Av src={o.av} s={34} ok />
       <div style={{ flex: 1 }}>
@@ -31,20 +33,18 @@ export const OfferCard: React.FC<{ o: Offer; hl?: number; press?: number }> = ({
       </div>
       {o.online && <Badge tone="green">Online</Badge>}
     </div>
-    <div style={{ display: "flex", alignItems: "flex-end", marginTop: 12 }}>
-      <div style={{ flex: 1 }}>
-        <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 21, letterSpacing: "-0.02em" }}>
-          {o.price} <span style={{ fontSize: 12, color: T.mute, fontWeight: 700 }}>USD</span>
-        </div>
-        <div style={{ fontSize: 11.5, color: T.mute, fontWeight: 600, marginTop: 2 }}>Limit {o.lim} USD</div>
-        <div style={{ display: "flex", gap: 5, marginTop: 7 }}>
-          {o.pay.map((p) => (
-            <Chip key={p} small>
-              {p}
-            </Chip>
-          ))}
-        </div>
+    <div style={{ marginTop: 9 }}>
+      <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 21, lineHeight: "24px", letterSpacing: "-0.02em" }}>
+        {o.price} <span style={{ fontSize: 12, color: T.mute, fontWeight: 700 }}>USD</span>
       </div>
+      <div style={{ fontSize: 11.5, lineHeight: "15px", color: T.mute, fontWeight: 600 }}>Limit {o.lim} USD</div>
+      <div style={{ display: "flex", gap: 5, marginTop: 6 }}>
+        {o.pay.map((p) => (
+          <Pay key={p} m={p} small />
+        ))}
+      </div>
+    </div>
+    <div style={{ position: "absolute", right: 16, bottom: 16 }}>
       <Btn h={38} w={84} fs={14} press={press}>
         Buy
       </Btn>
@@ -71,7 +71,7 @@ export const CANDLES = (() => {
   return out.map((x) => ({ o: x.o * k, c: x.c * k, h: x.h * k, l: x.l * k, v: x.v }));
 })();
 const lay = (det: number, i: number) => Math.max(0, Math.min(1, det - i));
-export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w = 339 }) => {
+export const ChartCard: React.FC<{ det?: number; w?: number; tip?: number }> = ({ det = 0, w = 339, tip }) => {
   const ch = 104;
   const lo = Math.min(...CANDLES.map((c) => c.l)) - 40;
   const hi = Math.max(...CANDLES.map((c) => c.h)) + 40;
@@ -84,6 +84,7 @@ export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w =
   const L1 = lay(det, 0);
   const L2 = lay(det, 1);
   const L3 = lay(det, 2);
+  const TP = tip ?? L1;
   const last = CANDLES[CANDLES.length - 1];
   const hiI = CANDLES.reduce((b, c, i) => (c.h > CANDLES[b].h ? i : b), 0);
   const loI = CANDLES.reduce((b, c, i) => (c.l < CANDLES[b].l ? i : b), 0);
@@ -126,13 +127,13 @@ export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w =
           })}
           <path d={ma.map((v, i) => `${i ? "L" : "M"}${(i * cw + cw / 2).toFixed(1)} ${y(v).toFixed(1)}`).join(" ")} stroke="#2f6bff" strokeWidth="1.6" fill="none" opacity={L2} strokeDasharray={`${400 * L2} 400`} />
           <line x1="0" x2={w - 28} y1={y(last.c)} y2={y(last.c)} stroke={T.green} strokeWidth="0.8" strokeDasharray="3 2" opacity={L1} />
-          <line x1={(CANDLES.length - 4) * cw + cw / 2} x2={(CANDLES.length - 4) * cw + cw / 2} y1="0" y2={ch} stroke={T.ink} strokeWidth="0.6" strokeDasharray="2 2" opacity={L1 * 0.6} />
-          <circle cx={(CANDLES.length - 4) * cw + cw / 2} cy={y(CANDLES[CANDLES.length - 4].c)} r={3 * L1} fill={T.ink} stroke="#fff" strokeWidth="1.2" />
+          <line x1={(CANDLES.length - 4) * cw + cw / 2} x2={(CANDLES.length - 4) * cw + cw / 2} y1="0" y2={ch} stroke={T.ink} strokeWidth="0.6" strokeDasharray="2 2" opacity={TP * 0.5} />
+          <circle cx={(CANDLES.length - 4) * cw + cw / 2} cy={y(CANDLES[CANDLES.length - 4].c)} r={3} fill={T.ink} stroke="#fff" strokeWidth="1.2" opacity={TP} />
         </svg>
         <div style={{ position: "absolute", right: -6, top: y(last.c) - 9, padding: "2px 5px", borderRadius: 5, background: T.green, color: "#fff", fontSize: 8.5, fontWeight: 700, opacity: L1, scale: `${0.6 + 0.4 * L1}` }}>10,366</div>
         <div style={{ position: "absolute", left: hiI * cw - 14, top: y(CANDLES[hiI].h) - 14, fontSize: 8, fontWeight: 700, color: T.mute, opacity: L3 }}>H 10,412</div>
         <div style={{ position: "absolute", left: loI * cw - 4, top: y(CANDLES[loI].l) + 2, fontSize: 8, fontWeight: 700, color: T.mute, opacity: L3 }}>L 9,402</div>
-        <div style={{ position: "absolute", left: (CANDLES.length - 4) * cw - 64, top: 4, padding: "4px 7px", borderRadius: 7, background: T.ink, color: "#fff", fontSize: 8.5, fontWeight: 700, lineHeight: "12px", opacity: L1, scale: `${0.7 + 0.3 * L1}`, transformOrigin: "100% 0" }}>
+        <div style={{ position: "absolute", left: (CANDLES.length - 4) * cw - 64, top: 4, padding: "4px 7px", borderRadius: 7, background: T.ink, color: "#fff", fontSize: 8.5, fontWeight: 700, lineHeight: "12px", opacity: TP, translate: `0 ${4 * (1 - TP)}px`, boxShadow: "0 4px 10px rgba(17,18,24,.18)" }}>
           O 10,201 · C 10,288
           <br />
           27 Jan, 14:00
@@ -146,17 +147,17 @@ export const ChartCard: React.FC<{ det?: number; w?: number }> = ({ det = 0, w =
   );
 };
 export const CHART_DY = 222;
-export const Market: React.FC<{ hl?: number; press?: number; scroll?: number; chart?: number }> = ({ hl = 0, press = 0, scroll = 0, chart }) => (
+export const Market: React.FC<{ hl?: number; press?: number; scroll?: number; chart?: number; tip?: number }> = ({ hl = 0, press = 0, scroll = 0, chart, tip }) => (
   <Scr>
         <AppBar logo right={<BellBtn />} />
     <div style={{ translate: `0 ${-scroll}px` }}>
       {chart !== undefined && (
         <div style={{ margin: "8px 18px 0", height: 214 }}>
-          <ChartCard det={chart} />
+          <ChartCard det={chart} tip={tip} />
         </div>
       )}
-      <div style={{ margin: "8px 18px 0", height: 44, borderRadius: 14, background: "#e9e7f6", padding: 4, display: "flex", boxSizing: "border-box" }}>
-        <div style={{ flex: 1, borderRadius: 11, background: "#fff", boxShadow: "0 2px 6px rgba(22,20,46,.08)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: T.green }}>Buy</div>
+      <div style={{ margin: "8px 18px 0", height: 44, borderRadius: 14, background: "#eceef4", padding: 4, display: "flex", boxSizing: "border-box" }}>
+        <div style={{ flex: 1, borderRadius: 11, background: "#fff", boxShadow: "0 2px 6px rgba(22,20,46,.08)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: T.violet }}>Buy</div>
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: T.mute }}>Sell</div>
       </div>
       <div style={{ display: "flex", gap: 7, margin: "12px 18px 0" }}>
@@ -175,7 +176,7 @@ export const Market: React.FC<{ hl?: number; press?: number; scroll?: number; ch
       </div>
       <div style={{ display: "flex", gap: 7, margin: "10px 18px 0", alignItems: "center" }}>
         <Chip>
-          PayPal <Ic d={P.chevD} s={13} w={2.4} />
+          <PayIco m="PayPal" s={18} /> PayPal <Ic d={P.chevD} s={13} w={2.4} />
         </Chip>
         <Chip>
           240 USD <Ic d={P.chevD} s={13} w={2.4} />
@@ -354,7 +355,7 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
 
 /* ---------------- Done ---------------- */
 export const Done: React.FC<{ pop?: number; press?: number }> = ({ pop = 1, press = 0 }) => (
-  <Scr bg="linear-gradient(180deg, #e9fbf2 0%, #f5f4ff 46%)">
+  <Scr bg="linear-gradient(180deg, #111218 0, #111218 102px, #e9fbf2 102px, #f5f4ff 46%)">
         <AppBar title="Done" right={<Ic d={P.x} s={22} c="#fff" w={2.2} />} />
     <div style={{ textAlign: "center", padding: "26px 18px 0" }}>
       <div style={{ position: "relative", width: 116, height: 116, margin: "0 auto", scale: `${0.4 + 0.6 * pop}`, opacity: Math.min(1, pop * 2) }}>
@@ -410,23 +411,41 @@ export const L2: R[] = [
   { n: "Jeremy Cavish", av: "jeremy", sub: 0, usd: "$50.05", stm: "0.5 STM" },
 ];
 const SPARK = [12, 18, 15, 24, 22, 31, 29, 38, 35, 46, 44, 58];
-export const Referral: React.FC<{ draw?: number; count?: number; level?: number }> = ({ draw = 1, count = 1, level = 0 }) => {
+export const INVITED: { n: string; av: string; since: string; usd: string; stm: string }[] = [
+  { n: "Helen Dominik", av: "helen", since: "Joined in October", usd: "$660.66", stm: "6.6 STM" },
+  { n: "Wendy Bekken", av: "wendy", since: "Joined in November", usd: "$220.22", stm: "2.2 STM" },
+  { n: "Sara Bailey", av: "sara", since: "Joined in November", usd: "$110.11", stm: "1.1 STM" },
+];
+export const InviteLink: React.FC<{ copied?: number; big?: boolean }> = ({ copied = 0, big }) => (
+  <Card p={big ? 20 : 14} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ fontSize: big ? 13 : 11, color: T.mute, fontWeight: 600 }}>Your invite link</div>
+      <div style={{ fontWeight: 700, fontSize: big ? 17 : 13.5, marginTop: 2 }}>streamdesk/invite/MICHAEL24</div>
+    </div>
+    <div style={{ position: "relative", height: big ? 40 : 34, width: big ? 110 : 92, borderRadius: 10, background: copied > 0.5 ? T.greenSoft : T.violetSoft, color: copied > 0.5 ? T.green : T.violet, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontWeight: 700, fontSize: big ? 14 : 12.5, scale: `${1 - 0.05 * Math.sin(Math.min(1, copied * 2) * Math.PI)}` }}>
+      <Ic d={copied > 0.5 ? P.check : P.copy} s={big ? 17 : 15} c={copied > 0.5 ? T.green : T.violet} w={2.4} />
+      {copied > 0.5 ? "Copied" : "Copy"}
+    </div>
+  </Card>
+);
+/** Referral program: what I earned, when it is paid out, who I invited. No network trees. */
+export const Referral: React.FC<{ draw?: number; count?: number; copied?: number; level?: number }> = ({ draw = 1, count = 1, copied = 0 }) => {
   const pts = SPARK.map((v, i) => [(i / (SPARK.length - 1)) * 290, 54 - v * 0.82] as const);
   const n = Math.max(2, Math.ceil(draw * pts.length));
   const d = pts.slice(0, n).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
-  const list = level < 0.5 ? L1 : L2;
   return (
     <Scr>
-            <AppBar title="Referral program" right={<BellBtn n={0} />} />
+      <AppBar title="Referral program" right={<BellBtn n={0} />} />
       <div style={{ padding: "8px 18px 0" }}>
-        <div style={{ borderRadius: 24, padding: 18, height: 200, boxSizing: "border-box", background: "linear-gradient(140deg, #2a4a9e 0%, #1a2f6e 60%, #102257 100%)", color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(16,34,87,.35)" }}>
-          <div style={{ position: "absolute", right: -40, top: -50, width: 180, height: 180, borderRadius: "50%", background: "rgba(255,255,255,.08)" }} />
+        <div style={{ borderRadius: 24, padding: 18, height: 200, boxSizing: "border-box", background: INK_CARD, color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(38,128,235,.3)" }}>
+          <div style={{ position: "absolute", right: -34, top: -38, opacity: 0.22 }}>
+            <Mark s={170} c="#cfe0ff" />
+          </div>
           <div style={{ fontWeight: 600, fontSize: 12.5, opacity: 0.8 }}>Earned in December</div>
           <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 34, letterSpacing: "-0.03em", marginTop: 2 }}>${(990.99 * count).toFixed(2)}</div>
           <div style={{ fontWeight: 700, fontSize: 13, opacity: 0.85 }}>{(9.9 * count).toFixed(1)} STM</div>
           <svg width="290" height="60" viewBox="0 0 290 60" style={{ position: "absolute", left: 18, bottom: 40 }}>
             <path d={d} stroke="#c8f5dc" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx={pts[n - 1][0]} cy={pts[n - 1][1]} r="4" fill="#fff" />
           </svg>
           <div style={{ position: "absolute", left: 18, right: 18, bottom: 14, display: "flex", fontSize: 11.5, fontWeight: 700 }}>
             <span style={{ flex: 1, opacity: 0.85 }}>From deals $0.99</span>
@@ -435,9 +454,9 @@ export const Referral: React.FC<{ draw?: number; count?: number; level?: number 
         </div>
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
           {[
-            ["42", "Members"],
-            ["3", "Invited by you"],
-            ["56.23", "STM total"],
+            ["3", "Friends invited"],
+            ["1 Jan", "Next payout"],
+            ["56.23", "STM earned"],
           ].map(([v, l]) => (
             <Card key={l} p={12} style={{ flex: 1 }}>
               <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 18 }}>{v}</div>
@@ -445,17 +464,16 @@ export const Referral: React.FC<{ draw?: number; count?: number; level?: number 
             </Card>
           ))}
         </div>
-        <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-          <Chip on={level < 0.5}>Level 1 · 3</Chip>
-          <Chip on={level >= 0.5}>Level 2 · 39</Chip>
+        <div style={{ marginTop: 12 }}>
+          <InviteLink copied={copied} />
         </div>
         <Card p={0} style={{ marginTop: 12 }}>
-          {list.slice(0, 4).map((r, i) => (
+          {INVITED.map((r, i) => (
             <div key={r.n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "11px 14px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
               <Av src={r.av} s={36} />
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 13.5 }}>{r.n}</div>
-                <div style={{ fontSize: 11, color: T.mute, fontWeight: 600 }}>{r.sub ? `${r.sub} invited` : "No invites yet"}</div>
+                <div style={{ fontSize: 11, color: T.mute, fontWeight: 600 }}>{r.since}</div>
               </div>
               <div style={{ textAlign: "right" }}>
                 <div style={{ fontWeight: 700, fontSize: 13.5 }}>{r.usd}</div>

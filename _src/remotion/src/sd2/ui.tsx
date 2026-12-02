@@ -1,5 +1,6 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
+import { INK_BAR } from "./brand";
 import { F, MF, T } from "./theme";
 import { LogoMark } from "../sd/ui";
 
@@ -66,7 +67,7 @@ export const Btn: React.FC<{ children: React.ReactNode; kind?: "primary" | "soft
     ghost: { bg: "#fff", c: T.ink, sh: `inset 0 0 0 1.5px ${T.line}` },
   }[kind];
   return (
-    <div style={{ height: h, width: w, borderRadius: h / 2.6, background: st.bg, color: st.c, boxShadow: st.sh, fontFamily: F, fontWeight: 700, fontSize: fs, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, scale: `${1 - 0.04 * press}`, filter: `brightness(${1 - 0.08 * press})` }}>
+    <div style={{ height: h, width: w, borderRadius: h / 4.3, background: st.bg, color: st.c, boxShadow: st.sh, fontFamily: F, fontWeight: 700, fontSize: fs, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, scale: `${1 - 0.04 * press}`, filter: `brightness(${1 - 0.08 * press})` }}>
       {children}
     </div>
   );
@@ -76,6 +77,22 @@ export const Chip: React.FC<{ children: React.ReactNode; on?: boolean; small?: b
   <div style={{ height: small ? 24 : 32, padding: small ? "0 9px" : "0 13px", borderRadius: 16, background: on ? T.ink : "#fff", color: on ? "#fff" : T.ink2, boxShadow: on ? "none" : `inset 0 0 0 1.2px ${T.line}`, fontFamily: F, fontWeight: 700, fontSize: small ? 11 : 13, display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
     {children}
   </div>
+);
+
+/** Payment method mark: a neutral monogram or card icon, not the brand logo */
+export const PayIco: React.FC<{ m: string; s?: number }> = ({ m, s = 18 }) => {
+  const k = m.toLowerCase();
+  const [bg, c, txt] = k.startsWith("paypal") ? ["#e6efff", "#1d4fb8", "P"] : k.startsWith("skrill") ? ["#f4e8f3", "#8a2b72", "S"] : ["#eceef4", T.ink2, ""];
+  return (
+    <div style={{ width: s, height: s, borderRadius: s / 2, background: bg, color: c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 700, fontSize: s * 0.56, flexShrink: 0 }}>
+      {txt || <Ic d={P.card} s={s * 0.62} c={c} w={2.4} />}
+    </div>
+  );
+};
+export const Pay: React.FC<{ m: string; small?: boolean }> = ({ m, small }) => (
+  <Chip small={small}>
+    <PayIco m={m} s={small ? 16 : 20} /> {m}
+  </Chip>
 );
 
 export const Badge: React.FC<{ children: React.ReactNode; tone: "green" | "amber" | "violet" | "red" | "grey" }> = ({ children, tone }) => {
@@ -89,6 +106,7 @@ export const Card: React.FC<{ children: React.ReactNode; p?: number; style?: Rea
 
 export const StatusBar: React.FC<{ dark?: boolean; time?: string }> = ({ dark, time = "9:41" }) => {
   const c = dark ? "#fff" : T.ink;
+  if (c) return <div style={{ height: 47 }} />;
   return (
     <div style={{ height: 47, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 28px 0 32px", fontFamily: F, fontWeight: 700, fontSize: 15, color: c }}>
       <span>{time}</span>
@@ -114,13 +132,19 @@ export const Mark: React.FC<{ s?: number; c?: string }> = ({ s = 26, c = "#5b8de
 export const Wordmark: React.FC<{ s?: number }> = ({ s = 16 }) => (
   <div style={{ display: "flex", alignItems: "center", gap: s * 0.6 }}>
     <Mark s={s * 2.1} />
-    <div style={{ fontFamily: MF, fontWeight: 400, fontSize: s, letterSpacing: "0.32em", color: "#e8ecff" }}>STREAMDESK</div>
+    <div style={{ fontFamily: MF, fontWeight: 400, fontSize: s, letterSpacing: "0.32em", color: "#e8ecff", display: "flex", alignItems: "center" }}>
+      STRE
+      <svg width={s * 0.72} height={s * 0.72} viewBox="0 0 10 10" style={{ marginRight: s * 0.32 }}>
+        <path d="M0.6 9.6 L5 0.5 L9.4 9.6" stroke="#e8ecff" strokeWidth="1.05" fill="none" strokeLinejoin="miter" />
+      </svg>
+      MDESK
+    </div>
   </div>
 );
 
 /** Navy top of the original design: status bar + bar with the logo or a back button and title */
 export const AppBar: React.FC<{ title?: string; back?: boolean; right?: React.ReactNode; logo?: boolean }> = ({ title, back, right, logo }) => (
-  <div style={{ background: `linear-gradient(180deg, ${T.navy} 0%, #142a66 100%)` }}>
+  <div style={{ background: INK_BAR }}>
     <StatusBar dark />
     <div style={{ height: 56, display: "flex", alignItems: "center", padding: "0 16px", gap: 12 }}>
       {back && <Ic d={P.chevL} s={24} c="#fff" w={2.2} />}
@@ -151,7 +175,6 @@ export const TabBar: React.FC<{ on: number }> = ({ on }) => (
         {l}
       </div>
     ))}
-    <div style={{ position: "absolute", bottom: 8, left: "50%", width: 134, height: 5, borderRadius: 3, background: T.ink, translate: "-50% 0" }} />
   </div>
 );
 
