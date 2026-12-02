@@ -95,6 +95,24 @@ export const Pay: React.FC<{ m: string; small?: boolean }> = ({ m, small }) => (
   </Chip>
 );
 
+/** Cross-fades between states instead of swapping them on one frame. prog is continuous: floor(prog) is the state, the last quarter of each step blends into the next. */
+const sm = (x: number) => {
+  const c = Math.max(0, Math.min(1, x));
+  return c * c * (3 - 2 * c);
+};
+export const Swap: React.FC<{ prog: number; items: React.ReactNode[]; style?: React.CSSProperties }> = ({ prog, items, style }) => {
+  const n = items.length;
+  const i = Math.max(0, Math.min(n - 1, Math.floor(prog)));
+  const a = i < n - 1 ? sm((prog - i - 0.72) / 0.28) : 0;
+  return (
+    <div style={{ display: "grid", ...style }}>
+      <div style={{ gridArea: "1 / 1", opacity: 1 - a, translate: `0 ${-4 * a}px` }}>{items[i]}</div>
+      {a > 0 && <div style={{ gridArea: "1 / 1", opacity: a, translate: `0 ${4 * (1 - a)}px` }}>{items[i + 1]}</div>}
+    </div>
+  );
+};
+export const stepOn = (prog: number, i: number) => sm((prog - i + 0.28) / 0.28);
+
 export const Badge: React.FC<{ children: React.ReactNode; tone: "green" | "amber" | "violet" | "red" | "grey" }> = ({ children, tone }) => {
   const m = { green: [T.greenSoft, T.green], amber: [T.amberSoft, "#c26b00"], violet: [T.violetSoft, T.violet], red: [T.redSoft, T.red], grey: ["#f1f0f7", T.mute] }[tone];
   return <div style={{ padding: "4px 9px", borderRadius: 8, background: m[0], color: m[1], fontFamily: F, fontWeight: 700, fontSize: 11, whiteSpace: "nowrap" }}>{children}</div>;

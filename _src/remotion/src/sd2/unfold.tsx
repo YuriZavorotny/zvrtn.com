@@ -36,7 +36,7 @@ export const Unfold: React.FC<{ p: number; k: number; dw: number; cx: number; cy
   // the phone stays a phone and dissolves on top
   const phoneO = 1 - Math.max(0, Math.min(1, (e - 0.04) / 0.24));
   const pk = k * (1 + 0.08 * e);
-  const shadow = "0 70px 140px rgba(0,0,0,.7), 0 20px 50px rgba(0,0,0,.45), 0 0 140px rgba(47,107,255,.10)";
+  const shadow = "0 70px 140px rgba(0,0,0,.75), 0 20px 50px rgba(0,0,0,.5)";
   return (
     <>
       {deskO > 0 && (
@@ -244,7 +244,7 @@ export const RefUnfold: React.FC = () => {
 /* ================= notifications chapter: lock screen → desktop with the notification centre ================= */
 export const NU = { gap: 1.0, start: 0.4, unfA: 5.0, unfB: 6.8, foldA: 11.4, foldB: 13.0, clear: 13.2, end: 14.0 };
 const Lock: React.FC<{ t: number; clear: number }> = ({ t, clear }) => (
-  <div style={{ width: W, height: H, background: "radial-gradient(90% 60% at 80% 0%, rgba(47,107,255,.35) 0%, rgba(47,107,255,0) 60%), linear-gradient(170deg, #1e2028 0%, #0d0e12 60%, #050506 100%)", position: "relative", fontFamily: F }}>
+  <div style={{ width: W, height: H, background: "linear-gradient(180deg, #17181d 0%, #0b0c0f 100%)", position: "relative", fontFamily: F }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", color: "#fff" }}>
       <div style={{ fontWeight: 500, fontSize: 15, opacity: 0.8 }}>Saturday, 10 February</div>
       <div style={{ fontFamily: MF, fontWeight: 300, fontSize: 76, lineHeight: "84px" }}>9:41</div>

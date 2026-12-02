@@ -44,21 +44,23 @@ export const Orb: React.FC<{ size: number; t: number; opacity?: number; speed?: 
   );
 };
 
-/** Premium black backdrop: graphite to black, a cool glow behind the device, the rotating sphere off to the side */
-export const Backdrop: React.FC<{ orb?: { x: number; y: number; s: number } ; glow?: { x: number; y: number } }> = ({ orb, glow }) => {
+/** Static film grain: breaks up banding in dark gradients once the video is compressed */
+const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2"/></filter><rect width="240" height="240" filter="url(#n)"/></svg>')}")`;
+
+/** Premium black backdrop: almost flat black, a barely-there lift at the top, the rotating sphere off to the side */
+export const Backdrop: React.FC<{ orb?: { x: number; y: number; s: number } }> = ({ orb }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = f / fps;
   const o = orb ?? { x: width * 0.84, y: height * 0.2, s: height * 1.05 };
-  const g = glow ?? { x: 50, y: 50 };
   return (
     <>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 95% 85% at 30% 0%, #202229 0%, #0c0d10 48%, #030304 100%)" }} />
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 45% 50% at ${g.x}% ${g.y}%, rgba(47,107,255,.16) 0%, rgba(47,107,255,0) 70%)` }} />
+      <AbsoluteFill style={{ background: "#050506" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 35% 10%, rgba(255,255,255,.045) 0%, rgba(255,255,255,0) 70%)" }} />
       <div style={{ position: "absolute", left: o.x - o.s / 2, top: o.y - o.s / 2, maskImage: "radial-gradient(circle at 50% 50%, #000 35%, transparent 72%)" }}>
-        <Orb size={o.s} t={t} opacity={0.3} />
+        <Orb size={o.s} t={t} opacity={0.26} />
       </div>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 120% 100% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)" }} />
+      <AbsoluteFill style={{ backgroundImage: GRAIN, backgroundSize: "240px 240px", opacity: 0.05, mixBlendMode: "screen" }} />
     </>
   );
 };

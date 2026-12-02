@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, T, fontCss2 } from "./theme";
 import { MF } from "./theme";
-import { Av, Badge, Coin, Ic, P, PayIco } from "./ui";
+import { Av, Badge, Coin, Ic, P, PayIco, Swap } from "./ui";
 import { LogoMark } from "../sd/ui";
 import { INK_BAR } from "./brand";
 import { CANDLES } from "./screens";
@@ -378,7 +378,7 @@ export const DeskApp: React.FC<{ t: number; enter?: number; det?: number; cursor
           {drawer > 0 && <div style={{ position: "absolute", inset: 0, background: `rgba(10,11,16,${0.3 * drawer})`, zIndex: 12 }} />}
           <div style={{ position: "absolute", top: 0, right: 0, width: DRW, height: DH, background: "#fff", boxShadow: "-30px 0 80px rgba(10,11,16,.22)", translate: `${(DRW + 80) * (1 - drawer)}px 0`, zIndex: 14 }}>
             <div style={{ height: 76, display: "flex", alignItems: "center", padding: "0 28px", borderBottom: `1px solid ${T.line}` }}>
-              <div style={{ flex: 1, fontFamily: MF, fontWeight: 500, fontSize: 24 }}>{deal > 0.5 ? "Deal #48213" : "Buy bitcoin"}</div>
+              <Swap prog={deal * 0.28 + 0.72} style={{ flex: 1 }} items={["Buy bitcoin", "Deal #48213"].map((x) => <div key={x} style={{ fontFamily: MF, fontWeight: 500, fontSize: 24 }}>{x}</div>)} />
               <Ic d={P.x} s={24} c={T.mute} w={2.2} />
             </div>
             <div style={{ position: "absolute", left: 28, right: 28, top: 98, bottom: 28 }}>
@@ -420,9 +420,9 @@ export const DeskApp: React.FC<{ t: number; enter?: number; det?: number; cursor
                 <div style={{ display: "flex", alignItems: "center" }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: T.mute }}>Buying from Alexander P.</div>
-                    <div style={{ fontSize: 21, fontWeight: 700 }}>{["Locking seller’s BTC", "Pay Alexander via PayPal", "Waiting for the seller", "BTC is on its way"][st]}</div>
+                    <Swap prog={prog} items={["Locking seller’s BTC", "Pay Alexander via PayPal", "Waiting for the seller", "BTC is on its way"].map((x) => <div key={x} style={{ fontSize: 21, fontWeight: 700 }}>{x}</div>)} />
                   </div>
-                  <Badge tone={st === 3 ? "green" : st === 1 ? "amber" : "violet"}>{["Escrow", "Awaiting payment", "Paid", "Completed"][st]}</Badge>
+                  <Swap prog={prog} style={{ justifyItems: "end" }} items={(["violet", "amber", "violet", "green"] as const).map((tn, k) => <Badge key={k} tone={tn}>{["Escrow", "Awaiting payment", "Paid", "Completed"][k]}</Badge>)} />
                 </div>
                 <div style={{ position: "relative", height: 30, margin: "22px 10px 0" }}>
                   <div style={{ position: "absolute", left: 0, right: 0, top: 13, height: 5, borderRadius: 3, background: T.line }} />
@@ -458,8 +458,13 @@ export const DeskApp: React.FC<{ t: number; enter?: number; det?: number; cursor
                     </div>
                   ))}
                 </div>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 52, borderRadius: 12, background: st === 1 ? "linear-gradient(180deg,#23c47c,#12b76a)" : st === 3 ? "linear-gradient(180deg,#3a8df2,#2680eb)" : T.violetSoft, color: st === 1 || st === 3 ? "#fff" : T.violet, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                  {["Locking BTC…", "I’ve paid", "Waiting for confirmation…", "Open receipt"][st]}
+                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}>
+                  <Swap
+                    prog={prog}
+                    items={["Locking BTC…", "I’ve paid", "Waiting for confirmation…", "Open receipt"].map((x, k) => (
+                      <div key={x} style={{ height: 52, borderRadius: 12, background: k === 1 ? "linear-gradient(180deg,#23c47c,#12b76a)" : k === 3 ? "linear-gradient(180deg,#3a8df2,#2680eb)" : T.violetSoft, color: k === 1 || k === 3 ? "#fff" : T.violet, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase" }}>{x}</div>
+                    ))}
+                  />
                 </div>
               </div>
             </div>

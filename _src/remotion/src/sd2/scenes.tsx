@@ -10,7 +10,7 @@ import { Backdrop } from "./brand";
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
-export const FPS2 = 30;
+export const FPS2 = 60;
 const useT = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -44,7 +44,7 @@ export const Device: React.FC<{ k: number; children: React.ReactNode; taps?: { x
 const Push: React.FC<{ a: React.ReactNode; b: React.ReactNode; p: number; dir: number }> = ({ a, b, p, dir }) => {
   if (p <= 0) return <>{a}</>;
   if (p >= 1) return <>{b}</>;
-  const e = ease(p);
+  const e = springE(p);
   return (
     <div style={{ position: "relative", width: W, height: H, overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, translate: `${-dir * 30 * e}% 0`, filter: `brightness(${1 - 0.1 * e})` }}>{a}</div>
@@ -55,7 +55,9 @@ const Push: React.FC<{ a: React.ReactNode; b: React.ReactNode; p: number; dir: n
 
 /* ---------------- the deal flow, shared by the cover and the deal chapter ---------------- */
 export const FLOW = { hl: 0.9, tapBuy: 1.9, order: 2.05, type0: 2.6, type1: 3.4, tapCreate: 4.3, deal: 4.45, esc1: 5.6, tapPaid: 7.4, rel0: 7.6, rel1: 8.4, done0: 9.4, done1: 10.1, tapDone: 11.2, fin: 11.35, tapBack: 13.2, back: 13.35, end: 14.4 };
-const TR = 0.55;
+const TR = 0.7;
+/** critically damped spring, no overshoot, normalised to land exactly on 1 */
+const springE = (p: number) => (1 - (1 + 7 * p) * Math.exp(-7 * p)) / (1 - 8 * Math.exp(-7));
 const BUY = { x: 301, y: 368 };
 const CTA = { x: 187, y: 754 };
 export const flowScreen = (t: number, chart?: number, tip?: number): React.ReactNode => {

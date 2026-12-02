@@ -2,7 +2,7 @@ import { INK_CARD } from "./brand";
 import React from "react";
 import { F, T } from "./theme";
 import { MF } from "./theme";
-import { AppBar, Av, Badge, BellBtn, Btn, Card, Chip, Coin, Ic, Mark, P, Pay, PayIco, Stars, TabBar } from "./ui";
+import { AppBar, Av, Badge, BellBtn, Btn, Card, Chip, Coin, Ic, Mark, P, Pay, PayIco, Stars, Swap, TabBar, stepOn } from "./ui";
 
 export const W = 375;
 export const H = 812;
@@ -279,45 +279,54 @@ const STAGE_TXT = [
   { t: "BTC is on its way", s: "The smart contract released 0.02315213 BTC to your address.", tone: "green" as const, b: "Completed" },
 ];
 export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = ({ prog, press = 0, timer = "14:32" }) => {
-  const st = Math.min(3, Math.floor(prog));
-  const s = STAGE_TXT[st];
-  const accent = { violet: T.violet, amber: T.amber, green: T.green }[s.tone];
+  const acc = (tone: string) => ({ violet: T.violet, amber: T.amber, green: T.green } as Record<string, string>)[tone];
+  const payRow = stepOn(prog, 1) * (1 - stepOn(prog, 2));
   return (
     <Scr>
-            <AppBar back title="Order #48213" right={<Badge tone={s.tone === "violet" ? "violet" : s.tone}>{s.b}</Badge>} />
+      <AppBar back title="Order #48213" right={<Swap prog={prog} style={{ justifyItems: "end" }} items={STAGE_TXT.map((x) => <Badge key={x.b} tone={x.tone}>{x.b}</Badge>)} />} />
       <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
         <Card p={16}>
           <div style={{ position: "relative", height: 26, margin: "4px 8px 0" }}>
             <div style={{ position: "absolute", left: 10, right: 10, top: 11, height: 4, borderRadius: 2, background: T.line }} />
             <div style={{ position: "absolute", left: 10, top: 11, height: 4, borderRadius: 2, background: `linear-gradient(90deg, ${T.violet}, ${T.green})`, width: `calc((100% - 20px) * ${Math.min(1, prog / 3)})` }} />
             {STEPS.map((x, i) => {
-              const done = prog >= i;
-              return (
-                <div key={x} style={{ position: "absolute", left: `calc(10px + (100% - 20px) * ${i / 3})`, top: 0, translate: "-50% 0", width: 26, height: 26, borderRadius: "50%", background: done ? (i === 3 ? T.green : T.violet) : "#fff", boxShadow: done ? "0 3px 8px rgba(38,128,235,.35)" : `inset 0 0 0 2px ${T.line}`, display: "flex", alignItems: "center", justifyContent: "center", scale: `${done && prog - i < 0.25 ? 1 + (0.25 - (prog - i)) * 1.2 : 1}` }}>
-                  {done ? <Ic d={P.check} s={13} c="#fff" w={3.2} /> : <div style={{ width: 6, height: 6, borderRadius: 3, background: T.faint }} />}
+              const on = stepOn(prog, i);
+                            return (
+                <div key={x} style={{ position: "absolute", left: `calc(10px + (100% - 20px) * ${i / 3})`, top: 0, translate: "-50% 0", width: 26, height: 26, borderRadius: "50%", background: "#fff", boxShadow: `inset 0 0 0 2px ${T.line}, 0 3px 8px rgba(38,128,235,${0.35 * on})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div style={{ width: 6, height: 6, borderRadius: 3, background: T.faint, opacity: 1 - on }} />
+                  <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: i === 3 ? T.green : T.violet, opacity: on, scale: `${0.5 + 0.5 * on}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Ic d={P.check} s={13} c="#fff" w={3.2} />
+                  </div>
                 </div>
               );
             })}
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10, fontSize: 11, fontWeight: 700 }}>
             {STEPS.map((x, i) => (
-              <span key={x} style={{ color: prog >= i ? T.ink : T.faint, width: 60, textAlign: i === 0 ? "left" : i === 3 ? "right" : "center" }}>{x}</span>
+              <span key={x} style={{ color: stepOn(prog, i) > 0.5 ? T.ink : T.faint, width: 60, textAlign: i === 0 ? "left" : i === 3 ? "right" : "center" }}>{x}</span>
             ))}
           </div>
         </Card>
         <Card p={16} style={{ minHeight: 120, boxSizing: "border-box" }}>
-          <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-            <div style={{ width: 42, height: 42, borderRadius: 13, background: `${accent}1f`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Ic d={st === 0 ? P.lock : st === 1 ? P.card : st === 2 ? P.clock : P.check} s={21} c={accent} w={2.2} />
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 700, fontSize: 16.5 }}>{s.t}</div>
-              <div style={{ fontSize: 12.5, lineHeight: "18px", color: T.ink2, fontWeight: 500, marginTop: 4 }}>{s.s}</div>
-            </div>
-          </div>
-          {st === 1 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, padding: "8px 10px", borderRadius: 12, background: T.amberSoft, color: "#a85c00", fontWeight: 700, fontSize: 12.5 }}>
-              <Ic d={P.clock} s={15} c="#a85c00" w={2.2} /> Pay within {timer}
+          <Swap
+            prog={prog}
+            items={STAGE_TXT.map((s, k) => (
+              <div key={k} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                <div style={{ width: 42, height: 42, borderRadius: 13, background: `${acc(s.tone)}1f`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Ic d={k === 0 ? P.lock : k === 1 ? P.card : k === 2 ? P.clock : P.check} s={21} c={acc(s.tone)} w={2.2} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: 700, fontSize: 16.5 }}>{s.t}</div>
+                  <div style={{ fontSize: 12.5, lineHeight: "18px", color: T.ink2, fontWeight: 500, marginTop: 4 }}>{s.s}</div>
+                </div>
+              </div>
+            ))}
+          />
+          {payRow > 0 && (
+            <div style={{ height: 50 * payRow, opacity: payRow, overflow: "hidden" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, padding: "8px 10px", borderRadius: 12, background: T.amberSoft, color: "#a85c00", fontWeight: 700, fontSize: 12.5 }}>
+                <Ic d={P.clock} s={15} c="#a85c00" w={2.2} /> Pay within {timer}
+              </div>
             </div>
           )}
         </Card>
@@ -339,15 +348,15 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
         </Card>
       </div>
       <div style={{ position: "absolute", left: 18, right: 18, top: 728 }}>
-        {st === 1 ? (
-          <Btn kind="green" press={press}>
-            I’ve paid
-          </Btn>
-        ) : st === 3 ? (
-          <Btn press={press}>Done</Btn>
-        ) : (
-          <Btn kind="soft">{st === 0 ? "Locking BTC…" : "Waiting for confirmation…"}</Btn>
-        )}
+        <Swap
+          prog={prog}
+          items={[
+            <Btn key="0" kind="soft">Locking BTC…</Btn>,
+            <Btn key="1" kind="green" press={press}>I’ve paid</Btn>,
+            <Btn key="2" kind="soft">Waiting for confirmation…</Btn>,
+            <Btn key="3" press={press}>Done</Btn>,
+          ]}
+        />
       </div>
     </Scr>
   );
@@ -410,7 +419,6 @@ export const L2: R[] = [
   { n: "Simon Gavedale", av: "simon", sub: 1, usd: "$110.11", stm: "1.1 STM" },
   { n: "Jeremy Cavish", av: "jeremy", sub: 0, usd: "$50.05", stm: "0.5 STM" },
 ];
-const SPARK = [12, 18, 15, 24, 22, 31, 29, 38, 35, 46, 44, 58];
 export const INVITED: { n: string; av: string; since: string; usd: string; stm: string }[] = [
   { n: "Helen Dominik", av: "helen", since: "Joined in October", usd: "$660.66", stm: "6.6 STM" },
   { n: "Wendy Bekken", av: "wendy", since: "Joined in November", usd: "$220.22", stm: "2.2 STM" },
@@ -429,10 +437,7 @@ export const InviteLink: React.FC<{ copied?: number; big?: boolean }> = ({ copie
   </Card>
 );
 /** Referral program: what I earned, when it is paid out, who I invited. No network trees. */
-export const Referral: React.FC<{ draw?: number; count?: number; copied?: number; level?: number }> = ({ draw = 1, count = 1, copied = 0 }) => {
-  const pts = SPARK.map((v, i) => [(i / (SPARK.length - 1)) * 290, 54 - v * 0.82] as const);
-  const n = Math.max(2, Math.ceil(draw * pts.length));
-  const d = pts.slice(0, n).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+export const Referral: React.FC<{ draw?: number; count?: number; copied?: number; level?: number }> = ({ count = 1, copied = 0 }) => {
   return (
     <Scr>
       <AppBar title="Referral program" right={<BellBtn n={0} />} />
@@ -441,15 +446,18 @@ export const Referral: React.FC<{ draw?: number; count?: number; copied?: number
           <div style={{ position: "absolute", right: -34, top: -38, opacity: 0.22 }}>
             <Mark s={170} c="#cfe0ff" />
           </div>
-          <div style={{ fontWeight: 600, fontSize: 12.5, opacity: 0.8 }}>Earned in December</div>
-          <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 34, letterSpacing: "-0.03em", marginTop: 2 }}>${(990.99 * count).toFixed(2)}</div>
-          <div style={{ fontWeight: 700, fontSize: 13, opacity: 0.85 }}>{(9.9 * count).toFixed(1)} STM</div>
-          <svg width="290" height="60" viewBox="0 0 290 60" style={{ position: "absolute", left: 18, bottom: 40 }}>
-            <path d={d} stroke="#c8f5dc" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <div style={{ position: "absolute", left: 18, right: 18, bottom: 14, display: "flex", fontSize: 11.5, fontWeight: 700 }}>
-            <span style={{ flex: 1, opacity: 0.85 }}>From deals $0.99</span>
-            <span style={{ opacity: 0.85 }}>From tariffs $990.00</span>
+          <div style={{ fontWeight: 500, fontSize: 13, opacity: 0.8 }}>Earned in December</div>
+          <div style={{ fontFamily: MF, fontWeight: 500, fontSize: 38, letterSpacing: "-0.02em", marginTop: 4 }}>${(990.99 * count).toFixed(2)}</div>
+          <div style={{ fontWeight: 500, fontSize: 14, opacity: 0.85 }}>{(9.9 * count).toFixed(1)} STM</div>
+          <div style={{ position: "absolute", left: 18, right: 18, bottom: 16, display: "flex", gap: 26, fontSize: 12.5 }}>
+            <div>
+              <div style={{ opacity: 0.8, fontWeight: 500 }}>From deals</div>
+              <div style={{ fontWeight: 700, marginTop: 1 }}>$0.99 · 0.9 STM</div>
+            </div>
+            <div>
+              <div style={{ opacity: 0.8, fontWeight: 500 }}>From tariffs</div>
+              <div style={{ fontWeight: 700, marginTop: 1 }}>$990.00 · 9.0 STM</div>
+            </div>
           </div>
         </div>
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
