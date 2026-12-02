@@ -204,7 +204,7 @@ export const Order: React.FC<{ press?: number; typed?: number }> = ({ press = 0,
   return (
     <Scr>
             <AppBar back title="Buy BTC" />
-      <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ padding: "16px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
         <Card p={14}>
           <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
             <Av src="alex" s={40} ok />
@@ -284,7 +284,7 @@ export const Deal: React.FC<{ prog: number; press?: number; timer?: string }> = 
   return (
     <Scr>
       <AppBar back title="Order #48213" right={<Swap prog={prog} style={{ justifyItems: "end" }} items={STAGE_TXT.map((x) => <Badge key={x.b} tone={x.tone}>{x.b}</Badge>)} />} />
-      <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ padding: "16px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
         <Card p={16}>
           <div style={{ position: "relative", height: 26, margin: "4px 8px 0" }}>
             <div style={{ position: "absolute", left: 10, right: 10, top: 11, height: 4, borderRadius: 2, background: T.line }} />
@@ -441,7 +441,7 @@ export const Referral: React.FC<{ draw?: number; count?: number; copied?: number
   return (
     <Scr>
       <AppBar title="Referral program" right={<BellBtn n={0} />} />
-      <div style={{ padding: "8px 18px 0" }}>
+      <div style={{ padding: "16px 18px 0" }}>
         <div style={{ borderRadius: 24, padding: 18, height: 200, boxSizing: "border-box", background: INK_CARD, color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 14px 30px rgba(38,128,235,.3)" }}>
           <div style={{ position: "absolute", right: -34, top: -38, opacity: 0.22 }}>
             <Mark s={170} c="#cfe0ff" />
@@ -497,60 +497,84 @@ export const Referral: React.FC<{ draw?: number; count?: number; copied?: number
 };
 
 /* ---------------- Payment details ---------------- */
-export const Payments: React.FC<{ verified?: boolean }> = ({ verified = true }) => (
-  <Scr>
-        <AppBar back title="Payment details" />
-    <div style={{ padding: "8px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
-      <div style={{ borderRadius: 20, padding: 14, background: verified ? "linear-gradient(135deg,#e6f8ee,#f1fbf6)" : "linear-gradient(135deg,#fff4e0,#fffaf0)", display: "flex", gap: 12, alignItems: "center" }}>
-        <div style={{ width: 40, height: 40, borderRadius: 12, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Ic d={P.idcard} s={21} c={verified ? T.green : T.amber} w={1.9} />
+export const Payments: React.FC<{ verified?: boolean | number; press?: number }> = ({ verified = true, press = 0 }) => {
+  const v = typeof verified === "number" ? verified : verified ? 1 : 0;
+  const sw = 0.72 + 0.28 * v;
+  return (
+    <Scr>
+      <AppBar back title="Payment details" />
+      <div style={{ padding: "16px 18px 0", display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ position: "relative", borderRadius: 20, overflow: "hidden", scale: `${1 - 0.03 * press}` }}>
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,#fff4e0,#fffaf0)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,#e6f8ee,#f1fbf6)", opacity: v }} />
+          <div style={{ position: "relative", padding: 14 }}>
+            <Swap
+              prog={sw}
+              items={[0, 1].map((k) => (
+                <div key={k} style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                  <div style={{ width: 40, height: 40, borderRadius: 12, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Ic d={k ? P.check : P.idcard} s={21} c={k ? T.green : T.amber} w={k ? 2.6 : 1.9} />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 700, fontSize: 14 }}>{k ? "Identity verified" : "Verify your identity"}</div>
+                    <div style={{ fontSize: 12, color: T.ink2, fontWeight: 500 }}>{k ? "Bank cards and higher limits are on" : "Needed for bank cards and limits over $1,000"}</div>
+                  </div>
+                  {!k && <Ic d={P.chevR} s={18} c={T.amber} w={2.2} />}
+                </div>
+              ))}
+            />
+          </div>
         </div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 700, fontSize: 14 }}>{verified ? "Identity verified" : "Verify your identity"}</div>
-          <div style={{ fontSize: 12, color: T.ink2, fontWeight: 500 }}>{verified ? "Bank cards and higher limits are on" : "Needed for bank cards and limits over $1,000"}</div>
-        </div>
-        {!verified && <Ic d={P.chevR} s={18} c={T.amber} w={2.2} />}
+        <div style={{ fontWeight: 700, fontSize: 15, margin: "6px 2px 0" }}>Crypto addresses</div>
+        <Card p={0}>
+          {[
+            ["btc", "Bitcoin", "1Cu2AAoSv8LPY…jAvZyAA"],
+            ["eth", "Ethereum", "0x8f3C…a21E"],
+            ["stm", "Streamity", "STM · rewards"],
+          ].map(([k, n, a], i) => (
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
+              <Coin k={k as "btc"} s={34} />
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 700, fontSize: 14 }}>{n}</div>
+                <div style={{ fontSize: 11.5, color: T.mute, fontWeight: 600 }}>{a}</div>
+              </div>
+              <Ic d={P.chevR} s={17} c={T.faint} />
+            </div>
+          ))}
+        </Card>
+        <div style={{ fontWeight: 700, fontSize: 15, margin: "6px 2px 0" }}>Payment methods</div>
+        <Card p={0}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px" }}>
+            <PayIco m="PayPal" s={34} />
+            <div style={{ flex: 1 }}>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>PayPal</div>
+              <div style={{ fontSize: 11.5, color: T.mute, fontWeight: 600 }}>y.parker@mail.com</div>
+            </div>
+            <Ic d={P.chevR} s={17} c={T.faint} />
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderTop: `1px solid ${T.line}` }}>
+            <PayIco m="Bank card" s={34} />
+            <div style={{ flex: 1 }}>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>Bank card</div>
+              <Swap
+                prog={sw}
+                items={[
+                  <div key="a" style={{ fontSize: 11.5, color: T.amber, fontWeight: 600 }}>Verify identity to add</div>,
+                  <div key="b" style={{ fontSize: 11.5, color: T.mute, fontWeight: 600 }}>Visa •••• 4417</div>,
+                ]}
+              />
+            </div>
+            <Ic d={v > 0.5 ? P.chevR : P.lock} s={17} c={T.faint} />
+          </div>
+        </Card>
+        <Btn kind="soft" h={48}>
+          <Ic d={P.plus} s={18} c={T.violet} w={2.4} /> Add a method
+        </Btn>
       </div>
-      <div style={{ fontWeight: 700, fontSize: 15, margin: "6px 2px 0" }}>Crypto addresses</div>
-      <Card p={0}>
-        {[
-          ["btc", "Bitcoin", "1Cu2AAoSv8LPY…jAvZyAA"],
-          ["eth", "Ethereum", "0x8f3C…a21E"],
-          ["stm", "Streamity", "STM · rewards"],
-        ].map(([k, n, a], i) => (
-          <div key={n} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
-            <Coin k={k as "btc"} s={34} />
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>{n}</div>
-              <div style={{ fontSize: 11.5, color: T.mute, fontWeight: 600 }}>{a}</div>
-            </div>
-            <Ic d={P.chevR} s={17} c={T.faint} />
-          </div>
-        ))}
-      </Card>
-      <div style={{ fontWeight: 700, fontSize: 15, margin: "6px 2px 0" }}>Payment methods</div>
-      <Card p={0}>
-        {[
-          ["P", "PayPal", "y.parker@mail.com", "#e8eefb", "#1e3f8f"],
-          ["card", "Bank card", verified ? "Visa •••• 4417" : "Verify identity to add", "#fff4e0", "#c26b00"],
-        ].map(([ic, n, a, bg, c], i) => (
-          <div key={n} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderTop: i ? `1px solid ${T.line}` : "none" }}>
-            <div style={{ width: 34, height: 34, borderRadius: 11, background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontStyle: "italic", color: c }}>{ic === "card" ? <Ic d={P.card} s={18} c={c} /> : ic}</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>{n}</div>
-              <div style={{ fontSize: 11.5, color: !verified && i === 1 ? T.amber : T.mute, fontWeight: 600 }}>{a}</div>
-            </div>
-            <Ic d={P.chevR} s={17} c={T.faint} />
-          </div>
-        ))}
-      </Card>
-      <Btn kind="soft" h={48}>
-        <Ic d={P.plus} s={18} c={T.violet} w={2.4} /> Add a method
-      </Btn>
-    </div>
-    <TabBar on={3} />
-  </Scr>
-);
+      <TabBar on={3} />
+    </Scr>
+  );
+};
 
 /* ---------------- Notification card (floats over the phone) ---------------- */
 export type Note = { icon: string; c: string; bg: string; t: string; s: string; when: string; av?: string };

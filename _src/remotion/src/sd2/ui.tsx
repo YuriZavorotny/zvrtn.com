@@ -82,17 +82,26 @@ export const Chip: React.FC<{ children: React.ReactNode; on?: boolean; small?: b
 /** Payment method mark: a neutral monogram or card icon, not the brand logo */
 export const PayIco: React.FC<{ m: string; s?: number }> = ({ m, s = 18 }) => {
   const k = m.toLowerCase();
-  const [bg, c, txt] = k.startsWith("paypal") ? ["#e6efff", "#1d4fb8", "P"] : k.startsWith("skrill") ? ["#f4e8f3", "#8a2b72", "S"] : ["#eceef4", T.ink2, ""];
+  const [c, txt] = k.startsWith("paypal") ? ["#1d4fb8", "P"] : k.startsWith("skrill") ? ["#8a2b72", "S"] : [T.ink2, ""];
   return (
-    <div style={{ width: s, height: s, borderRadius: s / 2, background: bg, color: c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontWeight: 700, fontSize: s * 0.56, flexShrink: 0 }}>
-      {txt || <Ic d={P.card} s={s * 0.62} c={c} w={2.4} />}
-    </div>
+    <svg width={s} height={s} viewBox="0 0 20 20" style={{ flexShrink: 0, display: "block" }}>
+      <circle cx="10" cy="10" r="10" fill="#eef0f6" />
+      {txt ? (
+        <text x="10" y="10" dy="0.36em" textAnchor="middle" fontFamily="Roboto, sans-serif" fontWeight="700" fontSize="10.5" fill={c}>{txt}</text>
+      ) : (
+        <g fill="none" stroke={c} strokeWidth="1.5" strokeLinejoin="round">
+          <rect x="5" y="6.5" width="10" height="7" rx="1.6" />
+          <path d="M5 9h10" />
+        </g>
+      )}
+    </svg>
   );
 };
 export const Pay: React.FC<{ m: string; small?: boolean }> = ({ m, small }) => (
-  <Chip small={small}>
-    <PayIco m={m} s={small ? 16 : 20} /> {m}
-  </Chip>
+  <div style={{ height: small ? 24 : 32, padding: small ? "0 9px 0 4px" : "0 13px 0 6px", borderRadius: 16, background: "#fff", color: T.ink2, boxShadow: `inset 0 0 0 1.2px ${T.line}`, fontFamily: F, fontWeight: 700, fontSize: small ? 11 : 13, display: "flex", alignItems: "center", gap: small ? 5 : 7, whiteSpace: "nowrap" }}>
+    <PayIco m={m} s={small ? 16 : 20} />
+    {m}
+  </div>
 );
 
 /** Cross-fades between states instead of swapping them on one frame. prog is continuous: floor(prog) is the state, the last quarter of each step blends into the next. */
@@ -124,10 +133,9 @@ export const Card: React.FC<{ children: React.ReactNode; p?: number; style?: Rea
 
 export const StatusBar: React.FC<{ dark?: boolean; time?: string }> = ({ dark, time = "9:41" }) => {
   const c = dark ? "#fff" : T.ink;
-  if (c) return <div style={{ height: 47 }} />;
   return (
-    <div style={{ height: 47, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 28px 0 32px", fontFamily: F, fontWeight: 700, fontSize: 15, color: c }}>
-      <span>{time}</span>
+    <div style={{ height: 47, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 26px 0 30px", fontFamily: F, fontWeight: 700, fontSize: 15, color: c }}>
+      <span style={{ opacity: time ? 1 : 0 }}>{time || "9:41"}</span>
       <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
         <svg width="18" height="11" viewBox="0 0 18 11">
           {[0, 1, 2, 3].map((i) => (

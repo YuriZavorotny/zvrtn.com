@@ -1,8 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, MF, T, fontCss2 } from "./theme";
-import { Av, Coin, Mark } from "./ui";
-import { H, INVITED, InviteLink, NOTES, NoteCard, Referral, W } from "./screens";
+import { Av, Coin, Mark, PayIco, StatusBar } from "./ui";
+import { H, INVITED, InviteLink, NOTES, NoteCard, Payments, Referral, W } from "./screens";
 import { DeskApp, DW, DH } from "./desktop";
 import { Backdrop, INK_CARD } from "./brand";
 import { FLOW, flowScreen, flowTaps } from "./scenes";
@@ -234,7 +234,7 @@ export const RefUnfold: React.FC = () => {
         cx={1000}
         cy={598}
         phone={<Referral draw={draw} count={draw} copied={copied} />}
-        taps={[{ x: 300, y: 422, q: (t - 2.35) / 0.5 }]}
+        taps={[{ x: 300, y: 430, q: (t - 2.35) / 0.5 }]}
         desk={() => <DeskApp t={5.6} cursor={0} active={2} title="Referral program" tabs={["Overview", "Payouts"]} main={<RefMain t={dt} />} />}
       />
     </AbsoluteFill>
@@ -245,6 +245,7 @@ export const RefUnfold: React.FC = () => {
 export const NU = { gap: 1.0, start: 0.4, unfA: 5.0, unfB: 6.8, foldA: 11.4, foldB: 13.0, clear: 13.2, end: 14.0 };
 const Lock: React.FC<{ t: number; clear: number }> = ({ t, clear }) => (
   <div style={{ width: W, height: H, background: "linear-gradient(180deg, #17181d 0%, #0b0c0f 100%)", position: "relative", fontFamily: F }}>
+    <StatusBar dark time="" />
     <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", color: "#fff" }}>
       <div style={{ fontWeight: 500, fontSize: 15, opacity: 0.8 }}>Saturday, 10 February</div>
       <div style={{ fontFamily: MF, fontWeight: 300, fontSize: 76, lineHeight: "84px" }}>9:41</div>
@@ -294,6 +295,93 @@ export const NotesUnfold: React.FC = () => {
       <style>{fontCss2}</style>
       <Dark />
       <Unfold p={p} k={1.22} dw={1740} cx={1000} cy={598} phone={<Lock t={t} clear={clear} />} desk={(enter) => <DeskApp t={5.6} enter={enter} cursor={0} overlay={panel(enter)} />} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================= payment details chapter: verify on the phone → desktop page ================= */
+const PayMain: React.FC<{ t: number }> = ({ t }) => {
+  const box = { background: "#fff", borderRadius: 20, boxShadow: "0 8px 24px rgba(17,18,24,.06)" } as const;
+  const hl = r(t, 1.2, 1.8, out) * (1 - r(t, 3.2, 3.8));
+  const row = (ic: React.ReactNode, n: string, a: string, i: number, right: React.ReactNode, h = 0) => (
+    <div key={n} style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 26px", borderTop: i ? `1px solid ${T.line}` : "none", background: `rgba(38,128,235,${0.06 * h})` }}>
+      {ic}
+      <div style={{ flex: 1 }}>
+        <div style={{ fontWeight: 700, fontSize: 17 }}>{n}</div>
+        <div style={{ fontSize: 14, color: T.mute, fontWeight: 600, marginTop: 2 }}>{a}</div>
+      </div>
+      {right}
+    </div>
+  );
+  const head = (x: string) => <div style={{ padding: "20px 26px 4px", fontFamily: MF, fontWeight: 500, fontSize: 22 }}>{x}</div>;
+  const copy = <div style={{ fontSize: 13, fontWeight: 700, color: T.violet, letterSpacing: "0.06em" }}>COPY</div>;
+  const edit = <div style={{ fontSize: 13, fontWeight: 700, color: T.violet, letterSpacing: "0.06em" }}>EDIT</div>;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+      <div style={{ borderRadius: 20, padding: "20px 26px", background: "linear-gradient(135deg,#e6f8ee,#f1fbf6)", display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ width: 52, height: 52, borderRadius: 16, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg width="26" height="26" viewBox="0 0 24 24">
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke={T.green} strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 700, fontSize: 19 }}>Identity verified</div>
+          <div style={{ fontSize: 15, color: T.ink2, fontWeight: 500, marginTop: 2 }}>Bank cards and higher limits are on</div>
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: 22, alignItems: "flex-start" }}>
+        <div style={{ flex: 1.15, ...box, paddingBottom: 6 }}>
+          {head("Crypto addresses")}
+          {row(<Coin k="btc" s={44} />, "Bitcoin", "1Cu2AAoSv8LPYZAzAAA6X3FCbz7jAvZyAA", 0, copy)}
+          {row(<Coin k="eth" s={44} />, "Ethereum", "0x8f3C9b1E4d27A0c55e1F02b6D9aA41c8E7d0a21E", 1, copy)}
+          {row(<Coin k="stm" s={44} />, "Streamity", "STM · referral rewards are paid here", 2, copy)}
+        </div>
+        <div style={{ flex: 1, ...box, paddingBottom: 18 }}>
+          {head("Payment methods")}
+          {row(<PayIco m="PayPal" s={44} />, "PayPal", "y.parker@mail.com", 0, edit)}
+          {row(<PayIco m="Bank card" s={44} />, "Bank card", "Visa •••• 4417 · added after the identity check", 1, edit, hl)}
+          <div style={{ margin: "12px 26px 0", height: 50, borderRadius: 12, background: T.violetSoft, color: T.violet, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 700, fontSize: 15 }}>+ Add a method</div>
+        </div>
+      </div>
+      <div style={{ ...box, display: "flex", alignItems: "stretch" }}>
+        {[
+          ["Before the identity check", "Deals up to $1,000", "Bank cards are locked", T.amber],
+          ["After the identity check", "Deals over $1,000", "Bank cards are on", T.green],
+        ].map(([h, a, b, c], i) => (
+          <div key={h} style={{ flex: 1, padding: "22px 26px", borderLeft: i ? `1px solid ${T.line}` : "none", display: "flex", gap: 16, alignItems: "center" }}>
+            <div style={{ width: 10, height: 10, borderRadius: 5, background: c }} />
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.faint }}>{h}</div>
+              <div style={{ fontWeight: 700, fontSize: 17, marginTop: 4 }}>
+                {a} <span style={{ color: T.mute, fontWeight: 600 }}>· {b}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+export const PU = { tap: 1.5, verA: 1.9, verB: 2.5, unfA: 4.6, unfB: 6.4, foldA: 10.8, foldB: 12.5, end: 13.1 };
+export const PayUnfold: React.FC = () => {
+  const t = useT();
+  const p = r(t, PU.unfA, PU.unfB) * (1 - r(t, PU.foldA, PU.foldB));
+  const v = r(t, PU.verA, PU.verB) * (1 - r(t, 8.0, 8.1));
+  const press = r(t, PU.tap - 0.1, PU.tap) * (1 - r(t, PU.tap + 0.05, PU.tap + 0.25));
+  return (
+    <AbsoluteFill style={{ fontFamily: F }}>
+      <style>{fontCss2}</style>
+      <Dark />
+      <Unfold
+        p={p}
+        k={1.22}
+        dw={1740}
+        cx={1000}
+        cy={598}
+        phone={<Payments verified={v} press={press} />}
+        taps={[{ x: 190, y: 156, q: (t - PU.tap) / 0.5 }]}
+        desk={() => <DeskApp t={5.6} cursor={0} active={-1} title="Payment details" tabs={["Payment details", "Security"]} main={<PayMain t={Math.max(0, t - PU.unfA)} />} />}
+      />
     </AbsoluteFill>
   );
 };

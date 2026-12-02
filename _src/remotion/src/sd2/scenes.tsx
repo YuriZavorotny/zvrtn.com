@@ -439,41 +439,57 @@ export const NT_END = NT.end;
 /* ---------------- stills ---------------- */
 export const MarketStill: React.FC = () => {
   const k = 1.22;
+  // the offer card, enlarged: origin and scale, so callouts can point at its parts
+  const CX = 1040;
+  const CY = 300;
+  const CS = 1.9;
+  const at = (x: number, y: number) => ({ x: CX + x * CS, y: CY + y * CS });
+  const LT = 160;
+  const LB = CY + 140 * CS + 88;
+  const calls = [
+    { t: "Seller’s track record", p: at(160, 31), ly: LT, up: true, lx: CX + 20, tr: "0 0" },
+    { t: "Live status", p: at(300, 21), ly: LT, up: true, lx: at(339, 0).x, tr: "-100% 0" },
+    { t: "Price and limits in USD", p: at(-2, 80), ly: LB, up: false, lx: CX - 60, tr: "-60px 0", elbow: CX - 60 },
+    { t: "One tap to buy", p: at(281, 123), ly: LB, up: false, lx: at(281, 0).x, tr: "-50% 0" },
+  ] as { t: string; p: { x: number; y: number }; ly: number; up: boolean; lx: number; tr: string; elbow?: number }[];
   return (
     <AbsoluteFill style={{ fontFamily: F }}>
       <style>{fontCss2}</style>
       <Dark />
-      <div style={{ position: "absolute", left: 300, top: 598 - ((H + 22) * k) / 2, perspective: 2400 }}>
-        <div style={{ transform: "rotateY(14deg)" }}>
-          <Device k={k} glare={0.8}>
-            <Market hl={1} />
-          </Device>
-        </div>
+      <div style={{ position: "absolute", left: 250, top: 598 - (H * k) / 2 }}>
+        <Device k={k}>
+          <Market hl={1} />
+        </Device>
       </div>
-      <div style={{ position: "absolute", left: 1000, top: 330, transformOrigin: "0 0", scale: "1.9" }}>
-        <div style={{ width: 339, filter: "drop-shadow(0 30px 40px rgba(60,40,160,.18))" }}>
+      <div style={{ position: "absolute", left: CX, top: CY, transformOrigin: "0 0", scale: `${CS}` }}>
+        <div style={{ width: 339, filter: "drop-shadow(0 30px 40px rgba(0,0,0,.35))" }}>
           <OfferCard o={OFFERS[0]} hl={1} />
         </div>
       </div>
-      {[
-        { x: 1000, y: 210, t: "Seller’s track record" },
-        { x: 1470, y: 210, t: "Live status" },
-        { x: 1000, y: 640, t: "Price and limits in USD" },
-        { x: 1430, y: 640, t: "One tap to buy" },
-      ].map((c) => (
-        <div key={c.t} style={{ position: "absolute", left: c.x, top: c.y, height: 52, padding: "0 22px 0 18px", borderRadius: 26, background: "rgba(255,255,255,.06)", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.14)", backdropFilter: "blur(8px)", color: "#e8ecf6", fontFamily: MF, fontWeight: 500, fontSize: 23, display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ width: 8, height: 8, borderRadius: 4, background: "#6b9bf0", boxShadow: "0 0 12px #6b9bf0" }} />
+      <svg width="2000" height="1196" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        {calls.map((c) => {
+          const y0 = c.up ? c.ly + 52 : c.ly;
+          return (
+            <g key={c.t}>
+              <path d={c.elbow !== undefined ? `M${c.elbow} ${y0} L${c.elbow} ${c.p.y} L${c.p.x} ${c.p.y}` : `M${c.p.x} ${y0} L${c.p.x} ${c.p.y}`} stroke="#6b9bf0" strokeWidth="2" strokeDasharray="1 5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <circle cx={c.p.x} cy={c.p.y} r="7" fill="#2680eb" stroke="#fff" strokeWidth="3" />
+            </g>
+          );
+        })}
+      </svg>
+      {calls.map((c) => (
+        <div key={c.t} style={{ position: "absolute", left: c.lx, top: c.ly, translate: c.tr, height: 52, padding: "0 24px", borderRadius: 26, background: "rgba(255,255,255,.06)", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.16)", color: "#e8ecf6", fontFamily: MF, fontWeight: 500, fontSize: 23, display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
           {c.t}
         </div>
       ))}
-      <div style={{ position: "absolute", left: 1000, top: 760, display: "flex", gap: 12, transformOrigin: "0 0", scale: "1.6" }}>
+      <div style={{ position: "absolute", left: CX, top: LB + 120, display: "flex", gap: 12, transformOrigin: "0 0", scale: "1.6" }}>
         {["PayPal", "Bank card", "Skrill"].map((p) => (
-          <div key={p} style={{ height: 36, padding: "0 14px 0 8px", borderRadius: 18, background: "#fff", color: T.ink, fontWeight: 700, fontSize: 13, display: "flex", alignItems: "center", gap: 8, boxShadow: "0 6px 16px rgba(0,0,0,.25)" }}>
+          <div key={p} style={{ height: 36, padding: "0 14px 0 7px", borderRadius: 18, background: "#fff", color: T.ink, fontWeight: 700, fontSize: 13, display: "flex", alignItems: "center", gap: 8, boxShadow: "0 6px 16px rgba(0,0,0,.25)" }}>
             <PayIco m={p} s={22} /> {p}
           </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: 1000, top: 850, width: 700, fontWeight: 600, fontSize: 26, lineHeight: "38px", color: "#c9c5e0" }}>Filters by coin, payment method and amount keep only the offers that fit the deal.</div>
+      <div style={{ position: "absolute", left: CX, top: LB + 210, width: 700, fontWeight: 500, fontSize: 25, lineHeight: "37px", color: "#b9bccb" }}>Filters by coin, payment method and amount keep only the offers that fit the deal.</div>
     </AbsoluteFill>
   );
 };

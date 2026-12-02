@@ -1140,11 +1140,9 @@ def content(slug):
           chapter("Picking an offer", body(ps("The market is a list of offers from real people, so the card has to answer two questions at once: is the price good, and can I trust this seller.",
               "Each offer shows the price and limits in fiat, the payment methods, the number of deals and the completion rate, and whether the seller is online right now. Filters by coin, payment method and amount leave only the offers that fit the deal.")) +
               '<div class="vshot"><img src="big/streamdesk-01.jpg" alt="Market of offers with filters, and one offer card in detail" style="display:block;width:100%;height:auto"></div>') +
-          chapter("Escrow on a smart contract", body(ps("The whole product rests on one mechanism, and people had to understand it before trusting it with money: the seller’s crypto goes into a smart contract, the buyer pays the seller directly, and the contract releases the crypto once the payment is confirmed.",
-              "The interface tells this story at every step. Before the order, the buyer sees that the deal is protected. During the deal, the state of the contract is always visible.")) +
-              sdv("escrow", "Animation: the seller’s BTC goes into the smart contract, the buyer pays, the contract releases BTC")) +
-          chapter("A deal you can follow step by step", body(ps("A P2P deal is mostly waiting: for the seller to lock the crypto, for the payment, for the release. Every wait is a moment when people get nervous and write to support.",
-              "So the deal screen answers the main question first: what is happening right now and what comes next. A progress bar shows the stage, the next action is the only button on the screen, and a timer shows how long the buyer has to pay. Payment details can be copied in one tap.")) +
+          chapter("A deal on a smart contract, step by step", body(ps("The whole product rests on one mechanism, and people had to understand it before trusting it with money: the seller’s crypto goes into a smart contract, the buyer pays the seller directly, and the contract releases the crypto once the payment is confirmed.",
+              "A P2P deal is mostly waiting: for the seller to lock the crypto, for the payment, for the release. Every wait is a moment when people get nervous and write to support.",
+              "So the deal screen answers the main question first: what is happening right now and what comes next. A progress bar shows the stage and the state of the contract, the next action is the only button on the screen, and a timer shows how long the buyer has to pay. Payment details can be copied in one tap.")) +
               sdv("deal", "Walkthrough: picking an offer, creating an order, paying, getting the crypto, on mobile and then on desktop")) +
           chapter("Referral program", body(ps("StreamDesk rewarded users for bringing friends to the platform, with payouts in STM, the platform’s token, once a month.",
               "The screen answers three questions: how much I earned this month and from what, when the next payout comes, and who I invited. The invite link sits right under the numbers. On desktop, the same page adds the history of monthly payouts.")) +
@@ -1154,7 +1152,7 @@ def content(slug):
               sdv("notes", "Animation: deal and referral notifications on the lock screen, then in the desktop notification panel")) +
           chapter("Payment details and identity check", body(ps("Payment details keep crypto addresses and payment methods in one place, so nobody has to enter them for every deal.",
               "Some methods, like bank cards, need an identity check. Instead of hiding them, the list shows what is locked and why, and the check unlocks them along with higher limits.")) +
-              '<div class="vshot"><img src="big/streamdesk-02.jpg" alt="Payment details before and after the identity check" style="display:block;width:100%;height:auto"></div>') +
+              sdv("pay", "Animation: the identity check unlocks bank cards on mobile, then the payment details page on desktop")) +
           '  <section class="projsep"><p class="lbl gray">Another project at IT Test</p><h2>Freezio</h2><p class="lbl gray">Figure skating · 3D · iOS and Android</p></section>\n' +
           study('<p class="state">Making a jump readable on a phone screen</p>' +
                 body(ps("Freezio shows figure skating elements as animated 3D models. You can rotate a model around its axes, zoom in and look at a jump from any angle. Freezio.Move adds video analysis on top: slow motion, side-by-side comparison of runs, measuring tools and markup over the frame.",
