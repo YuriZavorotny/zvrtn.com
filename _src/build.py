@@ -114,8 +114,8 @@ img,video{display:block;max-width:100%%}
 .mopen .top::before{opacity:1}
 @media (max-width:700px){.top nav{display:none}.burg{display:block}}
 /* ---------- звук: тумблер посередине шапки, только там, где есть наведение ---------- */
-.snd{position:absolute;left:50%%;top:50%%;transform:translate(-50%%,-50%%);display:inline-flex;align-items:center;gap:10px;color:var(--gray);font-family:var(--mono);font-weight:500;font-size:var(--lbl);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;transition:color .3s}
-.snd:hover{color:var(--ink)}
+.snd{position:absolute;left:50%%;top:50%%;transform:translate(-50%%,-50%%);display:inline-flex;align-items:center;gap:10px;color:var(--gray);font-family:var(--mono);font-weight:500;font-size:var(--lbl);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;opacity:.5;transition:color .3s,opacity .3s}
+.snd:hover,.snd:focus-visible{color:var(--ink);opacity:1}
 .snd .sw{position:relative;width:24px;height:13px;border-radius:7px;box-shadow:inset 0 0 0 1px currentColor;transition:background-color .35s var(--ease)}
 .snd .sw::after{content:"";position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%%;background:currentColor;transition:transform .45s var(--ease)}
 .snd[aria-pressed="true"] .sw{background-color:currentColor}
@@ -183,6 +183,8 @@ img,video{display:block;max-width:100%%}
 .row.l .asset{left:calc(76*var(--u))}
 .txt{position:absolute;top:0;width:calc(300*var(--u));pointer-events:auto;display:block}
 .row.r .txt{left:calc(76*var(--u))}
+/* весь ряд от текста до видео, включая промежуток, ведёт на кейс и даёт наведение */
+.row .hit{position:absolute;top:0;left:calc(76*var(--u));width:calc(872*var(--u));height:calc(280*var(--u));pointer-events:auto}
 .row.l .txt{left:calc(648*var(--u))}
 /* шахматы: текст всегда по левому краю, стрелка смотрит на видео */
 .row.l .ttl{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline}
@@ -433,6 +435,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .hint{margin-bottom:56px}
   #list{height:auto;padding:0}
   .row,.early .item{position:static;height:auto;margin-bottom:104px}
+  .row .hit{display:none}
   .asset,.early .asset{position:relative;left:0!important;width:100%%;height:auto;aspect-ratio:449/280}
   .txt,.early .txt{position:static;width:auto;margin-top:18px;padding:0 20px}
   .ttl,.early .ttl{font-size:38px}
@@ -764,6 +767,7 @@ def home_gl():
     new = r"""var ARROW=%s;
 function tile(p,cls,st){
   return '<article class="item '+cls+'"'+st+'>'+
+    '<a class="hit" href="'+esc(p.href)+'" tabindex="-1" aria-hidden="true"></a>'+
     '<a class="asset" href="'+esc(p.href)+'" aria-label="'+esc(p.title)+'"><video src="'+esc(p.video)+'" poster="'+esc(p.video.replace(/\.mp4$/,'.jpg'))+'" muted loop playsinline preload="auto" autoplay></video></a>'+
     '<a class="txt" href="'+esc(p.href)+'">'+
       '<h3 class="ttl">'+esc(p.title)+ARROW+'</h3>'+
@@ -792,7 +796,7 @@ document.getElementById("early").innerHTML=smallP.map(function(p){return tile(p,
     # растяжение при прокрутке на десктопе втрое слабее прежнего
     rep("gl.uniform1f(U.uFisheye,CFG.FISHEYE*3);gl.uniform1f(U.uVelocity,sv);", "gl.uniform1f(U.uFisheye,CFG.FISHEYE*(touch?3:1));gl.uniform1f(U.uVelocity,touch?sv:sv*.2);")
     rep("/* телефон: canvas лежит в документе", "if(!touch){CFG.EDGE_ZONE=.14;CFG.LENS_STRENGTH=.05;CFG.CA_STRENGTH=.007;CFG.SMEAR_STRENGTH=.05;CFG.LIQUID_STRENGTH=.02}\n/* телефон: canvas лежит в документе")
-    rep('hoverEls:[li.querySelector(".asset"),li.querySelector(".txt")]', 'hoverEls:[li.querySelector(".asset"),li.querySelector(".txt")].filter(Boolean)')
+    rep('hoverEls:[li.querySelector(".asset"),li.querySelector(".txt")]', 'hoverEls:[li.querySelector(".asset"),li.querySelector(".txt"),li.querySelector(".hit")].filter(Boolean)')
     rep("var hr=heroEl.getBoundingClientRect()", "var hr=heroEl?heroEl.getBoundingClientRect():{bottom:0}")
     return s
 
