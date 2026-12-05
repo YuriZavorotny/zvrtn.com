@@ -95,6 +95,14 @@ img,video{display:block;max-width:100%}
 .big2{font-family:var(--serif);font-size:44px;line-height:1.05;letter-spacing:-.01em}.big2.on{color:#8a8983}
 .mopen .top::before{opacity:1}
 @media (max-width:700px){.top nav{display:none}.burg{display:block}}
+/* ---------- звук: тумблер посередине шапки, только там, где есть наведение ---------- */
+.snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;color:var(--gray);font-family:var(--mono);font-weight:500;font-size:var(--lbl);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;transition:color .3s}
+.snd:hover{color:var(--soft)}
+.snd .sw{position:relative;width:24px;height:13px;border-radius:7px;box-shadow:inset 0 0 0 1px currentColor;transition:background-color .35s var(--ease)}
+.snd .sw::after{content:"";position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .45s var(--ease)}
+.snd[aria-pressed="true"] .sw::after{transform:translateX(11px)}
+.snd:focus-visible{outline:1px solid currentColor;outline-offset:5px;border-radius:2px}
+@media (hover:none),(max-width:900px){.snd{display:none}}
 @media (min-width:701px){.mnav{display:none}}
 
 /* ---------- каркас ---------- */
@@ -213,13 +221,15 @@ img,video{display:block;max-width:100%}
 .cpi .i2{display:none}.cpi.ok .i1{display:none}.cpi.ok .i2{display:block}
 
 /* ---------- about ---------- */
-.abt{display:grid;grid-template-columns:calc(150*var(--u)) 1fr;column-gap:calc(56*var(--u));align-items:stretch}
+.abt{display:grid;grid-template-columns:auto 1fr;column-gap:calc(56*var(--u));align-items:stretch}
+/* фото во всю высоту текста, ширина из пропорций снимка: лоб и подбородок целиком, без кропа */
+@media (min-width:701px){.abt .ph{height:100%;width:auto;aspect-ratio:1013/1207}}
 .abt .tx{max-width:calc(430*var(--u))}
 .abt .sig{margin-top:calc(22*var(--u))}
 .ph{width:100%}
 .ph{position:relative}
 .ph .fr{position:absolute;inset:0;overflow:hidden;background:#dedcd7}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
 
 .nums{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(40*var(--u));row-gap:calc(46*var(--u))}
 .nums.four{grid-template-columns:repeat(4,1fr)}
@@ -409,7 +419,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .gl{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0 12px}
   .gl .g{font-size:11vw}.gl .side{padding:0}
   .abt{grid-template-columns:1fr;row-gap:30px}.abt .tx{max-width:none}.mbr{display:inline}
-  .ph{width:46%;aspect-ratio:1013/1554}
+  .ph{width:46%;aspect-ratio:1013/1207}
   .edu{grid-template-columns:1fr;row-gap:28px}
   .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}
   .xr{grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;padding:14px 0}.xp .co{grid-column:1;grid-row:1}.xp .yr{grid-column:2;grid-row:1;text-align:right}.xr>.lbl:not(.yr){grid-column:1/-1;grid-row:2}
@@ -438,6 +448,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
   <a class="me" href="index.html">Yuri Zavorotny</a>
+  <button class="snd" type="button" aria-pressed="false" title="Interface sounds"><span>Sound</span><i class="sw" aria-hidden="true"></i></button>
   <nav><div class="dd on"><button class="ddb" type="button" aria-expanded="false" aria-haspopup="true"><span class="t">Works</span><span class="car" aria-hidden="true"></span></button><div class="ddp lbl"><a href="case-profi.html"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>Profi</span></a><a href="case-sweed.html"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>Sweed</span></a><a href="case-juro.html"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>Juro</span></a><a href="case-microsoft-azure.html"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>Microsoft Azure</span></a><a href="case-real-time-tech.html"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>Real Time Tech</span></a><a href="case-it-test.html" class="on"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>IT Test</span></a><a href="case-inter-rao.html"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span><span>Inter RAO</span></a></div></div><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <button class="burg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
@@ -939,6 +950,34 @@ list.forEach(function(el){io.observe(el)});
 })();
 </script>
 <script>
+/* звук: выключен по умолчанию, синтез в браузере (без файлов), только на устройствах с наведением */
+(function(){var b=document.querySelector(".snd");if(!b||!matchMedia("(hover:hover)").matches)return;
+var C=window.AudioContext||window.webkitAudioContext;if(!C){b.style.display="none";return}
+var on=false,ac=null,out=null,nb=null;try{on=localStorage.getItem("zv-snd")==="1"}catch(e){}
+function ctx(){if(!ac){ac=new C();var k=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=.55;out.connect(k);k.connect(ac.destination);
+nb=ac.createBuffer(1,Math.floor(ac.sampleRate*.06),ac.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+if(ac.state==="suspended")ac.resume();return ac}
+function ready(){return on&&ac&&ac.state==="running"}
+function env(g,t,a,v,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+function click(lv){if(!ready())return;var t=ac.currentTime;
+var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=3400;f.Q.value=1.4;var g=ac.createGain();env(g,t,.002,.16*lv,.035);n.connect(f);f.connect(g);g.connect(out);n.start(t);n.stop(t+.05);
+var o=ac.createOscillator();o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(820,t+.03);var h=ac.createGain();env(h,t,.002,.05*lv,.05);o.connect(h);h.connect(out);o.start(t);o.stop(t+.06)}
+/* большой текст: шорох частиц, короткие зёрна шума; правее выше, быстрее громче */
+var lt=0,lx=-1;
+function grain(x,lv){var t=ac.currentTime,n=ac.createBufferSource();n.buffer=nb;n.playbackRate.value=.55+Math.random()*.2;
+var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=520+x*1100+Math.random()*120;f.Q.value=1.6;var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1800;
+var g=ac.createGain();env(g,t,.006,.075*lv,.06+Math.random()*.02);n.connect(f);f.connect(lp);lp.connect(g);g.connect(out);n.start(t,Math.random()*.02);n.stop(t+.09)}
+window.SFX={hero:function(x,sp){if(!ready())return;var n=performance.now();if(sp<3||n-lt<120)return;if(Math.abs(x-lx)<.012)return;lt=n;lx=x;
+grain(x,Math.min(1,.4+sp/80))}};
+/* тумблер: щелчок механизма, вниз на включение и выше на выключение */
+function toggle(up){if(!ready())return;var t=ac.currentTime;[0,.045].forEach(function(dt,k){var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=(up?2600:1900)+k*900;f.Q.value=3;var g=ac.createGain();env(g,t+dt,.0015,k?.09:.15,.03);n.connect(f);f.connect(g);g.connect(out);n.start(t+dt);n.stop(t+dt+.04)})}
+function set(v){on=v;b.setAttribute("aria-pressed",v?"true":"false");try{localStorage.setItem("zv-snd",v?"1":"0")}catch(e){}}
+set(on);
+b.addEventListener("click",function(){if(on){toggle(true);set(false)}else{set(true);ctx();setTimeout(function(){toggle(false)},40)}});
+["pointerdown","keydown"].forEach(function(ev){addEventListener(ev,function(){if(on)ctx()},{passive:true})});
+var cur=null;document.addEventListener("pointerover",function(e){if(!on)return;var t=e.target.closest&&e.target.closest(".item,.pn a,.top nav a,.top .ddb,.top .me,.dd a,.foot a,.ul");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;if(t===cur)return;cur=t;if(!t)return;if(!ac)ctx();
+click(t.matches(".item,.pn a")?1:.45)},{passive:true});
+})();
 /* шапка: подложка появляется при прокрутке */
 (function(){var t=document.querySelector(".top");function f(){t.classList.toggle("sc",scrollY>12)}f();addEventListener("scroll",f,{passive:true})})();
 /* бургер на мобилке */
