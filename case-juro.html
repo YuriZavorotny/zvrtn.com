@@ -970,8 +970,8 @@ var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="
 var o=ac.createOscillator();o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(560,t+.035);var h=ac.createGain();env(h,t,.004,.009*lv,.05);o.connect(h);h.connect(out);o.start(t);o.stop(t+.06)}
 /* клик по кейсу: другой звук, глуше и плотнее, «нажатие» */
 function press(){if(!ready())return;var t=ac.currentTime;
-var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=1700;f.Q.value=1.1;var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2800;var g=ac.createGain();env(g,t,.004,.06,.05);n.connect(f);f.connect(lp);lp.connect(g);g.connect(out);n.start(t);n.stop(t+.07);
-var o=ac.createOscillator();o.frequency.setValueAtTime(760,t);o.frequency.exponentialRampToValueAtTime(470,t+.04);var h=ac.createGain();env(h,t,.004,.02,.06);o.connect(h);h.connect(out);o.start(t);o.stop(t+.07)}
+var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=2300;f.Q.value=1.1;var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3600;var g=ac.createGain();env(g,t,.0012,.04,.016);n.connect(f);f.connect(lp);lp.connect(g);g.connect(out);n.start(t);n.stop(t+.03);
+var o=ac.createOscillator();o.frequency.setValueAtTime(1000,t);o.frequency.exponentialRampToValueAtTime(640,t+.015);var h=ac.createGain();env(h,t,.0012,.011,.02);o.connect(h);h.connect(out);o.start(t);o.stop(t+.03)}
 /* большой текст: шорох частиц, короткие зёрна шума; правее выше, быстрее громче */
 var lt=0,lx=-1;
 function grain(x,lv){var t=ac.currentTime,n=ac.createBufferSource();n.buffer=nb;n.playbackRate.value=.55+Math.random()*.2;
