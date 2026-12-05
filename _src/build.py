@@ -510,9 +510,9 @@ function set(v){on=v;b.setAttribute("aria-pressed",v?"true":"false");try{localSt
 set(on);
 b.addEventListener("click",function(){if(on){toggle(true);set(false)}else{set(true);ctx();setTimeout(function(){toggle(false)},40)}});
 ["pointerdown","keydown"].forEach(function(ev){addEventListener(ev,function(){if(on)ctx()},{passive:true})});
-function caseEl(e){var t=e.target.closest&&e.target.closest(".item,.pn a,.gl");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;return t}
+function caseEl(e){var t=e.target.closest&&e.target.closest(".item,.pn a,.gl,.snd");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;return t}
 var cur=null;document.addEventListener("pointerover",function(e){if(!on)return;var t=caseEl(e);if(t===cur)return;cur=t;if(!t)return;if(!ac)ctx();click(1)},{passive:true});
-document.addEventListener("pointerdown",function(e){if(!on||!caseEl(e))return;ctx();press()},{passive:true});
+document.addEventListener("pointerdown",function(e){var t=caseEl(e);if(!on||!t||t===b)return;ctx();press()},{passive:true});
 document.addEventListener("click",function(e){if(!on||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||!caseEl(e)||a.target==="_blank")return;e.preventDefault();setTimeout(function(){location.href=a.href},150)});
 })();
 /* шапка: подложка появляется при прокрутке */
