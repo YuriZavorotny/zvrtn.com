@@ -101,7 +101,7 @@ img,video{display:block;max-width:100%}
 .snd .sw{position:relative;width:24px;height:13px;border-radius:7px;box-shadow:inset 0 0 0 1px currentColor;transition:background-color .35s var(--ease)}
 .snd .sw::after{content:"";position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .45s var(--ease)}
 .snd[aria-pressed="true"] .sw{background-color:currentColor}
-.snd[aria-pressed="true"] .sw::after{transform:translateX(11px);background:#fff}
+.snd[aria-pressed="true"] .sw::after{transform:translateX(11px);background:var(--bg)}
 .snd:focus-visible{outline:1px solid currentColor;outline-offset:5px;border-radius:2px}
 @media (hover:none),(max-width:900px){.snd{display:none}}
 @media (min-width:701px){.mnav{display:none}}
@@ -161,11 +161,16 @@ img,video{display:block;max-width:100%}
 .row{position:absolute;left:0;right:0;top:calc(var(--y)*var(--u));height:calc(280*var(--u));pointer-events:none}
 .asset{position:absolute;top:0;width:calc(449*var(--u));height:calc(280*var(--u));pointer-events:auto;background:transparent;display:block}
 .asset video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row.r .asset{left:calc(440*var(--u))}
-.row.l .asset{left:calc(135*var(--u))}
+.row.r .asset{left:calc(499*var(--u))}
+.row.l .asset{left:calc(76*var(--u))}
 .txt{position:absolute;top:0;width:calc(300*var(--u));pointer-events:auto;display:block}
 .row.r .txt{left:calc(76*var(--u))}
 .row.l .txt{left:calc(648*var(--u))}
+/* шахматы: текст всегда по левому краю, стрелка смотрит на видео */
+.row.l .ttl{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline}
+.row.l .ttl .ar svg{left:0;right:auto;transform:scaleX(-1) translateX(-110%)}
+.row.l.hov .ttl .ar svg{transform:scaleX(-1)}
+@media (hover:hover){.row.l a:hover>.ttl>.ar svg{transform:scaleX(-1)}}
 .ttl{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:max(30px,calc(34*var(--u)));line-height:.9;letter-spacing:-.005em;margin-top:-.09em}
 .meta{margin-top:calc(16*var(--u))}
 .meta .mt{color:var(--gray)}
@@ -985,7 +990,7 @@ function set(v){on=v;b.setAttribute("aria-pressed",v?"true":"false");try{localSt
 set(on);
 b.addEventListener("click",function(){if(on){toggle(true);set(false)}else{set(true);ctx();setTimeout(function(){toggle(false)},40)}});
 ["pointerdown","keydown"].forEach(function(ev){addEventListener(ev,function(){if(on)ctx()},{passive:true})});
-function caseEl(e){var t=e.target.closest&&e.target.closest(".item,.pn a");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;return t}
+function caseEl(e){var t=e.target.closest&&e.target.closest(".item,.pn a,.gl");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;return t}
 var cur=null;document.addEventListener("pointerover",function(e){if(!on)return;var t=caseEl(e);if(t===cur)return;cur=t;if(!t)return;if(!ac)ctx();click(1)},{passive:true});
 document.addEventListener("pointerdown",function(e){if(!on||!caseEl(e))return;ctx();press()},{passive:true});
 document.addEventListener("click",function(e){if(!on||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||!caseEl(e)||a.target==="_blank")return;e.preventDefault();setTimeout(function(){location.href=a.href},150)});
