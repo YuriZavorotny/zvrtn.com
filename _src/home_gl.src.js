@@ -148,7 +148,9 @@ function advect(db,dt,diss){
 
 /* указатель */
 var ptr={x:.5,y:.5,px:0,py:0,moved:false,has:false,dx:0,dy:0};
+var sfxBig=document.querySelector(".hero .big");
 function onMove(x,y){
+  if(window.SFX&&sfxBig&&ptr.has){var br=sfxBig.getBoundingClientRect();if(x>br.left-20&&x<br.right+20&&y>br.top-20&&y<br.bottom+20)SFX.hero((x-br.left)/br.width,Math.abs(x-ptr.px)+Math.abs(y-ptr.py))}
   var nx=x/innerWidth, ny=1-y/innerHeight;
   if(ptr.has){ptr.dx+=(x-ptr.px)/innerHeight;ptr.dy+=-(y-ptr.py)/innerHeight}
   ptr.x=nx;ptr.y=ny;ptr.px=x;ptr.py=y;ptr.has=true;ptr.moved=true;

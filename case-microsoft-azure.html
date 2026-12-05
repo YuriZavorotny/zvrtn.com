@@ -97,10 +97,11 @@ img,video{display:block;max-width:100%}
 @media (max-width:700px){.top nav{display:none}.burg{display:block}}
 /* ---------- звук: тумблер посередине шапки, только там, где есть наведение ---------- */
 .snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;color:var(--gray);font-family:var(--mono);font-weight:500;font-size:var(--lbl);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;transition:color .3s}
-.snd:hover{color:var(--soft)}
+.snd:hover{color:var(--ink)}
 .snd .sw{position:relative;width:24px;height:13px;border-radius:7px;box-shadow:inset 0 0 0 1px currentColor;transition:background-color .35s var(--ease)}
 .snd .sw::after{content:"";position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .45s var(--ease)}
-.snd[aria-pressed="true"] .sw::after{transform:translateX(11px)}
+.snd[aria-pressed="true"] .sw{background-color:currentColor}
+.snd[aria-pressed="true"] .sw::after{transform:translateX(11px);background:var(--bg)}
 .snd:focus-visible{outline:1px solid currentColor;outline-offset:5px;border-radius:2px}
 @media (hover:none),(max-width:900px){.snd{display:none}}
 @media (min-width:701px){.mnav{display:none}}
@@ -223,13 +224,13 @@ img,video{display:block;max-width:100%}
 /* ---------- about ---------- */
 .abt{display:grid;grid-template-columns:auto 1fr;column-gap:calc(56*var(--u));align-items:stretch}
 /* фото во всю высоту текста, ширина из пропорций снимка: лоб и подбородок целиком, без кропа */
-@media (min-width:701px){.abt .ph{height:100%;width:auto;aspect-ratio:1013/1207}}
+@media (min-width:701px){.abt .ph{height:100%;width:auto;aspect-ratio:1013/1299}}
 .abt .tx{max-width:calc(430*var(--u))}
 .abt .sig{margin-top:calc(22*var(--u))}
 .ph{width:100%}
 .ph{position:relative}
 .ph .fr{position:absolute;inset:0;overflow:hidden;background:#dedcd7}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 69%}
 
 .nums{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(40*var(--u));row-gap:calc(46*var(--u))}
 .nums.four{grid-template-columns:repeat(4,1fr)}
@@ -419,7 +420,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .gl{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0 12px}
   .gl .g{font-size:11vw}.gl .side{padding:0}
   .abt{grid-template-columns:1fr;row-gap:30px}.abt .tx{max-width:none}.mbr{display:inline}
-  .ph{width:46%;aspect-ratio:1013/1207}
+  .ph{width:46%;aspect-ratio:1013/1299}
   .edu{grid-template-columns:1fr;row-gap:28px}
   .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}
   .xr{grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;padding:14px 0}.xp .co{grid-column:1;grid-row:1}.xp .yr{grid-column:2;grid-row:1;text-align:right}.xr>.lbl:not(.yr){grid-column:1/-1;grid-row:2}
@@ -654,7 +655,9 @@ function advect(db,dt,diss){
 
 /* указатель */
 var ptr={x:.5,y:.5,px:0,py:0,moved:false,has:false,dx:0,dy:0};
+var sfxBig=document.querySelector(".hero .big");
 function onMove(x,y){
+  if(window.SFX&&sfxBig&&ptr.has){var br=sfxBig.getBoundingClientRect();if(x>br.left-20&&x<br.right+20&&y>br.top-20&&y<br.bottom+20)SFX.hero((x-br.left)/br.width,Math.abs(x-ptr.px)+Math.abs(y-ptr.py))}
   var nx=x/innerWidth, ny=1-y/innerHeight;
   if(ptr.has){ptr.dx+=(x-ptr.px)/innerHeight;ptr.dy+=-(y-ptr.py)/innerHeight}
   ptr.x=nx;ptr.y=ny;ptr.px=x;ptr.py=y;ptr.has=true;ptr.moved=true;
@@ -950,23 +953,28 @@ if(ac.state==="suspended")ac.resume();return ac}
 function ready(){return on&&ac&&ac.state==="running"}
 function env(g,t,a,v,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
 function click(lv){if(!ready())return;var t=ac.currentTime;
-var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=3400;f.Q.value=1.4;var g=ac.createGain();env(g,t,.002,.16*lv,.035);n.connect(f);f.connect(g);g.connect(out);n.start(t);n.stop(t+.05);
-var o=ac.createOscillator();o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(820,t+.03);var h=ac.createGain();env(h,t,.002,.05*lv,.05);o.connect(h);h.connect(out);o.start(t);o.stop(t+.06)}
+var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=2100;f.Q.value=1.1;var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;var g=ac.createGain();env(g,t,.004,.065*lv,.04);n.connect(f);f.connect(lp);lp.connect(g);g.connect(out);n.start(t);n.stop(t+.06);
+var o=ac.createOscillator();o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(560,t+.035);var h=ac.createGain();env(h,t,.004,.018*lv,.05);o.connect(h);h.connect(out);o.start(t);o.stop(t+.06)}
+/* клик по кейсу: другой звук, глуше и плотнее, «нажатие» */
+function press(){if(!ready())return;var t=ac.currentTime;
+var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=1700;f.Q.value=1.1;var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2800;var g=ac.createGain();env(g,t,.004,.09,.05);n.connect(f);f.connect(lp);lp.connect(g);g.connect(out);n.start(t);n.stop(t+.07);
+var o=ac.createOscillator();o.frequency.setValueAtTime(760,t);o.frequency.exponentialRampToValueAtTime(470,t+.04);var h=ac.createGain();env(h,t,.004,.03,.06);o.connect(h);h.connect(out);o.start(t);o.stop(t+.07)}
 /* большой текст: шорох частиц, короткие зёрна шума; правее выше, быстрее громче */
 var lt=0,lx=-1;
 function grain(x,lv){var t=ac.currentTime,n=ac.createBufferSource();n.buffer=nb;n.playbackRate.value=.55+Math.random()*.2;
 var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=520+x*1100+Math.random()*120;f.Q.value=1.6;var lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1800;
 var g=ac.createGain();env(g,t,.006,.075*lv,.06+Math.random()*.02);n.connect(f);f.connect(lp);lp.connect(g);g.connect(out);n.start(t,Math.random()*.02);n.stop(t+.09)}
 window.SFX={hero:function(x,sp){if(!ready())return;var n=performance.now();if(sp<3||n-lt<120)return;if(Math.abs(x-lx)<.012)return;lt=n;lx=x;
-grain(x,Math.min(1,.4+sp/80))}};
+click(.38+Math.min(.12,sp/400))}};
 /* тумблер: щелчок механизма, вниз на включение и выше на выключение */
 function toggle(up){if(!ready())return;var t=ac.currentTime;[0,.045].forEach(function(dt,k){var n=ac.createBufferSource();n.buffer=nb;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=(up?2600:1900)+k*900;f.Q.value=3;var g=ac.createGain();env(g,t+dt,.0015,k?.09:.15,.03);n.connect(f);f.connect(g);g.connect(out);n.start(t+dt);n.stop(t+dt+.04)})}
 function set(v){on=v;b.setAttribute("aria-pressed",v?"true":"false");try{localStorage.setItem("zv-snd",v?"1":"0")}catch(e){}}
 set(on);
 b.addEventListener("click",function(){if(on){toggle(true);set(false)}else{set(true);ctx();setTimeout(function(){toggle(false)},40)}});
 ["pointerdown","keydown"].forEach(function(ev){addEventListener(ev,function(){if(on)ctx()},{passive:true})});
-var cur=null;document.addEventListener("pointerover",function(e){if(!on)return;var t=e.target.closest&&e.target.closest(".item,.pn a,.top nav a,.top .ddb,.top .me,.dd a,.foot a,.ul");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;if(t===cur)return;cur=t;if(!t)return;if(!ac)ctx();
-click(t.matches(".item,.pn a")?1:.45)},{passive:true});
+function caseEl(e){var t=e.target.closest&&e.target.closest(".item,.pn a");if(t&&t.classList.contains("item")&&!t.querySelector("a"))t=null;return t}
+var cur=null;document.addEventListener("pointerover",function(e){if(!on)return;var t=caseEl(e);if(t===cur)return;cur=t;if(!t)return;if(!ac)ctx();click(1)},{passive:true});
+document.addEventListener("pointerdown",function(e){if(!on||!caseEl(e))return;ctx();press()},{passive:true});
 })();
 /* шапка: подложка появляется при прокрутке */
 (function(){var t=document.querySelector(".top");function f(){t.classList.toggle("sc",scrollY>12)}f();addEventListener("scroll",f,{passive:true})})();
