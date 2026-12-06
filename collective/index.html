@@ -325,11 +325,14 @@ a:hover{background:var(--blue);color:#fff;text-decoration:none}
 body{}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad)}
 .top a{font-weight:500;font-size:14px;text-underline-offset:3px}
-.hero{position:relative;padding:10vh calc(var(--pad) + 300px) 12vh var(--pad);min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero{position:relative;padding:12vh var(--pad) 12vh;min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;gap:6vh}
+.hero .ttl{display:block}
+.hero h1 .l:nth-child(2){text-align:right;padding-left:0}
+.hero .lede{align-self:flex-start;max-width:22ch}
 .top > a{justify-self:start}
 .contact{padding-right:calc(var(--pad) + 300px)}
 @media (max-width:820px){.hero{padding-right:var(--pad)}.contact{padding-right:var(--pad);padding-bottom:20vh}.vcard--fixed{left:10px;right:10px;bottom:10px;width:auto;transform:none}.vcard--fixed .vcard__screen{display:none}}
-.hero h1{font-size:clamp(48px,9.6vw,176px)}
+.hero h1{font-size:clamp(56px,14vw,250px);line-height:.86}
 .hero h1 .l{display:block;overflow:hidden;padding:.16em 0 .04em;margin-top:-.16em;white-space:nowrap}
 .hero h1 .l > span{display:inline-block}
 .hero .sub{margin-top:30px;font-family:var(--display);font-weight:400;color:var(--green);font-size:clamp(28px,3vw,48px);line-height:1;letter-spacing:-.02em;max-width:22ch}
@@ -418,7 +421,7 @@ body{}
 
 <main>
 <section class="hero">
-    <div class="float a-sticky" aria-hidden="true" style="left:22vw;top:4vh;transform:rotate(-5deg)"><b>todo</b>собрать программу, наставников и сайт</div>
+    <div class="float a-sticky" aria-hidden="true" style="right:8vw;top:5vh;transform:rotate(5deg)"><b>todo</b>собрать программу, наставников и сайт</div>
   <div>
     <div class="ttl"><div class="float a-sel" aria-hidden="true" style="left:-14px;top:-4px;right:-14px;bottom:-10px"><i></i><i></i><i></i><i></i><em>заголовок</em></div><h1 class="display"><span class="l"><span>дизайн-лидер</span></span><span class="l"><span style="color:var(--pink)">collective</span></span></h1></div>
     <p class="lede">как я вижу роль и что сделаю за первые 90 дней: <span class="swap"><span>соберу наставников</span><span>разберу бэклог</span><span>поговорю со студентами</span><span>запущу продукт</span></span></p>
@@ -717,11 +720,12 @@ function initVideoCard(root, lenis){
 </script>
 <script>// grab and throw the decorative things around: engravings, 3d, gifs, charts, interface bits
 (function(){
-  document.querySelectorAll('.hc').forEach(b=>b.addEventListener('click',()=>{const f=b.classList.toggle('is-flipped');b.setAttribute('aria-pressed',String(f));}));
+  document.querySelectorAll('.hc').forEach(b=>b.addEventListener('click',()=>{ if(b._moved){ b._moved=false; return; } const f=b.classList.toggle('is-flipped');b.setAttribute('aria-pressed',String(f));}));
   if(!window.Draggable) return;
   gsap.registerPlugin(Draggable);
   const sel = '.o3d, .art, .px, .bp, .scr, .vis > *, .arts > *, .side > *, .float:not(h1):not(p), .a-line, .a-scatter, .a-funnel, .a-donut, .ui-toast, .ui-toggle, .ui-dialog';
   const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.hc'));
+  document.querySelectorAll('.hc').forEach(el => Draggable.create(el, { type:'x,y', minimumMovement:6, onDragStart(){ el._moved = true; el.classList.add('is-dragging'); }, onRelease(){ el.classList.remove('is-dragging'); }, onDragEnd(){ setTimeout(()=>{ el._moved = false; }, 60); } }));
   els.forEach(el => {
     if (el.closest('a,button')) return;
     el.classList.add('drag');
