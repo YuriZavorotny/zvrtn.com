@@ -320,6 +320,11 @@ a:hover{background:var(--blue);color:#fff;text-decoration:none}
 .hc__steps{margin-top:6px}
 .hc__sym{display:block}
 .hc__sym svg{width:100%;height:100%;display:block}
+
+.vcard{transition:width .35s ease}
+.vcard.is-playing{width:min(520px,calc(100vw - 36px))}
+.vcard__screen video::cue{font:500 13px/1.3 var(--mono);background:rgba(0,0,0,.75)}
+.hc{height:500px}
 </style>
 <style>
 body{}
@@ -504,14 +509,13 @@ body{}
   <p class="mono" style="position:absolute;left:0;right:0;bottom:16px;margin:0;opacity:.5;font-size:11px">гравюры и чертежи: the metropolitan museum of art, open access (cc0)</p>
 </section>
 </main>
-<aside class="vcard vcard--fixed" data-duration="60" aria-label="видео-интро на минуту">
+<aside class="vcard vcard--fixed" data-duration="152" aria-label="видео-интро на минуту">
       <div class="vcard__screen">
-        <!--VIDEO: <video src="intro.mp4" playsinline preload="metadata"></video> -->
-        <div class="vcard__ph"><p>минута о том, зачем это предложение</p></div>
+        <video src="intro.mp4" poster="intro.jpg" playsinline preload="metadata"><track kind="subtitles" srclang="ru" label="русские" src="intro.vtt" default></video>
       </div>
       <div class="vcard__bar">
         <button class="vcard__play" data-play aria-label="смотреть интро"><svg class="pl" viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg><svg class="ps" viewBox="0 0 14 14"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button>
-        <div class="vcard__time"><span data-time>1:00</span><small>осталось</small></div>
+        <div class="vcard__time"><span data-time>2:32</span><small>осталось</small></div>
         <span class="mono" style="margin-left:auto">интро</span>
       </div>
       <div class="vcard__segs" aria-hidden="true"><i data-seg></i></div>
