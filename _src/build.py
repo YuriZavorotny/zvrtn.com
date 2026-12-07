@@ -1085,16 +1085,7 @@ def content(slug):
     if slug == "profi":
         return profi_content()
     if slug == "juro":
-        s = content_old("juro").replace('<div style="margin-top:2em">', '<div class="cards">')
-        s = s.replace("Alex Green, Head Counsel, Alpha Inc. Legal", "Jane Doe, Head Counsel").replace("Sarah Smith, Sales Manager / HR Manager, Compass Industries", "John Doe, Sales Manager / HR Manager")
-        a = "<h3>JTBD</h3>"; assert a in s; s = s.replace(a, "<h3>JTBD + Personas</h3>")
-        a = "keep the design process user-centric and outcome-driven.</p>"; assert a in s
-        s = s.replace(a, a + "<p>We paired JTBD with personas, which is an unorthodox combination: JTBD usually sets the persona aside and looks only at the job. Here every set of job stories belongs to a specific person, a head of legal or a sales and HR manager. Personas kept the context of the role, job stories kept the design focused on the outcome. The names below are placeholders, not real people.</p>")
-        a = "And finally, the design solution for the new editor. Its testing, refinement, and the metrics verification can be discussed in more detail during a personal interview.</p>"; assert a in s
-        s = s.replace(a, "The new editor grew directly out of the five feedback groups. Formatting works the way people know from Word, the header became compact and gives the page back to the text, and the actions people use on every contract, such as comments, signing, versions and export, moved out of nested menus onto the surface.</p>"
-                         "<p>I worked closely with engineers on editor behaviour and rendering constraints, so the design held up on real, long contracts and not only in mockups. Testing, refinement and metrics verification I am happy to walk through in a call.</p>")
-        g = shots("juro", range(1, 13), "c3"); assert g in s
-        return s.replace(g, "") + marquee("juro", range(1, 13), "min(24vh,calc(150*var(--u)))", "19vh")
+        return juro_content()
     if slug == "sweed":
         old = nums([("−15%", "Support load", "Redesign of core operational workflows"), ("+25%", "Engagement with new admin workflows", "")])
         s = content_old("sweed").replace('<p class="lbl gray cap">Not every subsection is shown, only the representative ones</p>', "")
@@ -1522,6 +1513,73 @@ def profi_content():
       chapter("Outcome", body(ps("Four iterations, each tested against the same original. The LLM in iteration III and iteration IV was the same model; the difference between +18% and +23.5% is design: what the explanation is built from, what stays visible and how the client asks for another pick.",
                  "By the end AI did four jobs in the product: it reads the task, ranks the offers, explains each pick with the client’s criteria and a sourced fact, and turns the order into an editable prompt. And two jobs in the process: synthetic respondents on Claude to cut weak ideas before an A/B slot, and prototypes built in code with Claude and Claude Code.")) + pvid("profi-match", "Walkthrough: AI shortlist with explanations, opening a chat") + '<p class="lbl gray cap">The final design: the client opens an explanation and writes to the first tutor</p>' + '<div class="chb"><p class="pull">Four iterations, one original: how conversion moved</p><div class="body">' + ps("Each iteration ran against the same original list, so the bars compare like with like. The shortlist alone lifted conversion by 21%. Reasons from reviews and a fixed form gave less, 13%, and showed that people want to say what they need in their own words. The LLM pick brought it back to 18%. The same LLM, grounded in the client’s criteria and a sourced review fact, reached 23.5%.") + '</div></div>' + chart)
     )
+
+PULLS.update({
+  "The old editor": "The old editor forced users to seek additional tools for contract-related tasks.",
+  "Five groups of feedback": "Three of the five groups were about what the editor hid, not what it lacked.",
+  "Two people, eight jobs": "",
+  "What we set out to measure": "If people stay in the editor, imports go up and exports go down.",
+  "The new editor": "Formatting people know from Word, and the page given back to the text.",
+  "After the release": "",
+})
+
+# сравнение до и после: тот же график, что у Профи, но знак у числа берётся из данных
+JURO_CH_JS = CH_JS.replace("e.textContent='+'+(to*k).toFixed(dec)+'%'", "e.textContent=(to<0?'\\u2212':'+')+Math.abs(to*k).toFixed(dec)+'%'")
+assert JURO_CH_JS != CH_JS
+
+# стили графика и списка kv живут в SR_CSS страницы Профи: подключаем их часть
+JURO_CSS = "<style>" + SR_CSS[SR_CSS.index("/* stages */"):].replace("</style>", ".cb.j3{grid-template-columns:repeat(3,1fr);max-width:calc(440*var(--u))}.cb.j3 .bw{position:relative;border-bottom:1px solid var(--ink)}.cb.j3 i{background:var(--ink)}.cb.j3 b{border-top:0;margin-top:calc(19.2*var(--u) + 2.4em)}.cb.j3 .neg i{position:absolute;left:0;top:100%;border-radius:0 0 4px 4px}.cb.j3 .neg .vw{position:absolute;left:0;top:calc(100% + 19.2*var(--u) + .7em)}.cb.j3 .neg .v{margin:0}.cb.j3 .n{text-wrap:balance}@media (max-width:700px){.cb.j3{max-width:none}}</style>")
+
+def juro_content():
+    s = content_old("juro"); _n[0] = 0
+    # цитаты и job stories берём из прежней версии, чтобы не дублировать тексты
+    def cut(a, b):
+        i = s.index(a); j = s.index(b, i); return s[i:j]
+    quotes = s[s.index('<div class="qc"><p class="h3">Unfamiliar'):s.index('<div class="qc"><p class="h3">Instant')]
+    quotes += cut('<div class="qc"><p class="h3">Instant', '</div>') + '</div>'
+    s2 = s[s.index('<div class="qc"><p class="lbl gray">Persona 1'):]
+    personas = s2[:s2.index('</div>') + 6]
+    s3 = s2[len(personas):]
+    personas += s3[:s3.index('</div>') + 6]
+    personas = (personas.replace("Alex Green, Head Counsel, Alpha Inc. Legal", "Jane Doe, Head Counsel")
+                        .replace("Sarah Smith, Sales Manager / HR Manager, Compass Industries", "John Doe, Sales Manager / HR Manager"))
+    bars = [("Imports", "Documents imported into\u00a0the\u00a0editor", 29.5, "+29.5%", ""),
+            ("Adoption", "Users of key features: templates, versions, PDF export", 19, "+19%", ""),
+            ("Exports", "Contracts exported to\u00a0Word\u00a0or\u00a0PDF", -2.5, "−2.5%", "neg")]
+    chart = ('<figure class="ch" aria-label="Editor metrics after the redesign"><div class="cb j3">' +
+             "".join('<div class="%s" tabindex="0"><span class="bw"><span class="vw"><span class="v" data-v="%s">%s</span><span class="tt">%s: %s after the redesign</span></span><i style="--h:calc(%s * var(--u))%s"></i></span><b>%s</b><span class="n">%s</span></div>'
+                     % (cls, v, t, esc(n), t, round(abs(v) / 30 * 230, 1), "", k, esc(n)) for k, n, v, t, cls in bars) +
+             '</div>'
+             '<table class="vh"><caption>Editor metrics after the redesign</caption><tr><th>Metric</th><th>Change</th></tr>' +
+             "".join('<tr><td>%s</td><td>%s</td></tr>' % (n, t) for k, n, v, t, c in bars) + '</table></figure>' + JURO_CH_JS)
+    return (
+      company(body(ps("Juro is a London-based contract management platform with an AI layer. It was founded in 2016 by legal and tech people to make contract creation faster, and more than 6,000 companies use it. Main competitors: PandaDoc, DocuSign, Ironclad.",
+                      "The core of the product is the contract editor. That’s where my main project was."))) +
+      role(body(ps("I joined Juro as a Product Designer and grew to Senior and then Lead Product Designer. As a lead I owned the redesign of the contract editor, together with product and engineering. Its users are lawyers and contract managers, sales teams and VPs.",
+                   "I led a design team and a UX researcher, hired designers, mentored and planned work across several design streams, and for a while stepped in for the Design Director. Earlier, as a Senior, I built Juro’s design system, which kept Figma and code consistent as the product grew."))) +
+      results(nums([("+29.5%", "Document imports<br>into the editor", ""), ("+19%", "Adoption of<br>key features", ""),
+                    ("−2.5%", "Exports to<br>Word and PDF", ""), ("6,000+", "Customers on<br>the platform", "")], "four")) +
+      study('<p class="state">Rebuilding the contract editor so contracts stop leaving Juro</p>' +
+            body(ps("Juro is built around one path: draft a contract, agree on it, sign it, all in one place. The editor broke that path. It did less than Word and Google Docs, so people finished part of the work in other tools and exported contracts to get there.",
+                    "The goal was an editor good enough that a contract could go from the first draft to the signature without leaving Juro. We started from what users told us."))) +
+      JURO_CSS +
+      chapter("The old editor", body(ps("Basic formatting worked differently from Word. Comments, signatures and attachments were hidden in menus. A bulky header took space from the text, and the status and the parties of a contract were a few screens away.",
+                 "Each of these pushed people out of the product for a part of the job. Drag the handle to compare the old editor with the new one.")) + compare("juro-13w", "juro-14w", "Old editor", "New editor")) +
+      chapter("Five groups of feedback", body(ps("We sorted user feedback into five groups, and each one became a requirement for the new editor: familiar formatting, visible actions, a compact header, quick access to contract functions, and key contract data on open.",
+                 "One quote from each group below.")) + '<div class="cards">' + quotes + '</div>') +
+      chapter("Two people, eight jobs", body(ps("We paired JTBD with personas, which is an unusual combination: JTBD usually sets the persona aside and looks only at the job. Here every set of job stories belongs to a specific person, a head of legal or a sales and HR manager.",
+                 "Personas kept the context of the role, job stories kept the design focused on the outcome. Two of the four stories for each are shown below. The names are placeholders, not real people.")) + '<div class="cards">' + personas + '</div>') +
+      chapter("What we set out to measure", body(ps("Before the release we agreed on what success would look like, in numbers and in feedback.")) +
+          kv(("Imports", "Share of users who import documents into the editor to edit or update existing contracts"),
+             ("Exports", "Share of users who export contracts to Word or PDF to keep working elsewhere"),
+             ("Adoption", "Share of users who actively use key features: templates, version control, PDF export"),
+             ("Templates", "Share of documents created from prepared templates"),
+             ("Feedback", "How customers rate collaboration in the editor and how well it fits their existing workflow"))) +
+      chapter("The new editor", body(ps("The new editor grew directly out of the five feedback groups. Formatting works the way people know from Word, the header became compact and gives the page back to the text, and the actions people use on every contract, such as comments, signing, versions and export, moved out of nested menus onto the surface. Signatories, approvers and recipients sit in a panel next to the text.",
+                 "I worked closely with engineers on editor behaviour and rendering constraints, so the design held up on real, long contracts and not only in mockups.")) + shots("juro", [3, 11], cap="The new editor: the document with its parties, and reviewing suggestions from the other side")) +
+      chapter("After the release", body(ps("Over a month after the release, document imports into the editor grew by 29.5%. Exports to Word and PDF fell by 2.5%: fewer people left to finish a contract elsewhere. The number of users of key features grew by 19%, and the number of documents created from templates grew by 6.6%.",
+                 "Customers said the editor made collaboration easier and fit into the way they already worked.")) + chart)
+    ) + marquee("juro", range(1, 13), "min(24vh,calc(150*var(--u)))", "19vh")
 
 def case(i):
     c = CASES[i]; nx = CASES[(i + 1) % len(CASES)]; pv = CASES[(i - 1) % len(CASES)]
