@@ -466,7 +466,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .chead .item{margin:0 -20px}
   .cintro{grid-template-columns:1fr;row-gap:40px;padding:0;margin-top:64px}
   .panel{margin:56px 0 0;padding:24px 20px 28px}
-  .study{padding:0;margin-top:80px}
+  .study,.panel+.study{padding:0;margin-top:72px}
   .csnav{grid-template-columns:1fr;gap:10px;margin:56px var(--m) 0}.csnav a{padding:18px 20px 20px;gap:8px}
   .projsep{margin-top:120px;padding-top:36px}
   .chap{grid-template-columns:1fr;row-gap:22px;margin-top:84px}
