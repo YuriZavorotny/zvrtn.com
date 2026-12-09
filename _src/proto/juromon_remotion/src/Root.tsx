@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Clip, Spec, FPS, W, H, hot} from './Clip';
+import AZ from '../public/az_hot.json';
 
 const C = [W / 2, H / 2];
 const at = (s: string, id: string, z: number, t: number): [number, number, number, number] => { const [x, y] = hot(s, id); return [t, x, y, z]; };
@@ -41,7 +42,30 @@ const TrialEnd: Spec = {
         [9.2, 1000, 598, 1], at('down', 'M_DOWN', 1.35, 10.4), at('down', 'M_DOWN', 1.35, 13.8), [14.6, C[0], C[1], 1], [15.4, C[0], C[1], 1]],
 };
 
-const CLIPS: Record<string, Spec> = {Limit, Trial, TrialEnd};
+
+// Azure: экраны из proto/img (azure-*.jpg), координаты из az3.json -> public/az_hot.json
+const az = (s: string, id: string, z: number, t: number): [number, number, number, number] => { const [x, y] = (AZ as any)[s][id]; return [t, x, y, z]; };
+// Разбор: строка таблицы, фильтр по продуктовой области, переход к карточкам
+const AzTriage: Spec = {
+  hot: AZ as any, start: [1500, 950], end: 14.6,
+  pages: [{s: 'az-02c', at: 0}, {s: 'az-02f', at: 5.3}, {s: 'az-01', at: 8.9}],
+  ovs: [],
+  clicks: [{s: 'az-02c', id: 'row7', at: 2.4, hover: true}, {s: 'az-02c', id: 'net', at: 5.2}, {s: 'az-02f', id: 'cards', at: 8.8}, {s: 'az-01', id: 'card2', at: 11.6, hover: true}],
+  cam: [[0, C[0], C[1], 1], [0.5, C[0], C[1], 1], az('az-02c', 'row7', 1.4, 1.7), az('az-02c', 'row7', 1.4, 3.4), az('az-02c', 'net', 1.6, 4.4), az('az-02c', 'net', 1.6, 6.4),
+        az('az-02f', 'cards', 1.6, 7.4), az('az-02f', 'cards', 1.6, 8.9), [9.8, C[0], C[1], 1], [10.2, C[0], C[1], 1], az('az-01', 'card2', 1.35, 11.4), az('az-01', 'card2', 1.35, 13.4), [14.2, C[0], C[1], 1], [14.6, C[0], C[1], 1]],
+};
+// Единица фидбека: страница, новая фича из неё, печатная версия
+const AzItem: Spec = {
+  hot: AZ as any, start: [1500, 950], end: 16.8,
+  pages: [{s: 'az-01', at: 0}, {s: 'az-04', at: 2.7}, {s: 'az-05', at: 6.9}, {s: 'az-04', at: 10.5}, {s: 'az-03', at: 13.0}],
+  ovs: [],
+  clicks: [{s: 'az-01', id: 'card2', at: 2.6}, {s: 'az-04', id: 'addf', at: 6.8}, {s: 'az-05', id: 'close', at: 10.4}, {s: 'az-04', id: 'print', at: 12.9}],
+  cam: [[0, C[0], C[1], 1], [0.4, C[0], C[1], 1], az('az-01', 'card2', 1.3, 1.4), az('az-01', 'card2', 1.3, 2.7), [3.6, C[0], C[1], 1], [3.8, C[0], C[1], 1], [5.0, 1700, 330, 1.5], [6.9, 1700, 330, 1.5],
+        [7.7, C[0], C[1], 1], [8.0, C[0], C[1], 1], [9.0, 1150, 600, 1.25], [10.5, 1150, 600, 1.25], [11.2, C[0], C[1], 1], az('az-04', 'print', 1.6, 12.3), az('az-04', 'print', 1.6, 13.0),
+        [13.8, C[0], C[1], 1], [14.8, 1000, 520, 1.3], [16.0, 1000, 520, 1.3], [16.6, C[0], C[1], 1], [16.8, C[0], C[1], 1]],
+};
+
+const CLIPS: Record<string, Spec> = {Limit, Trial, TrialEnd, AzTriage, AzItem};
 export const Root: React.FC = () => (
   <>
     {Object.entries(CLIPS).map(([id, spec]) => (

@@ -14,9 +14,9 @@ const k = (t: number, a: number, b: number, e = io) => interpolate(t, [a, b], [0
 
 export type Page = {s: string; at: number; fade?: boolean};             // смена экрана: сдвиг (или мягкая смена состояния)
 export type Ov = {s: string; in: number; out?: number; kind: 'modal' | 'toast' | 'pop'; id: string};
-export type Click = {s: string; id: string; at: number; link?: boolean}; // link: текстовая ссылка, без подсветки нажатия               // клик по кнопке экрана s
+export type Click = {s: string; id: string; at: number; link?: boolean; hover?: boolean}; // link: без подсветки нажатия; hover: только навести, без клика               // клик по кнопке экрана s
 export type Cam = [number, number, number, number];                    // [t, cx, cy, zoom]
-export type Spec = {end: number; pages: Page[]; ovs: Ov[]; clicks: Click[]; cam: Cam[]; start: number[]};
+export type Spec = {end: number; pages: Page[]; ovs: Ov[]; clicks: Click[]; cam: Cam[]; start: number[]; hot?: Record<string, Record<string, number[]>>};
 
 const camAt = (cam: Cam[], t: number) => {
   let c = cam[0];
@@ -34,7 +34,10 @@ const Full: React.FC<{src: string; style?: React.CSSProperties}> = ({src, style}
 
 export const Clip: React.FC<{spec: Spec}> = ({spec}) => {
   const f = useCurrentFrame(), t = f / FPS;
-  const {pages, ovs, clicks, cam, end} = spec;
+  const {pages, ovs, cam, end} = spec;
+  const clicks = spec.clicks;
+  const hot = (a: string, b: string) => (spec.hot && spec.hot[a] && spec.hot[a][b]) || HOT[a][b];
+  const real = clicks.filter((c) => !c.hover);
   // камера
   let [cx, cy, z] = camAt(cam, t);
   cx = Math.min(Math.max(cx, W / (2 * z)), W - W / (2 * z));
@@ -52,7 +55,7 @@ export const Clip: React.FC<{spec: Spec}> = ({spec}) => {
     px = prev[1] + (x - prev[1]) * e; py = prev[2] + (y - prev[2]) * e;
     prev = [c.at, x, y];
   }
-  const press = clicks.reduce((m, c) => Math.max(m, interpolate(t, [c.at - 0.06, c.at, c.at + 0.12], [0, 1, 0], cl)), 0);
+  const press = real.reduce((m, c) => Math.max(m, interpolate(t, [c.at - 0.06, c.at, c.at + 0.12], [0, 1, 0], cl)), 0);
   const curO = 1;
 
   return (
@@ -72,12 +75,12 @@ export const Clip: React.FC<{spec: Spec}> = ({spec}) => {
         })}
         {/* ховер: курсор над кнопкой до клика */}
         {clicks.map((c, i) => {
-          if (t < c.at - 0.22 || t > c.at + 0.08) return null;
+          if (t < c.at - 0.22 || t > c.at + (c.hover ? 0.9 : 0.08)) return null;
           const [x, y, w, h] = hot(c.s, c.id), pad = 4 * W / 1440;
           return <Img key={'h' + i} src={staticFile(`${c.s}__${c.id}.png`)} style={{position: 'absolute', left: x - w / 2 - pad, top: y - h / 2 - pad, width: w + 2 * pad, height: h + 2 * pad}} />;
         })}
         {/* нажатие: затемнение кнопки и круг */}
-        {clicks.map((c, i) => {
+        {real.map((c, i) => {
           const [x, y, w, h] = hot(c.s, c.id);
           const fl = interpolate(t, [c.at - 0.04, c.at + 0.02, c.at + 0.25], [0, 1, 0], cl);
           const p = interpolate(t, [c.at, c.at + 0.45], [0, 1], cl);

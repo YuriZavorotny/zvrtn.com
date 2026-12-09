@@ -1196,8 +1196,6 @@ def content(slug):
             "In August 2026, after I finished my work at Sweed, the A/B testing with Sweed AI went into open testing with customers, as part of Sweed's AI marketing launch.")) +
             ('<a class="lbl ul lk" href="https://finance.yahoo.com/technology/ai/articles/sweed-launches-ai-powered-smart-120000915.html" target="_blank" rel="noopener">Launch coverage on Yahoo Finance%s</a>' % ICO_OUT), "Launch")
     if slug == "microsoft-azure":
-        nda = ('<div class="vshot"><video src="v/azure-feedback.mp4" poster="v/azure-feedback.jpg" muted loop playsinline preload="metadata" disablepictureinpicture '
-               'aria-label="Walkthrough: filtering feedback, opening an item, print view and creating a feature" style="aspect-ratio:2000/1248"></video></div>')
         return (
           company(body(ps("Microsoft Azure is one of the world’s largest cloud platforms, used across enterprises and engineering teams globally. At this scale, even internal tools must meet strict reliability, governance and security standards, because small UX decisions impact thousands of users and downstream workflows."))) +
           role(body(ps("I worked with the Azure team on designing an internal feedback processing system used by product and engineering teams to collect, normalize and act on user insights at scale.",
@@ -1207,15 +1205,19 @@ def content(slug):
                 body(ps("The goal was to turn fragmented input from multiple sources into structured, decision-ready data, helping teams prioritize improvements and close the loop with users more effectively.",
                         "The tool later became the foundation for Microsoft’s whole feedback center: the same model of feedback items, statuses and linked features is live today across the public Feedback Portal."))) +
           chapter("Designed inside Fluent", body(ps("At Microsoft, I worked with their Fluent design system. The feedback base is built on it and follows its standards and documentation, which meant designing inside an existing corporate system rather than inventing a new visual language.")) +
-              ('<a class="lbl ul lk" href="https://developer.microsoft.com/en-us/fluentui" target="_blank" rel="noopener">Fluent design system%s</a>' % ICO_OUT)) +
+              ('<a class="lbl ul lk" href="https://developer.microsoft.com/en-us/fluentui" target="_blank" rel="noopener">Fluent design system%s</a>' % ICO_OUT) +
+              '<div class="vshot"><img src="big/azure-04.jpg" alt="A feedback item built from Fluent components: details, status, comments and suggested features" style="display:block;width:100%;height:auto" loading="lazy" decoding="async"></div>'
+              '<p class="lbl gray cap">A feedback item page, built from Fluent components</p>') +
           chapter("Less manual triage", body(ps("Most of the people working with feedback were engineers who sorted it by hand on top of their main work. Every item that arrived without a clear area, owner or status meant another round of questions before anyone could act on it.",
-              "So the interface was built around fast triage: the fields that decide where an item goes are filled in up front, and the list shows at a glance what is new, what is waiting for an owner and what is already linked to a feature. Less time spent sorting means more time left for actually fixing things."))) +
+              "So the interface was built around fast triage: the fields that decide where an item goes are filled in up front, and the list shows at a glance what is new, what is waiting for an owner and what is already linked to a feature. Less time spent sorting means more time left for actually fixing things.")) +
+              pvid("azure-triage", "Walkthrough: scanning the table, filtering by product area and switching to cards") + '<p class="lbl gray cap">Triage: the table, a product-area filter and the card view</p>') +
           chapter("One model, from a single request to a feature", body(ps("I translated complex requirements from multiple stakeholder groups into a unified model of how feedback moves through the system."),
               ul("Captured: input from different sources lands in one list with a shared structure",
                  "Routed: every item has a product area and a domain owner",
                  "Enriched: status, type, priority and days in process are visible at a glance",
                  "Resolved: feedback is linked to features, so teams can close the loop with users"),
-              ps("A feedback item is more than a message. Its page keeps the context, the discussion and the features it relates to, and a new feature can be created straight from it.")) + nda))
+              ps("A feedback item is more than a message. Its page keeps the context, the discussion and the features it relates to, and a new feature can be created straight from it.")) +
+              pvid("azure-item", "Walkthrough: opening a feedback item, creating a feature from it and the print view") + '<p class="lbl gray cap">From a feedback item to a new feature, and the print view</p>'))
     if slug == "real-time-tech":
         return (
           company(body(ps("Real Time Technologies was developing a live-streaming platform Webka that combined Twitch-style interactivity with the structured format of MasterClass, built for teaching and professional sessions rather than entertainment. The product launched on desktop and mobile."))) +
