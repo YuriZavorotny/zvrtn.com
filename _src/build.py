@@ -19,7 +19,7 @@ ICO_OUT = '<svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor
 
 CASES = [
  dict(slug="profi", title="Profi", role="Senior Product Designer", period="Mar 2026 – Nov 2026", video="v/profi.mp4", big=True,
-      product="AI tutor matching, service marketplace", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
+      product="Premium and AI tutor matching, service marketplace", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
       metric=["Client-to-contact conversion +23.5%", "94% of Premium subscribers on auto-renewal", "5+ A/B tests in 6 months"]),
  dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Feb 2026", video="v/sweed.mp4", big=True,
       product="AI marketing and admin platform for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
@@ -34,7 +34,7 @@ CASES = [
       product="Webka, live-streaming platform", link=("webka.com", "https://webka.com/air/3CZW98Zhk4"),
       stores=[("Google Play", "https://play.google.com/store/apps/details?id=com.webka.app"), ("App Store", "https://apps.apple.com/ru/app/webka-com/id1534358718?l=en-GB")]),
  dict(slug="it-test", title="IT Test", role="Lead UX/UI Designer", period="Dec 2015 – Oct 2017", video="v/streamdesk.mp4",
-      product="StreamDesk, P2P crypto exchange", link=("ittest-team.ru", "https://en.ittest-team.ru/")),
+      product="StreamDesk crypto exchange and Freezio skating app", link=("ittest-team.ru", "https://en.ittest-team.ru/")),
  dict(slug="inter-rao", title="Inter RAO", role="UX/UI Designer", period="Feb 2013 – Dec 2015", video="v/inter-rao.mp4",
       product="Mobile document management", link=("interrao.lt", "https://interrao.lt")),
 ]
@@ -291,7 +291,8 @@ img,video{display:block;max-width:100%%}
 .cintro{display:grid;grid-template-columns:calc(300*var(--u)) 1fr;column-gap:calc(96*var(--u));margin:calc(120*var(--u)) var(--m) 0;padding-left:calc(100*var(--u))}
 .cintro.solo{grid-template-columns:1fr}.cintro.solo>div{max-width:calc(560*var(--u))}
 .cintro .lbl{margin-bottom:1.1em}
-.panel{background:var(--panel);margin:calc(84*var(--u)) var(--m) 0;padding:calc(34*var(--u)) calc(40*var(--u)) calc(38*var(--u))}
+.panel+.study{margin-top:calc(90*var(--u))}
+.panel{background:none;margin:calc(84*var(--u)) var(--m) 0;padding:calc(34*var(--u)) calc(30*var(--u)) calc(38*var(--u))}
 .panel>.lbl{margin-bottom:calc(26*var(--u))}
 .study{margin:calc(130*var(--u)) var(--m) 0;padding-left:calc(100*var(--u))}
 .projsep{margin:calc(220*var(--u)) var(--m) 0;padding-top:calc(60*var(--u));border-top:1px solid rgba(0,0,0,.14)}
