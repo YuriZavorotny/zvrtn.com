@@ -20,10 +20,7 @@ ICO_OUT = '<svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor
 CASES = [
  dict(slug="profi", title="Profi", role="Senior Product Designer", period="Mar 2026 – Nov 2026", video="v/profi.mp4", big=True,
       product="AI tutor matching, service marketplace", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
-      metric=["Client-to-contact conversion +23.5%", "First AI shortlist +21%", "5+ A/B tests in 6 months"]),
- dict(slug="profi-premium", title="Profi Premium", role="Senior Product Designer", period="Mar 2026 – Nov 2026", video="v/profi-premium.mp4",
-      product="Subscription with auto-renewal for specialists", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
-      metric=["94% of subscribers on auto-renewal", "8.5% quarterly churn"]),
+      metric=["Client-to-contact conversion +23.5%", "94% of Premium subscribers on auto-renewal", "5+ A/B tests in 6 months"]),
  dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Feb 2026", video="v/sweed.mp4", big=True,
       product="AI marketing and admin platform for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
       metric=["Orders placed 2.8x", "Open rate +19%", "CTR +12%", "Revenue per user +$27"]),
@@ -301,6 +298,14 @@ img,video{display:block;max-width:100%%}
 .projsep h2{font-family:var(--serif);font-weight:400;font-size:max(56px,calc(110*var(--u)));line-height:.95;letter-spacing:-.02em;margin:calc(18*var(--u)) 0 calc(14*var(--u))}
 .study .vshot.fz{margin-top:calc(56*var(--u))}
 .study>h2{max-width:calc(700*var(--u))}.study>.body{max-width:58ch}
+.csnav{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(14*var(--u));margin:calc(84*var(--u)) var(--m) 0}
+.csnav a{display:flex;flex-direction:column;gap:calc(12*var(--u));padding:calc(24*var(--u)) calc(30*var(--u)) calc(28*var(--u));border:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
+.csnav a:hover,.csnav a:focus-visible{background:var(--panel);border-color:transparent}
+.csnav .lbl{margin:0}
+.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csnav a:hover .ar,.csnav a:focus-visible .ar{width:.84em}.csnav a:hover .ar svg,.csnav a:focus-visible .ar svg{transform:none}
+html{scroll-behavior:smooth}
+.study[id]{scroll-margin-top:calc(var(--hh) + 24px)}
 .study h2{font-family:var(--serif);font-weight:400;font-size:max(28px,calc(32*var(--u)));line-height:1;letter-spacing:-.01em;margin:calc(14*var(--u)) 0 calc(28*var(--u));text-wrap:balance}
 .chap{display:grid;grid-template-columns:calc(250*var(--u)) 1fr;column-gap:calc(60*var(--u));margin:calc(120*var(--u)) var(--m) 0;align-items:start}
 .chap .ct{position:sticky;top:calc(var(--hh) + 24px)}
@@ -461,6 +466,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .cintro{grid-template-columns:1fr;row-gap:40px;padding:0;margin-top:64px}
   .panel{margin:56px 0 0;padding:24px 20px 28px}
   .study{padding:0;margin-top:80px}
+  .csnav{grid-template-columns:1fr;gap:10px;margin:56px var(--m) 0}.csnav a{padding:18px 20px 20px;gap:8px}
   .projsep{margin-top:120px;padding-top:36px}
   .chap{grid-template-columns:1fr;row-gap:22px;margin-top:84px}
   .chap .ct{position:static}
@@ -1165,8 +1171,6 @@ def content(slug):
     _n[0] = 0; _pc[0] = 0
     if slug == "profi":
         return profi_content()
-    if slug == "profi-premium":
-        return premium_content()
     if slug == "juro":
         return juro_content()
     if slug == "sweed":
@@ -1538,6 +1542,7 @@ PULLS.update({
   "Synthetic respondents": "Weak hypotheses died in a chat window, not in a two-week A/B test.",
   "One hypothesis, two voices": "",
   "The order wizard: criteria before the pick": "Every answer visibly narrows the field, and the price step sells experience, not a number.",
+  "Joining Premium": "Premium explains itself in the specialist’s words, and renewal is on with the way out in plain sight.",
   "Entry points and onboarding": "Premium shows up where specialists already count money, and explains itself in their words.",
   "Checkout: specialty, term, renewal": "Renewal is on by default, and “cancel any time” sits right under the switch.",
   "Living with a subscription": "Six states, each with one message and one action at the top of the screen.",
@@ -1586,13 +1591,14 @@ def profi_content():
     return (
       company(body(ps("Profi is a large service marketplace: tutors, repair, beauty, home services. A client describes a task, specialists reply with offers, and the client picks who to work with.",
                       "Tutoring is one of its biggest verticals. That’s where I worked, in the growth team."))) +
-      role(body(ps("Senior Product Designer in the tutoring vertical. I owned the AI matching experience end to end on web, mobile web, and iOS, together with a product manager, analysts and engineers.",
+      role(body(ps("Senior Product Designer in the tutoring vertical. I owned two areas end to end, together with a product manager, analysts and engineers: Premium, the subscription for specialists, in the app and on web, and the AI matching experience on web, mobile web, and iOS.",
                    "The work went from interviews and usability tests to A/B tests on the internal experiment platform, and prototypes I built in code with Claude and Claude Code."))) +
-      results(nums([("+23.5%", "Client-to-contact<br>conversion, final design", ""), ("4", "Iterations, each A/B<br>tested vs original", ""),
-                    ("9", "In-depth<br>interviews", ""), ("5+", "A/B tests<br>in 6 months", "")], "four")) +
+      results(nums([("94%", "Premium subscribers<br>on auto-renewal", ""), ("2.9%", "Premium churn<br>a month", ""),
+                    ("+23.5%", "Client-to-contact<br>conversion, AI matching", ""), ("4", "Matching iterations,<br>each A/B tested", "")], "four")) +
+      premium_study() + _reset() +
       study('<p class="state">Teaching an LLM to pick a tutor, and earning the client’s trust in that pick</p>' +
             body(ps("A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. The gap between interest in a specialist and the first message was the biggest drop in the funnel.",
-                    "The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened."))) +
+                    "The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.")), "Case study 2") +
       SR_CSS +
       chapter("Synthetic respondents", body(ps("Before the first iteration we ran 9 in-depth interviews with parents and students who had looked for a tutor on Profi, and turned two of them into synthetic respondents: AI personas on Claude, each with a system prompt built from interview quotes, habits and contradictions.",
                  "There were always more hypotheses than A/B slots. The personas let us cut weak ideas in a chat window before they took a test, in three modes: interview, prototype test and hypothesis check. I later packaged the approach as a reusable Claude skill.")) + pipe + syn) +
@@ -1737,32 +1743,56 @@ QUAD_CSS = ('<style>.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:c
             '.quad img{display:block;width:100%;height:auto}'
             '@media (max-width:700px){.quad{grid-template-columns:1fr 1fr;gap:8px}}</style>')
 
-def premium_content():
-    return (QUAD_CSS +
-      company(body(ps("Profi is a large service marketplace: tutors, repair, beauty, home services. Clients post tasks, specialists pay to reply and win the work.",
-                      "On top of pay-per-reply, specialists can buy Premium: more orders in the feed, boosted replies and a few protections for their profile."))) +
-      role(body(ps("Senior Product Designer. I designed Premium 2.0 with auto-renewal for specialists in the app and on web, tutors first: entry points, onboarding, checkout, subscription states, cancellation and the screens around price changes.",
-                   "I worked with a product manager, analysts and engineers."))) +
-      results(nums([("94%", "Subscribers with<br>auto-renewal on", ""), ("8.5%", "Churn per quarter,<br>about 2.9% a month", ""), ("2", "Platforms:<br>app and web", ""), ("6", "Subscription states,<br>each with its message", "")], "four")) +
-      study('<p class="state">Turning a one-off purchase into a subscription people keep on purpose</p>' +
-            body(ps("Premium used to be a pass for a fixed term. When it ran out, it simply stopped. Each renewal was a new decision, and specialists who came back weeks later might not remember what Premium gave them.",
-                    "The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So the version with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. The job was to make that promise clear at every step, and to keep cancelling as easy as subscribing."))) +
-      chapter("Entry points and onboarding", body(ps("Premium lives where specialists already look at money and work: the balance screen and the order feed. The card on the balance shows status in one line, and when the price drops it says so, because that is the best moment to join.",
-                 "The first open is a short onboarding in the specialist’s own terms: twice as many orders, a reply that goes first, the “Highly praised” badge that survives one low rating, instant notifications, a profile higher in the list. No plans and prices yet, just what changes in their week.")) +
-              row("prem", [0, 1], ["Balance screen with the Premium card and a price-dropped note", "Onboarding: five benefits in the specialist’s terms"], "Entry point on the balance and the first-time onboarding")) +
-      chapter("Checkout: specialty, term, renewal", body(ps("Price depends on the specialty and the term, so checkout starts there: the specialties already chosen, three terms of 1, 2 and 4 weeks, and a line that orders are still paid separately. The total sits in a fixed footer next to the saved card.",
-                 "Auto-renewal is a switch on the confirmation sheet, on by default, with “Cancel any time” right under it, not in the terms. If someone turns it off and pays, the success screen offers it once more, framed as keeping the price.")) +
-              row("prem", [2, 3], ["Checkout with specialty, term chips and a payment footer", "Confirmation sheet with the auto-renewal switch on"], "Choosing a term and confirming with auto-renewal")) +
-      chapter("Living with a subscription", body(ps("The Premium screen holds everything in one place: status, specialties, term and price, payment method and the date of the next charge, written as a sentence. Below that, stats for the current period.",
+def premium_study():
+    return (
+      study('<p class="state">Premium for specialists: turning a one-off purchase into a subscription people keep on purpose</p>' +
+            body(ps("On Profi specialists pay to reply to orders, and can buy Premium on top: more orders in the feed, boosted replies and a few protections for their profile. Premium used to be a pass for a fixed term. When it ran out, it simply stopped, and each renewal was a new decision.",
+                    "The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So Premium 2.0 with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. I designed it in the app and on web, tutors first, and the job was to make that promise clear at every step while keeping cancelling as easy as subscribing.")), "Case study 1") +
+      chapter("Joining Premium", body(ps("Premium lives where specialists already look at money and work: the balance screen and the order feed. The card on the balance shows status in one line, and when the price drops it says so. The first open is a short onboarding in the specialist’s own terms: twice as many orders, a reply that goes first, a badge that survives one low rating.",
+                 "Checkout starts from the specialty and the term, 1, 2 or 4 weeks, with the total next to the saved card. Auto-renewal is a switch on the confirmation sheet, on by default, with “Cancel any time” right under it, not in the terms. If someone turns it off and pays, the success screen offers it once more, framed as keeping the price.")) +
+              pvid("prem-join", "Walkthrough: from the balance screen to a paid Premium with auto-renewal") + '<p class="lbl gray cap">From the balance screen to Premium in five steps</p>') +
+      chapter("Living with a subscription", body(ps("The Premium screen holds everything in one place: status, specialties, term and price, payment method and the date of the next charge, written as a sentence. Auto-renewal is a switch on the same screen, and its caption says what it does: it keeps today’s price.",
                  "Most of the work was states. Active with and without renewal, renewal failed, no payment method, three days left, and a warning when Premium may stop being available because the profile rating or reply rate dropped below the bar. Each state got one message and one action, at the top of the screen.")) +
-              row("prem", [4], ["Active Premium without auto-renewal: a banner offers to lock the price"], "Active Premium without auto-renewal")) +
-      chapter("Cancelling and price changes", body(ps("Turning auto-renewal off takes one tap and one sheet. The sheet doesn’t plead, it lists what changes and from which date: the price may go up, priority access ends, replies can’t be boosted, notifications come later.",
-                 "Price changes got their own messages. When the price drops, the entry point and the checkout say so. When it goes up, subscribers with renewal on see that their old price is kept, and that coming back after cancelling means the new price.")) +
-              row("prem", [5, 6], ["Turning auto-renewal off: what changes and from when", "Price went up: your old price is kept"], "Cancelling auto-renewal and the price-up message")) +
+              pvid("prem-live", "Walkthrough: turning auto-renewal on and the subscription states") + '<p class="lbl gray cap">Turning renewal on, then the states that can follow</p>') +
+      chapter("Cancelling and price changes", body(ps("Turning auto-renewal off takes one tap and one sheet. The sheet doesn’t plead, it lists what changes and from which date: the price may go up, priority access ends, replies can’t be boosted, notifications come later. After that Premium works to the end of the term, with a banner that offers the way back.",
+                 "Price changes got their own messages. When the price drops, the entry point and the checkout say so. When it goes up, subscribers with renewal on keep their old price, and the sheet says that coming back after cancelling means the new one.")) +
+              pvid("prem-cancel", "Walkthrough: a price rise, then turning auto-renewal off") + '<p class="lbl gray cap">Price rise, turning renewal off and the way back</p>') +
       chapter("Renewal and churn", body(ps("94% of subscribers keep auto-renewal on. Well-performing mobile subscription apps keep 80 to 92% of subscribers on auto-renewal (Adapty). Profi sits above the top of that range, with cancelling still one tap away.",
                  "Churn settled at 8.5% a quarter, about 2.9% a month. For small-business subscriptions 2.5 to 5% a month is considered good (Lenny’s Newsletter), and most specialists on Profi run a one-person business. On the chart the red marks show the edge of each range.")) +
               AB_CSS + tick_bars([("Subscribers on auto-renewal", 94, "94%", 92, "92%", 100), ("Monthly churn, lower is better", 2.9, "2.9%", 5, "5.0%", 6)], ("Profi Premium", "Edge of the industry range"), 100))
     )
+
+CS_SHORT = [("Premium for specialists", "Premium for specialists"), ("Teaching an LLM", "AI tutor matching"),
+            ("Self-serve monetization", "Self-serve monetization"), ("Rebuilding the contract editor", "Contract editor redesign"),
+            ("A/B testing with Sweed AI", "A/B testing with Sweed AI"), ("Designing the Admin Portal", "Admin Portal across all streams"),
+            ("Buying crypto", "StreamDesk, P2P crypto exchange"), ("Making a jump", "Freezio, figure skating app")]
+
+def case_nav(s):
+    """Two or more case studies on a page: number them and add a jump block right after Company and Role."""
+    pat = re.compile(r'<section class="study">\s*<p class="lbl gray">([^<]*)</p>\s*<h2>(.*?)</h2>', re.S)
+    ms = [m for m in pat.finditer(s) if m.group(1).strip() != "Launch"]
+    if len(ms) < 2: return s
+    cards = []
+    for k, m in enumerate(ms, 1):
+        lab = m.group(1).strip()
+        if lab == "Case study": lab = "Case study %d" % k
+        cards.append((k, lab, m.group(2)))
+    out, last = [], 0
+    for (k, lab, h), m in zip(cards, ms):
+        out.append(s[last:m.start()])
+        out.append('<section class="study" id="cs%d">\n    <p class="lbl gray">%s</p>\n    <h2>%s</h2>' % (k, lab, h))
+        last = m.end()
+    out.append(s[last:]); s = "".join(out)
+    def short(h):
+        t = re.sub(r"<[^>]+>", "", h)
+        for k, v in CS_SHORT:
+            if t.startswith(k): return v
+        return t.split(":")[0]
+    nav = ('  <nav class="csnav" aria-label="Case studies on this page">' + "".join(
+        '<a href="#cs%d"><span class="lbl gray">%s</span><span class="t">%s%s</span></a>'
+        % (k, "Case study %d" % k, esc(short(h)), ARROW) for k, lab, h in cards) + '</nav>\n')
+    i = s.index('<section class="cintro">'); j = s.index('</section>', i) + len('</section>\n')
+    return s[:j] + nav + s[j:]
 
 def case(i):
     c = CASES[i]; nx = CASES[(i + 1) % len(CASES)]; pv = CASES[(i - 1) % len(CASES)]
@@ -1777,7 +1807,7 @@ def case(i):
     </div>
     <article class="item"><div class="asset"><video src="{c["video"]}" poster="{c["video"][:-4]}.jpg" muted loop playsinline autoplay preload="auto"></video></div></article>
   </header>
-''' + content(c["slug"]) + f'''  <nav class="pn">
+''' + case_nav(content(c["slug"])) + f'''  <nav class="pn">
     <a class="pv" href="{pv["href"]}"><span class="lbl gray">Previous</span><span class="n">{ARROW}{esc(pv["title"])}</span></a>
     <a class="nx" href="{nx["href"]}"><span class="lbl gray">Next</span><span class="n">{esc(nx["title"])}{ARROW}</span></a>
   </nav>
