@@ -53,41 +53,28 @@ export const Clip: React.FC<{spec: Spec}> = ({spec}) => {
     prev = [c.at, x, y];
   }
   const press = clicks.reduce((m, c) => Math.max(m, interpolate(t, [c.at - 0.06, c.at, c.at + 0.12], [0, 1, 0], cl)), 0);
-  const curO = 1 - k(t, end - 0.5, end - 0.15);
+  const curO = 1;
 
   return (
     <AbsoluteFill style={{background: '#fff', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: tf}}>
-        {pages.map((p, i) => {
-          const next = pages[i + 1];
-          if (next && t > next.at + 0.6) return null;
-          if (t < p.at && i > 0) return null;
-          const a = i === 0 ? 1 : k(t, p.at, p.at + 0.55, outE);
-          const leave = next && !next.fade ? k(t, next.at, next.at + 0.55, outE) : 0;
-          const x = p.fade || i === 0 ? 0 : (1 - a) * W * 0.14;
-          return (
-            <div key={i} style={{position: 'absolute', inset: 0, transform: `translateX(${x - leave * W * 0.05}px)`, opacity: p.fade ? a : Math.min(1, a * 1.6),
-              boxShadow: i > 0 && !p.fade && a < 1 ? `-30px 0 60px rgba(0,0,0,${0.18 * (1 - a)})` : 'none'}}>
-              <Full src={`${p.s}.png`} />
-              {leave > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(20,20,22,${0.12 * leave})`}} />}
-            </div>
-          );
-        })}
+        {/* как на живом сайте: смена страницы и модалки мгновенные, без смешиваний и затемнений переходом */}
+        {(() => { let cur = pages[0]; for (const p of pages) if (t >= p.at) cur = p; return <Full src={`${cur.s}.png`} />; })()}
         {ovs.map((o, i) => {
-          if (t < o.in) return null;
-          const a = k(t, o.in, o.in + 0.42, outE) * (o.out ? 1 - k(t, o.out, o.out + 0.22) : 1);
-          if (a <= 0) return null;
-          const [ox, oy] = hot(o.s, o.id);
-          let tr = '';
-          if (o.kind === 'modal') tr = `translate(${ox}px,${oy}px) scale(${0.94 + 0.06 * a}) translate(${-ox}px,${-oy + (1 - a) * 18}px)`;
-          if (o.kind === 'toast') tr = `translateY(${(1 - a) * 90}px)`;
-          if (o.kind === 'pop') tr = `translate(${ox}px,${oy - 120}px) scale(${0.96 + 0.04 * a}) translate(${-ox}px,${-oy + 120 - (1 - a) * 10}px)`;
+          if (t < o.in || (o.out && t >= o.out)) return null;
+          const a = o.kind === 'toast' ? k(t, o.in, o.in + 0.3, outE) : 1;
           return (
             <React.Fragment key={i}>
-              {o.kind === 'modal' && <div style={{position: 'absolute', inset: 0, background: 'rgba(30,30,32,.38)', opacity: a}} />}
-              <Full src={`${o.s}_ov.png`} style={{opacity: Math.min(1, a * 1.4), transform: tr}} />
+              {o.kind === 'modal' && <div style={{position: 'absolute', inset: 0, background: 'rgba(30,30,32,.38)'}} />}
+              <Full src={`${o.s}_ov.png`} style={{transform: `translateY(${(1 - a) * 90}px)`}} />
             </React.Fragment>
           );
+        })}
+        {/* ховер: курсор над кнопкой до клика */}
+        {clicks.map((c, i) => {
+          if (t < c.at - 0.22 || t > c.at + 0.08) return null;
+          const [x, y, w, h] = hot(c.s, c.id), pad = 4 * W / 1440;
+          return <Img key={'h' + i} src={staticFile(`${c.s}__${c.id}.png`)} style={{position: 'absolute', left: x - w / 2 - pad, top: y - h / 2 - pad, width: w + 2 * pad, height: h + 2 * pad}} />;
         })}
         {/* нажатие: затемнение кнопки и круг */}
         {clicks.map((c, i) => {
@@ -107,8 +94,6 @@ export const Clip: React.FC<{spec: Spec}> = ({spec}) => {
           <path d="M5 2.5l13.5 12.2-6.1.6 3.6 7.2-2.7 1.3-3.5-7.3-4.8 4.2z" fill="#12130f" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
         </svg>
       </div>
-      {/* бесшовный цикл: в конце возвращаемся к первому кадру */}
-      <Full src={`${pages[0].s}.png`} style={{opacity: k(t, end - 0.5, end)}} />
     </AbsoluteFill>
   );
 };

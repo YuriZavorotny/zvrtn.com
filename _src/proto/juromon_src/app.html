@@ -45,7 +45,11 @@ body{width:1440px;height:861px;position:relative;overflow:hidden;font:400 13px/1
 .btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.pink{background:var(--pink)}
 .sub{text-align:center;margin-top:10px;font-weight:500;font-size:12.5px;color:#3a3a3c;height:18px}
-.sub.ok{color:var(--greenD)}
+.sub.ok{color:var(--ink)}.sub.ok i{font-style:normal;color:var(--greenD);margin-right:4px}
+/* ховеры, снимаются отдельно для роликов */
+.btn.h{background:#12b97c}.btn.grey.h{background:#e2e2e5}.btn.line.h{background:#f2f2f4;border-color:#d1d1d6}.btn.pink.h{background:#d81f58}
+.sub.h,.lk.h{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sub.h{color:var(--greenD)}
 .rows{display:grid;grid-template-columns:186px repeat(4,1fr)}
 .rows>div{height:34px;display:flex;align-items:center;border-bottom:1px solid var(--line);padding-left:16px;font-size:12.5px}
 .rows>div:nth-child(5n+1){padding-left:0;color:#3a3a3c}
@@ -213,7 +217,7 @@ $("navS").classList.add("on");
 const st={
  plans:()=>{},
  trial:()=>show("DIM","M_TRIAL"),
- trialOn:()=>{$("BAN").classList.add("blue");$("BANT").innerHTML='This organization is on a free trial of the Lite plan. <b>Left 14 days.</b> <a>Buy the plan</a>';$("tLite").textContent="✓ Trial activated";$("tLite").classList.add("ok");$("bFree").textContent="Downgrade plan";show("POP")},
+ trialOn:()=>{$("BAN").classList.add("blue");$("BANT").innerHTML='This organization is on a free trial of the Lite plan. <b>Left 14 days.</b> <a>Buy the plan</a>';$("tLite").innerHTML="<i>✓</i>Trial activated";$("tLite").classList.add("ok");$("bFree").textContent="Downgrade plan";show("POP")},
  conTrial:()=>{conts();show("CBAN")},
  expired:()=>{conts();show("DIM","M_EXP")},
  choose:()=>{$("BAN").classList.add("hide");$("PLANS").style.top="128px";$("bFree").className="btn line";$("bFree").textContent="Downgrade plan";$("tLite").textContent="The trial has expired";$("tLite").style.color="#8e8e93";

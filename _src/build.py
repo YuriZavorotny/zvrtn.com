@@ -341,7 +341,7 @@ img,video{display:block;max-width:100%%}
 .body .h3{margin-top:2em}
 .body .h3:first-child{margin-top:0}
 /* лента скриншотов */
-.mqw{position:relative;width:100vw;margin:calc(120*var(--u)) 0 0 calc(50%% - 50vw);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mqw{position:relative;margin:calc(120*var(--u)) var(--m) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%%,#000 90%%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%%,#000 90%%,transparent);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .mqw.drag,.mqw.drag figure{cursor:grabbing}
 .mqw img{-webkit-user-drag:none;pointer-events:none}
 
@@ -1053,6 +1053,52 @@ new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disc
  (function f(n){let done=true;T.forEach(t=>{const k=Math.max(0,Math.min(1,((n-s)/1000-t.at)/1.5));if(k<1)done=false;set(t,ease(k))});if(!done)requestAnimationFrame(f)})(s)},{threshold:.4}).observe(W);
 })();</script>'''
 
+
+TICK_CSS = ('<style>.abt .tk{position:absolute;top:-7px;bottom:-7px;width:2px;margin-left:-1px;background:#c9472b;opacity:0;transition:opacity .4s .9s}'
+            '.abbars.on .abt .tk,.abbars:not(.anim) .abt .tk{opacity:1}'
+            '.abt .tk small{position:absolute;top:calc(100% + 4px);left:50%;translate:-50% 0;font-family:var(--mono);font-size:max(11.5px,calc(8.6*var(--u)));color:#c9472b;white-space:nowrap}'
+            '.abr.hast{padding-bottom:max(16px,calc(16*var(--u)))}'
+            '.abbars.tkb .abt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:84%;background:rgba(0,0,0,.06);border-radius:4px}'
+            '.abk .t{display:inline-block;width:2px;height:1.1em;background:#c9472b;margin-right:.6em;vertical-align:-.2em}</style>')
+
+
+JOURNEY_CSS = """<style>
+.jy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:calc(18*var(--u));margin:calc(48*var(--u)) 0 0;padding:0;position:relative}
+.jy::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--ink)}
+.jy li{list-style:none;position:relative;padding-top:calc(26*var(--u));grid-row:span 4;display:grid;grid-template-rows:subgrid;align-content:start}
+.jy li::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.jy .st{font-family:var(--mono);font-weight:500;font-size:var(--lbl);text-transform:uppercase;letter-spacing:.04em;color:var(--gray)}
+.jy .q{font-family:var(--serif);font-size:max(21px,calc(17.5*var(--u)));line-height:1.08;margin:.45em 0 .7em;text-wrap:balance}
+.jy .x{display:flex;flex-direction:column;gap:.35em;font-size:max(13.5px,calc(9.4*var(--u)));line-height:1.35;color:var(--soft)}
+.jy .x span{position:relative;padding-left:1.1em}
+.jy .x span::before,.jy .x span::after{content:"";position:absolute;left:.1em;top:.68em;width:.6em;height:1.5px;background:#c9472b;rotate:45deg}
+.jy .x span::after{rotate:-45deg}
+.jy .a{align-self:start;margin-top:1em;padding-top:.8em;border-top:1px solid var(--line);font-size:max(14px,calc(9.8*var(--u)));line-height:1.4}
+.jy .a b{display:block;font-family:var(--mono);font-weight:500;font-size:var(--lbs);text-transform:uppercase;letter-spacing:.04em;color:var(--gray);margin-bottom:.35em}
+@media (max-width:700px){.jy{grid-template-columns:1fr;grid-template-rows:none;row-gap:30px;padding-left:24px}.jy li{grid-row:auto;display:block}.jy::before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
+ .jy li{padding-top:0}.jy li::before{left:-24px;top:4px}}
+</style>"""
+
+def journey(steps):
+    """Путь пользователя: шаг, его вопрос, стопперы, ответ экрана."""
+    return JOURNEY_CSS + '<ol class="jy">' + "".join(
+        '<li><p class="st">%02d %s</p><p class="q">%s</p><p class="x">%s</p><p class="a"><b>On screen</b>%s</p></li>'
+        % (i + 1, esc(st), esc(q), "".join('<span>%s</span>' % esc(x) for x in xs), esc(a)) for i, (st, q, xs, a) in enumerate(steps)) + '</ol>'
+
+def tick_bars(rows, keys, scale):
+    """Результат чёрной полосой, бенчмарк засечкой на ней со значением под засечкой. rows: (подпись, значение, текст, бенчмарк|None, текст бенчмарка)."""
+    out = ""
+    for r in rows:
+        lab, v, vt, b, bt = r[:5]; sc = r[5] if len(r) > 5 else scale   # свой масштаб строки, если величины разной природы
+        w = v / sc * 84
+        num = vt.replace("%", ""); dec = len(num.split(".")[1]) if "." in num else 0
+        tk = ('<span class="tk" style="left:%.1f%%"><small>%s</small></span>' % (b / sc * 84, bt)) if b is not None else ""
+        out += ('<div class="abr%s"><span class="abl">%s</span><div class="abt b" data-w="%.1f" data-v="%s" data-p="" data-s="%%" data-d="%d"><i style="width:%.1f%%"></i>'
+                '<em style="left:calc(%.1f%% + 10px)">%s</em>%s</div></div>') % (" hast" if tk else "", esc(lab), w, num, dec, w, w, vt, tk)
+    return (TICK_CSS + '<div class="abbars tkb" id="abbars">' + out + '</div>'
+            '<div class="abk lbl gray" style="margin:max(20px,calc(24*var(--u))) 0 0"><span><i class="b"></i>%s</span><span><b class="t"></b>%s</span></div>' % keys
+            + AB_BARS_JS.replace('o.disconnect();', 'o.disconnect();W.classList.add("on");'))
+
 AB_CSS = ('<style>'+'.abflow{box-sizing:border-box;width:100%;max-width:calc(100vw - 2*var(--m));min-width:0;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;margin-top:calc(40*var(--u));background:rgba(255,255,255,.45);padding:calc(30*var(--u)) calc(32*var(--u)) calc(34*var(--u));overflow-x:auto}.abhd{margin-bottom:calc(18*var(--u))}.abhd .lbl{margin:0}.abflow .abkey{margin:calc(20*var(--u)) 0 0}.abcap .n{color:#000;margin-right:.9em}.abcap .t{display:inline-block;transition:opacity .5s,translate .5s}.abcap.abs .t{opacity:0;translate:0 4px}.abkey b{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#a682ff;margin-right:.6em;vertical-align:-.05em}.abst{transition:opacity .9s ease}.abflow.abfo .abst{opacity:0}.abflow svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}.abflow .bs{fill:none;stroke:rgba(0,0,0,.16);stroke-width:1.2}.abflow .fx{fill:none;stroke:rgba(0,0,0,.55);stroke-width:2;stroke-linecap:round;stroke-dasharray:18 82;animation:abfx 3.4s linear infinite;transition:opacity .9s}.abflow .fx.ai{stroke:#a682ff}@keyframes abfx{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.abflow .nodes rect,.abflow .v rect{fill:#fff}.abflow .v.ai rect{fill:#a682ff}.abflow .v.ai .nt{fill:#fff}.abflow .nt{font-family:var(--grot);font-weight:500;font-size:14px;fill:#000}.abflow .ns{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;fill:#86857f}.abflow .pc{font-family:var(--grot);font-weight:500;font-size:12px;fill:#000}.abflow .tk{fill:rgba(0,0,0,.07)}.abflow .bars rect[class^=fl]{fill:rgba(0,0,0,.55)}.abflow .bars .fl.ai{fill:#a682ff}.abflow .v,.abflow .b,.abflow .bs,.abflow .bars,.abflow .win,.abflow .rest{transition:opacity .9s ease}.abflow .v rect{transition:stroke-width .6s}.abflow .win,.abflow .rest,.abflow .rl{opacity:0}.abflow .rest rect{fill:#000}.abflow .rest .nt{fill:#fff}.abflow.abw .v1 rect{stroke:#000;stroke-width:2}.abflow.abw .win{opacity:1}.abflow.abw .v0,.abflow.abw .v2,.abflow.abw .b0,.abflow.abw .b2,.abflow.abw .bs.ln0,.abflow.abw .bs.ln2{opacity:.22}.abflow.abw .fx.ln0,.abflow.abw .fx.ln2{opacity:0}.abflow.abroll .bars{opacity:0}.abflow.abroll .rest,.abflow.abroll .rl{opacity:1}.abflow.abroll .fx.ln1{stroke:#a682ff}@media (prefers-reduced-motion:reduce){.abflow .fx{animation:none;opacity:0}}'+
   '.abbars{margin-top:calc(40*var(--u));display:grid;gap:max(34px,calc(46*var(--u)))}.abr{display:grid;gap:5px}.abr .abl{margin-bottom:6px}.abk{margin-bottom:-6px}.abt{position:relative;height:calc(20*var(--u));min-height:20px;display:flex;align-items:center}'
   '.abt i{position:absolute;left:0;top:0;bottom:0;background:rgba(0,0,0,.13);border-radius:4px}.abt.b i{background:#000}.abl{font-family:var(--grot);font-weight:450;font-size:max(15px,calc(10.2*var(--u)));line-height:1.3}'
@@ -1573,18 +1619,9 @@ def mon_content():
             card("Group 2", "Paid users", [("As a paid user,", "I want to upgrade the plan myself, because I need more features."),
                                             ("As a paid user,", "I want to downgrade or cancel myself when I don’t need the extra features right now.")]) +
             '</div>')
-    # итоги в манере графиков Sweed: подпись над полосой, число моноширинным у конца полосы, серая полоса как ориентир
-    def bar(cls, v, txt):
-        w = v / 26 * 84
-        num = txt.replace("%", ""); dec = len(num.split(".")[1]) if "." in num else 0
-        return ('<div class="abt%s" data-w="%.1f" data-v="%s" data-p="" data-s="%%" data-d="%d"><i style="width:%.1f%%"></i>'
-                '<em style="left:calc(%.1f%% + 10px)">%s</em></div>') % (cls, w, num, dec, w, w, txt)
-    rows = [("Trial to paid", [("", 18.2, "18.2%"), (" b", 23, "23%")]),
-            ("Teams at the document limit who upgraded", [(" b", 13, "13%")]),
-            ("New payments without a demo", [(" b", 26, "26%")])]
-    mb = ('<div class="abbars" id="abbars">' +
-          "".join('<div class="abr"><span class="abl">%s</span>%s</div>' % (esc(l), "".join(bar(c, v, t) for c, v, t in bs)) for l, bs in rows) +
-          '</div><div class="abk lbl gray" style="margin:max(22px,calc(28*var(--u))) 0 0"><span><i></i>B2B SaaS benchmark</span><span><i class="b"></i>Juro</span></div>' + AB_BARS_JS)
+    mb = tick_bars([("Trial to paid", 23, "23%", 18.2, "18.2%"),
+                    ("Teams at the document limit who upgraded", 13, "13%", None, ""),
+                    ("New payments without a demo", 26, "26%", None, "")], ("Juro", "B2B SaaS benchmark"), 26)
     return (
       AB_CSS +
       study('<p class="state">Self-serve monetization: a pricing page, paywalls and a free trial instead of a sales call</p>' +
@@ -1593,9 +1630,11 @@ def mon_content():
       chapter("Paying meant a sales call", body(ps("Before any screens I collected hypotheses from colleagues and turned them into questions. Why do teams stay on Free and never book a demo? Small companies had no budget for a sales process, others wanted to try the paid features before committing, and almost nobody hit a wall that made paying necessary.",
                  "So the task had two halves. Give teams a reason to pay at the moment they need more, and let them pay without talking to anyone."))) +
       chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.",
-                 "I mapped both groups’ flows and the questions people ask on the way to paying. Every step got its own question, and the answer had to be on the screen.")) + jobs +
-          '<div style="margin-top:calc(56*var(--u))">' + body(ps("On the way to paying, people asked the same questions at every step: what do I get if I upgrade, how do the plans differ, what can I pay with and how do I get an invoice, and what changes once the plan is active.",
-              "The stoppers were just as concrete: no visible upgrade button, no feature that mattered, and at payment no card at hand, a declined card or a wrong CVC. Each screen had to answer its question before it was asked.")) + '</div>') +
+                 "I mapped both groups’ flows and the questions people ask on the way to paying. Every step got its question, its stoppers and an answer that had to be on the screen.")) + jobs +
+          journey([("Trigger", "What do I get if I upgrade?", ["No visible upgrade button"], "A toast at 8 of 10 documents, a modal at 10"),
+                   ("Plans", "How do the plans differ?", ["No feature that matters to me"], "One table: price, limits and what each plan adds"),
+                   ("Payment", "What can I pay with, and where is the invoice?", ["No card at hand", "Declined card, wrong CVC"], "Card details, invoice email and the total side by side"),
+                   ("Current plan", "What do I have now, and how do I change it?", [], "A banner with the plan, the next charge and Manage subscription")])) +
       chapter("A paywall where the need appears", body(ps("The first stage launched the basics: a plans page in Settings, payment, a confirmation and the current plan, with subscription management and invoices handled by Stripe. The triggers sit on the Free limit of 10 documents.",
                  "At document eight a toast says how many are left and offers an upgrade. At ten, a modal explains what happened and leads to the plans. The upgrade takes three screens: plans, card details, done.")) +
           pvid("juro-limit", "Walkthrough: document limit, upgrade to Lite, payment and confirmation") + '<p class="lbl gray cap">From the document limit to a paid plan in three screens</p>') +
@@ -1691,8 +1730,8 @@ def premium_content():
                  "Price changes got their own messages. When the price drops, the entry point and the checkout say so. When it goes up, subscribers with renewal on see that their old price is kept, and that coming back after cancelling means the new price.")) +
               row("prem", [5, 6], ["Turning auto-renewal off: what changes and from when", "Price went up: your old price is kept"], "Cancelling auto-renewal and the price-up message")) +
       chapter("Renewal and churn", body(ps("94% of subscribers keep auto-renewal on. Well-performing mobile subscription apps keep 80 to 92% of subscribers on auto-renewal (Adapty). Profi sits above the top of that range, with cancelling still one tap away.",
-                 "Churn settled at 8.5% a quarter, about 2.9% a month. For small-business subscriptions 2.5 to 5% a month is considered good (Lenny’s Newsletter), and most specialists on Profi run a one-person business. On the chart the benchmark bars show the edge of each range.")) +
-              AB_CSS + ab_bars([("Subscribers on auto-renewal", 92, 94, "92%", "94%"), ("Monthly churn, lower is better", 5, 2.9, "5.0%", "2.9%")], ("Industry benchmark", "Profi Premium")))
+                 "Churn settled at 8.5% a quarter, about 2.9% a month. For small-business subscriptions 2.5 to 5% a month is considered good (Lenny’s Newsletter), and most specialists on Profi run a one-person business. On the chart the red marks show the edge of each range.")) +
+              AB_CSS + tick_bars([("Subscribers on auto-renewal", 94, "94%", 92, "92%", 100), ("Monthly churn, lower is better", 2.9, "2.9%", 5, "5.0%", 6)], ("Profi Premium", "Edge of the industry range"), 100))
     )
 
 def case(i):
