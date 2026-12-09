@@ -1572,10 +1572,6 @@ def mon_content():
             card("Group 2", "Paid users", [("As a paid user,", "I want to upgrade the plan myself, because I need more features."),
                                             ("As a paid user,", "I want to downgrade or cancel myself when I don’t need the extra features right now.")]) +
             '</div>')
-    cjm = kv(("Trigger", "What will I get if I upgrade? The first stopper: not finding an upgrade button at all"),
-             ("Plans", "What is the difference between the plans? Stopper: no feature that matters to me"),
-             ("Payment", "What can I pay with, and how do I get an invoice? Stoppers: no card at hand, a declined card, a wrong CVC"),
-             ("Current plan", "Which features and limits do I have now, and how do I change or cancel the plan?"))
     # итоги в манере графиков Sweed: подпись над полосой, число моноширинным у конца полосы, серая полоса как ориентир
     def bar(cls, v, txt):
         w = v / 26 * 84
@@ -1585,9 +1581,9 @@ def mon_content():
     rows = [("Trial to paid", [("", 18.2, "18.2%"), (" b", 23, "23%")]),
             ("Teams at the document limit who upgraded", [(" b", 13, "13%")]),
             ("New payments without a demo", [(" b", 26, "26%")])]
-    mb = ('<div class="abbars" id="abbars"><div class="abk lbl gray"><span><i></i>B2B SaaS benchmark</span><span><i class="b"></i>Juro</span></div>' +
+    mb = ('<div class="abbars" id="abbars">' +
           "".join('<div class="abr"><span class="abl">%s</span>%s</div>' % (esc(l), "".join(bar(c, v, t) for c, v, t in bs)) for l, bs in rows) +
-          '</div>' + AB_BARS_JS)
+          '</div><div class="abk lbl gray" style="margin:max(22px,calc(28*var(--u))) 0 0"><span><i></i>B2B SaaS benchmark</span><span><i class="b"></i>Juro</span></div>' + AB_BARS_JS)
     return (
       AB_CSS +
       study('<p class="state">Self-serve monetization: a pricing page, paywalls and a free trial instead of a sales call</p>' +
@@ -1597,7 +1593,8 @@ def mon_content():
                  "So the task had two halves. Give teams a reason to pay at the moment they need more, and let them pay without talking to anyone."))) +
       chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.",
                  "I mapped both groups’ flows and the questions people ask on the way to paying. Every step got its own question, and the answer had to be on the screen.")) + jobs +
-          '<div style="margin-top:calc(56*var(--u))">' + body(ps("The questions behind each step of the path:")) + cjm + '</div>') +
+          '<div style="margin-top:calc(56*var(--u))">' + body(ps("On the way to paying, people asked the same questions at every step: what do I get if I upgrade, how do the plans differ, what can I pay with and how do I get an invoice, and what changes once the plan is active.",
+              "The stoppers were just as concrete: no visible upgrade button, no feature that mattered, and at payment no card at hand, a declined card or a wrong CVC. Each screen had to answer its question before it was asked.")) + '</div>') +
       chapter("A paywall where the need appears", body(ps("The first stage launched the basics: a plans page in Settings, payment, a confirmation and the current plan, with subscription management and invoices handled by Stripe. The triggers sit on the Free limit of 10 documents.",
                  "At document eight a toast says how many are left and offers an upgrade. At ten, a modal explains what happened and leads to the plans. The upgrade takes three screens: plans, card details, done.")) +
           pvid("juro-limit", "Walkthrough: document limit, upgrade to Lite, payment and confirmation") + '<p class="lbl gray cap">From the document limit to a paid plan in three screens</p>') +

@@ -14,7 +14,7 @@ const k = (t: number, a: number, b: number, e = io) => interpolate(t, [a, b], [0
 
 export type Page = {s: string; at: number; fade?: boolean};             // смена экрана: сдвиг (или мягкая смена состояния)
 export type Ov = {s: string; in: number; out?: number; kind: 'modal' | 'toast' | 'pop'; id: string};
-export type Click = {s: string; id: string; at: number};               // клик по кнопке экрана s
+export type Click = {s: string; id: string; at: number; link?: boolean}; // link: текстовая ссылка, без подсветки нажатия               // клик по кнопке экрана s
 export type Cam = [number, number, number, number];                    // [t, cx, cy, zoom]
 export type Spec = {end: number; pages: Page[]; ovs: Ov[]; clicks: Click[]; cam: Cam[]; start: number[]};
 
@@ -96,7 +96,7 @@ export const Clip: React.FC<{spec: Spec}> = ({spec}) => {
           const p = interpolate(t, [c.at, c.at + 0.45], [0, 1], cl);
           return (
             <React.Fragment key={i}>
-              {fl > 0 && <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 7, background: `rgba(0,0,0,${0.14 * fl})`}} />}
+              {fl > 0 && !c.link && <div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 7, background: `rgba(0,0,0,${0.14 * fl})`}} />}
               {p > 0 && p < 1 && <div style={{position: 'absolute', left: x - 36, top: y - 36, width: 72, height: 72, borderRadius: '50%', background: 'rgba(18,19,15,.16)',
                 transform: `scale(${0.3 + p * 1.1})`, opacity: 1 - outE(p)}} />}
             </React.Fragment>
