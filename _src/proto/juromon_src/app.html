@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* Juro 2023: экраны монетизации, пересобраны по макетам Monetization.fig. Цены публичные 2023 года. */
+@font-face{font-family:I;src:url(inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:I;src:url(inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:I;src:url(inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(inter-latin-700-normal.woff2);font-weight:700}
+:root{--ink:#1d1d1f;--g:#6e6e73;--g2:#a1a1a6;--line:#e6e6e8;--soft:#f5f5f7;--green:#1fd18f;--greenD:#16b97c;--blue:#d6eaf3;--pink:#f1306b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:899px;position:relative;overflow:hidden;font:400 13px/18px I,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+/* оболочка */
+.sb{left:0;top:0;width:232px;height:899px;background:#fafafa;border-right:1px solid var(--line);padding:18px 14px}
+.ws{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;padding:2px 6px 22px}
+.ws img{width:26px;height:26px}
+.ws .car{margin-left:auto;width:8px;height:8px;border-right:1.6px solid var(--g);border-bottom:1.6px solid var(--g);transform:rotate(45deg) translateY(-3px)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav div{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:7px;color:#3a3a3c;font-weight:500}
+.nav div.on{background:#ececee;color:var(--ink)}
+.nav i{width:15px;height:15px;border:1.6px solid #8e8e93;border-radius:3px;display:inline-block}
+.nav .gap{height:14px}
+.main{left:232px;top:0;right:0;bottom:0}
+.tabs{display:flex;justify-content:center;gap:6px;height:64px;align-items:center;border-bottom:1px solid var(--line);color:#3a3a3c;font-size:12.5px}
+.tabs span{padding:4px 8px;border-radius:5px}.tabs .on{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.me{position:absolute;right:28px;top:19px;width:26px;height:26px;border-radius:50%;background:#2c2c2e;color:#fff;font:600 11px/26px I;text-align:center}
+.banner{margin:18px 40px 0;height:42px;border-radius:6px;background:var(--soft);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13px}
+.banner.blue{background:var(--blue)}
+.banner b{font-weight:600}
+.banner a{color:#0a7fb3;text-decoration:underline;text-underline-offset:2px}
+.ii{width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font:700 11px/16px I;text-align:center;flex:none}
+/* тарифы */
+.plans{position:absolute;left:40px;right:40px;top:150px}
+.pgrid{display:grid;grid-template-columns:186px repeat(4,1fr)}
+.pop{grid-column:4;height:30px;background:var(--blue);border-radius:6px 6px 0 0;font-weight:500;font-size:12.5px;display:grid;place-items:center}
+.col{border:1px solid var(--line);border-left:0;padding:22px 16px 18px;min-height:228px;position:relative}
+.col.first{border-left:1px solid var(--line);border-radius:8px 0 0 0}.col.last{border-radius:0 8px 0 0}
+.col.cur{background:#fbfbfb}
+.k{font-size:11px;letter-spacing:.06em;color:var(--g);font-weight:500}
+.pn{font:700 22px/28px I;margin-top:12px}
+.pr{font:500 16px/22px I;margin-top:8px}.pr small{font:400 11.5px I;color:var(--g)}
+.pd{color:#48484a;font-size:12px;line-height:17px;margin-top:12px;min-height:51px}
+.btn{display:flex;align-items:center;justify-content:center;height:34px;border-radius:5px;background:var(--green);color:#fff;font-weight:600;font-size:13px;margin-top:14px}
+.btn.grey{background:#ececee;color:var(--g2)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.pink{background:var(--pink)}
+.sub{text-align:center;margin-top:10px;font-weight:500;font-size:12.5px;color:#3a3a3c;height:18px}
+.sub.ok{color:var(--greenD)}
+.rows{display:grid;grid-template-columns:186px repeat(4,1fr)}
+.rows>div{height:34px;display:flex;align-items:center;border-bottom:1px solid var(--line);padding-left:16px;font-size:12.5px}
+.rows>div:nth-child(5n+1){padding-left:0;color:#3a3a3c}
+.rows .h{font-weight:600;color:var(--ink)!important;height:44px;border-bottom:0;align-items:flex-end;padding-bottom:9px}
+.ck{width:12px;height:7px;border-left:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(-45deg) translateY(-2px)}
+/* поповер организации */
+.popv{position:absolute;right:22px;top:52px;width:236px;background:#fff;border-radius:10px;box-shadow:0 10px 40px -8px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.05);padding:14px;font-size:12px;z-index:5}
+.popv p{line-height:17px}.popv .mm{color:var(--g);margin-top:6px}
+.popv .btn{height:30px;margin-top:12px}
+.popv .u{display:flex;gap:9px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.av{width:26px;height:26px;border-radius:50%;background:#2c2c2e;color:#fff;font:600 10.5px/26px I;text-align:center;flex:none}
+/* договоры */
+.ctop{display:flex;align-items:center;gap:14px;height:64px;padding:0 40px;border-bottom:1px solid var(--line)}
+.add{height:32px;padding:0 14px;border-radius:5px;background:var(--green);color:#fff;font-weight:600;display:flex;align-items:center;gap:6px}
+.todo{margin-left:auto;color:var(--g);font-size:12px;display:flex;gap:10px;align-items:center}.todo span{border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+.srch{color:#3a3a3c;margin-left:24px}
+.tbl{margin:8px 40px 0}
+.tr{display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1.4fr .8fr 30px;height:46px;align-items:center;border-bottom:1px solid var(--line);font-size:12.5px}
+.tr.th{color:var(--g);height:44px;font-size:12px}
+.bd{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font:600 10.5px I;letter-spacing:.05em;background:#ececee;color:#3a3a3c}
+.bd.ap{background:#fff;border:1px solid #c7c7cc}.bd.ng{background:#dbe9f1}.bd.fs{background:#d4f1e4}.bd.sa{background:#f1e8d2}
+.av2{width:24px;height:24px;border-radius:50%;font:600 10px/24px I;text-align:center;color:#fff}
+.dots{color:var(--g);font-weight:700;letter-spacing:1px;transform:rotate(90deg)}
+/* модалки */
+.dim{position:absolute;inset:0;background:rgba(30,30,32,.38);z-index:8}
+.mod{position:absolute;left:50%;top:50%;translate:-50% -50%;width:420px;background:#fff;border-radius:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);padding:26px 30px 24px;text-align:center;z-index:9}
+.mod img{width:168px;height:168px;display:block;margin:0 auto 10px}
+.mod h2{font:600 20px/26px I;letter-spacing:-.01em}
+.mod .t{color:#48484a;margin-top:8px;font-size:13px;line-height:19px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;text-align:left;margin:18px 4px 0;font-size:12.5px}
+.feat div{display:flex;gap:8px;align-items:flex-start;line-height:16px}
+.feat .c{flex:none;width:10px;height:6px;border-left:1.6px solid var(--green);border-bottom:1.6px solid var(--green);transform:rotate(-45deg);margin-top:4px}
+.feat .x{flex:none;position:relative;width:10px;height:10px;margin-top:3px}
+.feat .x::before,.feat .x::after{content:"";position:absolute;left:4px;top:-1px;width:1.6px;height:12px;background:var(--pink);transform:rotate(45deg)}.feat .x::after{transform:rotate(-45deg)}
+.acts{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px}
+.acts .lk{font-weight:500;color:#3a3a3c}
+.acts .btn{margin:0;padding:0 16px;height:32px}
+/* полноэкранные шаги */
+.full{position:absolute;inset:0;background:#fff;z-index:7}
+.back{position:absolute;left:28px;top:22px;color:#3a3a3c;font-weight:500}
+.x0{position:absolute;left:28px;top:20px;font-size:20px;color:#3a3a3c}
+.payh{position:absolute;left:0;right:0;top:190px;text-align:center;font:600 24px/30px I}
+.payf{position:absolute;left:400px;top:276px;width:290px}
+.lbl{font-size:10.5px;letter-spacing:.06em;color:var(--g);font-weight:600;margin:18px 0 6px}
+.inp{height:36px;border:1px solid var(--line);border-radius:5px;padding:0 11px;display:flex;align-items:center;color:#3a3a3c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{position:absolute;left:730px;top:292px;width:310px;border:1px solid var(--line);border-radius:8px;padding:20px}
+.sum .pn{margin:6px 0 0;font-size:18px}
+.sum .tot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-weight:600}
+.sum .note{color:var(--g);font-size:11.5px;line-height:16px;margin-top:12px}
+.done{position:absolute;left:50%;top:190px;translate:-50% 0;width:520px;text-align:center}
+.done img{width:230px;height:230px;margin:0 auto 6px;display:block}
+.done h2{font:600 22px/28px I}
+.done .t{color:#48484a;margin-top:8px;line-height:19px}
+.done .acts{margin-top:24px}
+/* новый документ */
+.nd{position:absolute;left:50%;top:180px;translate:-50% 0;width:640px;text-align:center}
+.nd h2{font:600 22px/28px I}
+.nd .t{color:var(--g);margin-top:6px}.nd .t a{color:#0a7fb3}
+.nd .list{margin-top:34px;text-align:left;border-top:1px solid var(--line)}
+.nd .list div{display:flex;justify-content:space-between;height:44px;align-items:center;border-bottom:1px solid var(--line);color:#3a3a3c}
+.toast{position:absolute;left:252px;bottom:28px;display:flex;align-items:center;gap:16px;background:#1d1d1f;color:#fff;border-radius:8px;padding:12px 14px 12px 16px;font-size:12.5px;z-index:6;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.toast .btn{margin:0;height:28px;padding:0 12px}
+.hide{display:none!important}
+</style></head><body>
+
+<!-- сайдбар -->
+<div class="abs sb" id="SB">
+  <div class="ws"><img src="il-logo.png" alt="">General team<span class="car"></span></div>
+  <div class="nav">
+    <div id="navC"><i></i>Contracts</div><div><i></i>Templates</div><div><i></i>Archive</div><div class="gap"></div>
+    <div><i></i>Activity</div><div><i></i>Analytics</div><div id="navS"><i></i>Settings</div>
+  </div>
+</div>
+
+<!-- Settings / Billing -->
+<div class="abs main" id="BILL">
+  <div class="tabs"><span>Profile</span><span>Reminders</span><span>Organization</span><span class="on">Billing</span><span>Members</span><span>Teams</span><span>Integrations</span><span>Contract reader</span><span>Mass creation</span></div>
+  <div class="me" id="ME">ST</div>
+  <div class="banner" id="BAN"><span class="ii">i</span><span id="BANT">This organization is on the Free plan</span></div>
+  <div class="plans" id="PLANS">
+    <div class="pgrid"><div></div><div></div><div></div><div class="pop">Most popular</div><div></div></div>
+    <div class="pgrid">
+      <div></div>
+      <div class="col first" id="cFree"><p class="k">FOR INDIVIDUALS</p><p class="pn">Free</p><p class="pr">$0</p><p class="pd">The basics you need to get started with Juro on your own, using no more than 10 contracts</p><div class="btn grey" id="bFree">Current plan</div><div class="sub"></div></div>
+      <div class="col" id="cLite"><p class="k">FOR TEAMS</p><p class="pn">Lite</p><p class="pr">$399 <small>/ month</small></p><p class="pd">Approval workflows, reports and analytics, mass actions and tailored onboarding</p><div class="btn" id="bLite">Upgrade</div><div class="sub" id="tLite">Try for free</div></div>
+      <div class="col"><p class="k">FOR ORGANIZATIONS</p><p class="pn">Team</p><p class="pr">$700 <small>/ month</small></p><p class="pd">Everything in Lite plus Zapier, Greenhouse, REST API and an account manager</p><div class="btn">Get a demo</div><div class="sub"></div></div>
+      <div class="col last"><p class="k">FOR ENTERPRISE</p><p class="pn">Enterprise</p><p class="pr">Get in touch</p><p class="pd">Everything in Team plus Salesforce, Workday and SSO for centralized control</p><div class="btn">Get a demo</div><div class="sub"></div></div>
+    </div>
+    <div class="rows">
+      <div class="h">Usage</div><div></div><div></div><div></div><div></div>
+      <div>Members</div><div>Just you</div><div>1+</div><div>5+</div><div>Unlimited</div>
+      <div>Contracts</div><div>10</div><div>Unlimited</div><div>Unlimited</div><div>Unlimited</div>
+      <div class="h">Structure</div><div></div><div></div><div></div><div></div>
+      <div>Mass action</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>PDF signing</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Mass upload</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Suggestions</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Comments</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Sharing</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Timeline</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Smartfields</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Versions</div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Approval workflows</div><div></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+      <div>Reports and analytics</div><div></div><div><i class="ck"></i></div><div><i class="ck"></i></div><div><i class="ck"></i></div>
+    </div>
+  </div>
+  <div class="popv hide" id="POP"><p id="POPT">This organization is on a free trial of the Lite plan. Left 14 days</p><p class="mm">3 members</p><div class="btn" id="bPop">Upgrade</div><div class="u"><span class="av">ST</span><div>Sam Taylor<br><span style="color:var(--g)">sam@company.com</span></div></div></div>
+</div>
+
+<!-- Contracts -->
+<div class="abs main hide" id="CON">
+  <div class="ctop"><div class="add" id="ADD">+ Add document</div><div class="todo">TO DO <b>0</b><span>All contracts 0</span></div><div class="srch">Search</div><div class="me" style="position:static">ST</div></div>
+  <div class="banner blue hide" id="CBAN"><span class="ii">i</span><span>This organization is on a free trial of the Lite plan. <b>Left 3 days.</b> <a>Buy the plan</a></span></div>
+  <div class="tbl" id="TBL"></div>
+</div>
+
+<!-- новый документ -->
+<div class="full hide" id="ND"><div class="x0">×</div>
+  <div class="nd"><h2>New document</h2><p class="t"><a>Create from scratch</a>, <a>upload</a> or start from a template below</p>
+  <div class="list"><div><span>Template name</span><span style="color:var(--g)">Last used</span></div><div><span>Non-disclosure agreement</span><span>2 Dec</span></div><div><span>Employment contract</span><span>28 Nov</span></div><div><span>Sales agreement</span><span>21 Nov</span></div></div></div>
+  <div class="toast" id="TOAST"><span>You are adding 8 of 10 documents on your Free plan</span><div class="btn" id="bToast">Upgrade</div></div>
+</div>
+
+<!-- оплата -->
+<div class="full hide" id="PAY"><div class="back">‹ Back</div><p class="payh">Payment information</p>
+  <div class="payf"><p class="lbl">CARD DETAILS</p><div class="inp">1234 1234 1234 1234</div>
+    <div class="two"><div><p class="lbl">EXPIRY DATE</p><div class="inp">12 / 26</div></div><div><p class="lbl">SECURITY CODE</p><div class="inp">123</div></div></div>
+    <p class="lbl">EMAIL FOR INVOICE</p><div class="inp">billing@company.com</div></div>
+  <div class="sum"><p class="k">FOR ALL MEMBERS AND TEAMS IN THE ORGANIZATION</p><p class="pn">Lite plan</p><p style="color:var(--g);margin-top:4px">$399 per month</p>
+    <div class="tot"><span>Total</span><span>$399 per month</span></div><div class="btn" id="bPay">Upgrade</div>
+    <p class="note" id="PAYN">The plan will be charged $399 monthly. You can cancel your subscription at any time, and the plan stays active until the end of the billing period.</p></div>
+</div>
+
+<!-- успех -->
+<div class="full hide" id="OK"><div class="x0">×</div>
+  <div class="done"><img src="il-yay.png" alt=""><h2>Congratulations! You upgraded to the Lite plan</h2><p class="t" id="OKT">Payment for the plan will be deducted monthly</p>
+  <div class="acts"><span class="lk">Go to billing</span><div class="btn" id="bOk">Go to contracts</div></div></div>
+</div>
+
+<!-- выбор плана после триала -->
+<div class="full hide" id="CH"><div class="back">‹ Back</div></div>
+
+<!-- модалки -->
+<div class="dim hide" id="DIM"></div>
+<div class="mod hide" id="M_TRIAL"><img src="il-trial.png" alt=""><h2>Try the Lite plan for free</h2><p class="t">Use all the features of the plan for 14 days, no card required</p>
+  <div class="feat" id="F1"></div><div class="acts"><span class="lk">Cancel</span><div class="btn" id="bStart">Start Lite plan for free</div></div></div>
+<div class="mod hide" id="M_EXP"><img src="il-expired.png" alt=""><h2>The free trial of the Lite plan has expired</h2><p class="t">To keep using everything you set up, upgrade your plan by adding payment card details</p>
+  <div class="feat" id="F2"></div><div class="acts"><span class="lk" id="bChoose">Choose the plan</span><div class="btn" id="bUpLite">Upgrade to Lite plan</div></div></div>
+<div class="mod hide" id="M_DOWN"><img src="il-down.png" alt=""><h2>Downgrade to the Free plan?</h2><p class="t">On the Free plan you keep all current members and contracts, but you can't add new ones</p>
+  <div class="feat" id="F3"></div><div class="acts"><span class="lk">Cancel</span><div class="btn pink" id="bDown">Downgrade to Free plan</div></div></div>
+<div class="mod hide" id="M_LIM" style="width:380px"><img src="il-limit.png" alt=""><h2>You have reached your documents limit</h2><p class="t">You have used all 10 documents that come with the Free plan, across all teams in your organization. Upgrade your plan to add more</p>
+  <div class="acts"><span class="lk">Cancel</span><div class="btn" id="bLim">Upgrade</div></div></div>
+
+<script>
+const F=["Members & documents unlimited","Import & export to Word","Export to PDF","Recipients","Attachments","Conditional approvers"],G=["Email connector","Google Drive sync","Slack","Audit trail","Analytics"];
+const feat=(id,cls)=>{const e=document.getElementById(id);const col=a=>'<div style="display:flex;flex-direction:column;gap:7px">'+a.map(t=>`<div><i class="${cls}"></i>${t}</div>`).join("")+'</div>';e.innerHTML=col(F)+col(G)};
+feat("F1","c");feat("F2","c");feat("F3","x");
+const D=[["Small Town Inc","Default","8 Dec","DRAFT","",'#2c2c2e',"ST"],["New contract with the fitness club","Default","7 Dec","TO APPROVE","ap","#9b7fd1","C"],["New contract with the fitness club","Sales contract","6 Dec","TO SIGN","ap","#2c2c2e","ST"],["Example of an extremely long document or template headline","Non-disclosure agreement","4 Dec","NEGOTIATION","ng","#4cb86e","P"],["Small Town Inc","Default","8 Dec","FULLY SIGNED","fs","#2c2c2e","ST"],["New contract with the fitness club","Default","7 Dec","SENT FOR APPROVAL","sa","#9b7fd1","C"],["New contract with the fitness club","Default","7 Dec","TO SIGN","ap","#2c2c2e","ST"],["Example of an extremely long document or template headline","Non-disclosure agreement","4 Dec","NEGOTIATION","ng","#4cb86e","P"],["Small Town Inc","Default","8 Dec","DRAFT","","#2c2c2e","ST"],["New contract with the fitness club","Default","7 Dec","TO APPROVE","ap","#9b7fd1","C"],["Small Town Inc","Default","8 Dec","DRAFT","","#2c2c2e","ST"],["New contract with the fitness club","Sales contract","6 Dec","TO SIGN","ap","#2c2c2e","ST"],["Small Town Inc","Default","8 Dec","DRAFT","","#2c2c2e","ST"],["New contract with the fitness club","Default","7 Dec","TO APPROVE","ap","#9b7fd1","C"],["Small Town Inc","Default","8 Dec","FULLY SIGNED","fs","#2c2c2e","ST"],["New contract with the fitness club","Default","7 Dec","TO SIGN","ap","#9b7fd1","C"]];
+document.getElementById("TBL").innerHTML='<div class="tr th"><span>Document name</span><span>Document type</span><span>Last modified</span><span>Status</span><span>Owned by</span><span></span></div>'+D.map(r=>`<div class="tr"><span>${r[0]}</span><span style="color:#48484a">${r[1]}</span><span style="color:#48484a">${r[2]}</span><span><span class="bd ${r[4]}">${r[3]}</span></span><span><span class="av2" style="display:inline-block;background:${r[5]}">${r[6]}</span></span><span class="dots">···</span></div>`).join("");
+const $=id=>document.getElementById(id),show=(...a)=>a.forEach(i=>$(i).classList.remove("hide")),hide=(...a)=>a.forEach(i=>$(i).classList.add("hide"));
+const s=new URLSearchParams(location.search).get("s")||"plans";
+const conts=()=>{hide("BILL");show("CON");$("navS").classList.remove("on");$("navC").classList.add("on")};
+$("navS").classList.add("on");
+const st={
+ plans:()=>{},
+ trial:()=>show("DIM","M_TRIAL"),
+ trialOn:()=>{$("BAN").classList.add("blue");$("BANT").innerHTML='This organization is on a free trial of the Lite plan. <b>Left 14 days.</b> <a>Buy the plan</a>';$("tLite").textContent="✓ Trial activated";$("tLite").classList.add("ok");$("bFree").textContent="Downgrade plan";show("POP")},
+ conTrial:()=>{conts();show("CBAN")},
+ expired:()=>{conts();show("DIM","M_EXP")},
+ choose:()=>{$("BAN").classList.add("hide");$("PLANS").style.top="128px";$("bFree").className="btn line";$("bFree").textContent="Downgrade plan";$("tLite").textContent="The trial has expired";$("tLite").style.color="#8e8e93";
+   const h=document.createElement("p");h.className="payh";h.style.top="70px";h.textContent="Choose the plan for your organization";$("BILL").appendChild(h);$("BILL").style.left="0";$("BILL").style.zIndex=7;$("BILL").style.background="#fff";hide("SB");document.querySelector("#BILL .tabs").style.visibility="hidden";$("ME").style.display="none";$("PLANS").style.left="160px";$("PLANS").style.right="160px";const b=document.createElement("div");b.className="back";b.textContent="‹ Back";$("BILL").appendChild(b)},
+ down:()=>{st.choose();show("DIM","M_DOWN")},
+ nd:()=>{conts();show("ND")},
+ limit:()=>{conts();show("DIM","M_LIM")},
+ pay:()=>show("PAY"),
+ payTrial:()=>{show("PAY");$("PAYN").textContent="Your trial continues. The paid plan starts on 22 May, when the 14 free days are over, and is charged $399 monthly."},
+ ok:()=>show("OK"),
+ okTrial:()=>{show("OK");$("OKT").textContent="The plan will start after the trial period ends. Payment will be deducted monthly"},
+ lite:()=>{$("BANT").innerHTML='This organization is on the Lite plan. You will be charged $399 on 22 May. <a>Manage subscription</a>';$("bLite").className="btn line";$("bLite").textContent="Current plan";$("tLite").textContent="";$("bFree").className="btn line";$("bFree").textContent="Downgrade plan"},
+ free:()=>{}
+};
+st[s]();
+</script>
+</body></html>

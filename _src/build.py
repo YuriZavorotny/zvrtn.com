@@ -25,8 +25,8 @@ CASES = [
       product="AI marketing and admin platform for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
       metric=["Orders placed 2.8x", "Open rate +19%", "CTR +12%", "Revenue per user +$27"]),
  dict(slug="juro", title="Juro", role="Lead Product Designer", period="Sep 2020 – Dec 2023", video="v/juro.mp4", big=True,
-      product="Contract editor, legal tech SaaS", link=("juro.com", "https://juro.com"),
-      metric=["Document import +29.5%", "Key feature adoption +19%", "6,000+ customers"]),
+      product="Self-serve monetization and contract editor, legal tech SaaS", link=("juro.com", "https://juro.com"),
+      metric=["Trial to paid 23%", "Payments without a demo 26%", "Document import +29.5%"]),
  dict(slug="microsoft-azure", title="Microsoft Azure", role="UX Expert", period="Oct 2019 – Sep 2020", video="v/azure.mp4", big=True,
       product="Internal feedback processing system", link=("feedbackportal.microsoft.com", "https://feedbackportal.microsoft.com/feedback/"),
       metric=["Feedback processing 2.7x", "Requests analyzed per day +170%", "~200 feedback items a day"]),
@@ -1530,6 +1530,107 @@ assert JURO_CH_JS != CH_JS
 # стили графика и списка kv живут в SR_CSS страницы Профи: подключаем их часть
 JURO_CSS = "<style>" + SR_CSS[SR_CSS.index("/* stages */"):].replace("</style>", ".cb.j3{grid-template-columns:repeat(3,1fr);max-width:calc(440*var(--u))}.cb.j3 .bw{position:relative;border-bottom:1px solid var(--ink)}.cb.j3 i{background:var(--ink)}.cb.j3 b{border-top:0;margin-top:calc(19.2*var(--u) + 2.4em)}.cb.j3 .neg i{position:absolute;left:0;top:100%;border-radius:0 0 4px 4px}.cb.j3 .neg .vw{position:absolute;left:0;top:calc(100% + 19.2*var(--u) + .7em)}.cb.j3 .neg .v{margin:0}.cb.j3 .n{text-wrap:balance}@media (max-width:700px){.cb.j3{max-width:none}}</style>")
 
+
+PULLS.update({
+  "Paying meant a sales call": "Most of the product was free, and the only way to pay was to book a demo.",
+  "Two kinds of users, one path to money": "Free users needed a reason and a button. Paid users needed a way out that didn't go through sales.",
+  "A paywall where the need appears": "The upgrade shows up at the moment a team needs more, not on a pricing page they never open.",
+  "Fourteen days of Lite, no card": "A trial only works if people feel what they are about to lose.",
+  "When the trial ends": "Three exits, and none of them deletes what the team built.",
+  "What changed": "",
+})
+
+MON_CSS = """<style>
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--u));margin-top:calc(40*var(--u))}
+.flow .ln{background:rgba(255,255,255,.55);padding:calc(22*var(--u)) calc(22*var(--u)) calc(26*var(--u))}
+.flow .ln>p.lbl{margin-bottom:calc(16*var(--u))}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start}
+.flow li{position:relative;padding:0 0 calc(22*var(--u)) 0}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:14px;bottom:calc(5*var(--u));height:calc(13*var(--u));min-height:10px;border-left:1px solid var(--ink)}
+.flow .nd{display:inline-block;background:#fff;border:1px solid var(--line);padding:.45em .75em;font-size:max(14px,calc(9.8*var(--u)));line-height:1.3}
+.flow .nd.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flow .br{display:flex;flex-wrap:wrap;gap:6px}
+.cjm{display:grid;grid-template-columns:max(96px,calc(84*var(--u))) repeat(4,minmax(0,1fr));margin-top:calc(40*var(--u));font-size:max(13.5px,calc(9.4*var(--u)));line-height:1.4;border-top:1px solid var(--ink)}
+.cjm>*{padding:.8em .9em .9em 0;border-bottom:1px solid var(--line)}
+.cjm .hd{font-weight:700;font-size:max(14.5px,calc(10.2*var(--u)))}
+.cjm .rl{font-family:var(--mono);font-weight:500;font-size:var(--lbs);text-transform:uppercase;letter-spacing:.04em;color:var(--gray);padding-top:1em}
+.cjm .st{color:var(--soft)}
+.cjmw{overflow-x:auto}.cjmw .cjm{min-width:760px}
+.jobs3{display:grid;gap:calc(10*var(--u));margin-top:calc(30*var(--u))}
+.jobs3 p{background:var(--panel);padding:calc(14*var(--u)) calc(18*var(--u));font-size:max(15px,calc(10.6*var(--u)));line-height:1.45}
+.jobs3 p b{font-weight:400;color:var(--gray)}
+.mb{margin-top:calc(44*var(--u));display:grid;gap:max(26px,calc(34*var(--u)))}
+.mb .r{display:grid;gap:7px}
+.mb .h{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.mb .h span{font-weight:500;font-size:max(15px,calc(10.4*var(--u)))}
+.mb .h em{font-style:normal;font-family:var(--serif);font-size:max(30px,calc(30*var(--u)));line-height:1}
+.mb .tk{position:relative;height:calc(14*var(--u));min-height:12px;background:rgba(0,0,0,.08);border-radius:3px}
+.mb .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--ink);border-radius:3px;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.mb .tk s{position:absolute;top:-5px;bottom:-5px;left:var(--b);width:2px;background:#c9472b}
+.mb .n{font-size:max(13px,calc(9.2*var(--u)));color:var(--soft)}
+.mb .n s{display:inline-block;width:10px;height:2px;background:#c9472b;vertical-align:.3em;margin-right:.5em;text-decoration:none}
+.mb.anim .tk i{width:0}.mb.anim.go .tk i{width:var(--w)}
+.chap>div{min-width:0}.flow .br{max-width:100%}.jobs3 p{overflow-wrap:anywhere}@media (max-width:700px){.flow{grid-template-columns:1fr}.mb .h em{font-size:26px}}
+</style>"""
+MB_JS = """<script>(function(){var f=document.querySelector('.mb');if(!f||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;f.classList.add('anim');
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();requestAnimationFrame(function(){f.classList.add('go')})}},{threshold:.3}).observe(f)})();</script>"""
+
+def flowlane(title, items):
+    def li(x):
+        if isinstance(x, list): return '<li><div class="br">%s</div></li>' % "".join('<span class="nd">%s</span>' % esc(t) for t in x)
+        k = x.startswith("!"); x = x.lstrip("!")
+        return '<li><span class="nd%s">%s</span></li>' % (" k" if k else "", esc(x))
+    return '<div class="ln"><p class="lbl gray">%s</p><ol>%s</ol></div>' % (esc(title), "".join(li(x) for x in items))
+
+def _reset():
+    _n[0] = 0; return ""
+
+def mon_content():
+    flow = ('<div class="flow">' +
+            flowlane("New free users", ["Use Juro on the Free plan", ["Create more than 10 documents", "Add more members", "Something else"], "!Upgrade the plan", "Choose a plan", "Fill in payment details", "Check the current plan"]) +
+            flowlane("Paid users", ["Need extra features, or don't need them right now", ["Upgrade the plan", "Downgrade the plan", "Cancel the plan"], "Say why, if leaving", "See the new status", "Get an invoice by email"]) +
+            '</div><p class="lbl gray cap">User flows for both groups, redrawn from the research board</p>')
+    cols = ["Trigger points", "Plans page", "Payment", "Current plan"]
+    goal = ["Upgrade the plan", "Choose the plan", "Fill in the payment information", "Check my current plan"]
+    qs = ["What will I get when I improve my plan?", "What is the difference between these plans?", "What can I pay with? How do I get an invoice?", "Which features and limits do I have? How do I upgrade, downgrade or cancel?"]
+    stop = ["Can’t find an upgrade button", "No feature that matters to me", "No card at hand, card declined, expired card, wrong CVC, a currency the card doesn’t support", "Not sure what changed after paying"]
+    cjm = ('<div class="cjmw"><div class="cjm"><span></span>' + "".join('<span class="hd">%s</span>' % esc(c) for c in cols) +
+           '<span class="rl">Goal</span>' + "".join('<span>%s</span>' % esc(x) for x in goal) +
+           '<span class="rl">Questions</span>' + "".join('<span>%s</span>' % esc(x) for x in qs) +
+           '<span class="rl">Stoppers</span>' + "".join('<span class="st">%s</span>' % esc(x) for x in stop) + '</div></div>'
+           '<p class="lbl gray cap">Product CJM for the first stage of self-serve billing</p>')
+    jobs = ('<div class="jobs3">' + "".join('<p><b>%s</b> %s</p>' % (esc(a), esc(b)) for a, b in [
+        ("As a free user,", "I want to upgrade the plan myself to get more documents, more members and integrations."),
+        ("As a free user,", "I want to pay myself, because my company’s rules don’t let me use a service for free."),
+        ("As a paid user,", "I want to downgrade the plan myself when I don’t need the extra features right now.")]) + '</div>')
+    rows = [("Trial to paid", 23, 18.2, "23%", "Benchmark for trials without a card: 18.2%"),
+            ("Teams at the document limit who upgraded", 13, None, "13%", "Free organizations that hit 10 documents"),
+            ("New payments without a demo", 26, None, "26%", "Self-serve share of new paid plans")]
+    mb = ('<div class="mb">' + "".join(
+        '<div class="r"><div class="h"><span>%s</span><em>%s</em></div><div class="tk" style="--w:%.1f%%%s"><i></i>%s</div><p class="n">%s%s</p></div>'
+        % (esc(a), t, v / 30 * 100, (";--b:%.1f%%" % (b / 30 * 100)) if b else "", "<s></s>" if b else "", "<s></s>" if b else "", esc(n))
+        for a, v, b, t, n in rows) + '</div><p class="lbl gray cap">Five months after launch. Benchmarks: First Page Sage, B2B SaaS</p>' + MB_JS)
+    return (
+      MON_CSS +
+      study('<p class="state">Self-serve monetization: a pricing page, paywalls and a free trial instead of a sales call</p>' +
+            body(ps("Juro had a generous Free plan and three paid plans, Lite, Team and Enterprise. To move to any of them, a team had to book a demo with sales. It took time, and most teams never did it: almost everything they needed was already free.",
+                    "I designed the self-serve path end to end: the research, the flows, the pricing page, paywalls on the free limits and a 14-day free trial of Lite. It shipped in two stages.")), "Case study 1") +
+      chapter("Paying meant a sales call", body(ps("Before any screens I collected hypotheses from colleagues and turned them into questions. Why do teams stay on Free and never book a demo? Small companies had no budget for a sales process, others wanted to try the paid features before committing, and almost nobody hit a wall that made paying necessary.",
+                 "So the task had two halves. Give teams a reason to pay at the moment they need more, and let them pay without talking to anyone."))) +
+      chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.")) + flow + jobs + cjm) +
+      chapter("A paywall where the need appears", body(ps("The first stage launched the basics: a plans page in Settings, payment, a confirmation and the current plan, with subscription management and invoices handled by Stripe. The triggers sit on the Free limit of 10 documents.",
+                 "At document eight a toast says how many are left and offers an upgrade. At ten, a modal explains what happened and leads to the plans. The upgrade takes three screens: plans, card details, done.")) +
+          pvid("juro-limit", "Walkthrough: document limit, upgrade to Lite, payment and confirmation") + '<p class="lbl gray cap">From the document limit to a paid plan in three screens</p>') +
+      chapter("Fourteen days of Lite, no card", body(ps("The second stage added a free trial. Under the Upgrade button on the plans page sits Try for free. A modal lists what the team gets for 14 days, and no card is needed to start.",
+                 "From then on the trial is never out of sight: a banner on the plans page and above the contracts counts the days left, the organization popover shows the status, and Buy the plan is one click away. A team that buys during the trial keeps its free days: the paid plan starts when they end.")) +
+          pvid("juro-trial", "Walkthrough: starting a free trial of the Lite plan") + '<p class="lbl gray cap">Starting the trial and the countdown in the product</p>') +
+      chapter("When the trial ends", body(ps("When the 14 days are over, the next visit opens a modal with everything the team used during the trial and three ways forward: upgrade to Lite, choose another plan, or go back to Free.",
+                 "Downgrading is not punished. The modal lists what stops working and says plainly that members and contracts created during the trial stay.")) +
+          pvid("juro-trial-end", "Walkthrough: trial expired, choosing a plan and downgrading to Free") + '<p class="lbl gray cap">The end of the trial: choosing a plan and an honest downgrade</p>') +
+      chapter("What changed", body(ps("Five months after launch, 13% of teams that hit the document limit moved to a paid plan, and 26% of new paid plans came without a demo.",
+                 "The trial, with no card required, converted 23% of teams to paid, above the 18.2% B2B SaaS benchmark for trials without a card.")) + mb)
+    )
+
 def juro_content():
     s = content_old("juro"); _n[0] = 0
     # цитаты и job stories берём из прежней версии, чтобы не дублировать тексты
@@ -1555,14 +1656,14 @@ def juro_content():
     return (
       company(body(ps("Juro is a London-based contract management platform with an AI layer. It was founded in 2016 by legal and tech people to make contract creation faster, and more than 6,000 companies use it. Main competitors: PandaDoc, DocuSign, Ironclad.",
                       "The core of the product is the contract editor. That’s where my main project was."))) +
-      role(body(ps("I joined Juro as a Product Designer and grew to Senior and then Lead Product Designer. As a lead I owned the redesign of the contract editor, together with product and engineering. Its users are lawyers and contract managers, sales teams and VPs.",
+      role(body(ps("I joined Juro as a Product Designer and grew to Senior and then Lead Product Designer. As a lead I owned two areas, together with product and engineering: self-serve monetization and the redesign of the contract editor. The product’s users are lawyers and contract managers, sales teams and VPs.",
                    "I led a design team and a UX researcher, hired designers, mentored and planned work across several design streams, and for a while stepped in for the Design Director. Earlier, as a Senior, I built Juro’s design system, which kept Figma and code consistent as the product grew."))) +
-      results(nums([("+29.5%", "Document imports<br>into the editor", ""), ("+19%", "Adoption of<br>key features", ""),
-                    ("−2.5%", "Exports to<br>Word and PDF", ""), ("6,000+", "Customers on<br>the platform", "")], "four")) +
+      results(nums([("23%", "Trial to paid,<br>no card required", ""), ("26%", "New payments<br>without a demo", ""),
+                    ("13%", "Teams at the limit<br>who upgraded", ""), ("+29.5%", "Document imports,<br>new editor", "")], "four")) +
+      JURO_CSS + mon_content() + _reset() +
       study('<p class="state">Rebuilding the contract editor so contracts stop leaving Juro</p>' +
             body(ps("Juro is built around one path: draft a contract, agree on it, sign it, all in one place. The editor broke that path. It did less than Word and Google Docs, so people finished part of the work in other tools and exported contracts to get there.",
-                    "The goal was an editor good enough that a contract could go from the first draft to the signature without leaving Juro. We started from what users told us."))) +
-      JURO_CSS +
+                    "The goal was an editor good enough that a contract could go from the first draft to the signature without leaving Juro. We started from what users told us.")), "Case study 2") +
       chapter("The old editor", body(ps("Basic formatting worked differently from Word. Comments, signatures and attachments were hidden in menus. A bulky header took space from the text, and the status and the parties of a contract were a few screens away.",
                  "Each of these pushed people out of the product for a part of the job. Drag the handle to compare the old editor with the new one.")) + compare("juro-13w", "juro-14w", "Old editor", "New editor")) +
       chapter("Five groups of feedback", body(ps("We sorted user feedback into five groups, and each one became a requirement for the new editor: familiar formatting, visible actions, a compact header, quick access to contract functions, and key contract data on open.",
@@ -1579,7 +1680,7 @@ def juro_content():
                  "I worked closely with engineers on editor behaviour and rendering constraints, so the design held up on real, long contracts and not only in mockups.")) + shots("juro", [3, 11], cap="The new editor: the document with its parties, and reviewing suggestions from the other side")) +
       chapter("After the release", body(ps("Over a month after the release, document imports into the editor grew by 29.5%. Exports to Word and PDF fell by 2.5%: fewer people left to finish a contract elsewhere. The number of users of key features grew by 19%, and the number of documents created from templates grew by 6.6%.",
                  "Customers said the editor made collaboration easier and fit into the way they already worked.")) + chart)
-    ) + marquee("juro", range(1, 13), "min(24vh,calc(150*var(--u)))", "19vh")
+    )
 
 def case(i):
     c = CASES[i]; nx = CASES[(i + 1) % len(CASES)]; pv = CASES[(i - 1) % len(CASES)]
