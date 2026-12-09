@@ -1540,84 +1540,46 @@ PULLS.update({
   "What changed": "",
 })
 
-MON_CSS = """<style>
-.flow{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--u));margin-top:calc(40*var(--u))}
-.flow .ln{background:rgba(255,255,255,.55);padding:calc(22*var(--u)) calc(22*var(--u)) calc(26*var(--u))}
-.flow .ln>p.lbl{margin-bottom:calc(16*var(--u))}
-.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start}
-.flow li{position:relative;padding:0 0 calc(22*var(--u)) 0}
-.flow li:not(:last-child)::after{content:"";position:absolute;left:14px;bottom:calc(5*var(--u));height:calc(13*var(--u));min-height:10px;border-left:1px solid var(--ink)}
-.flow .nd{display:inline-block;background:#fff;border:1px solid var(--line);padding:.45em .75em;font-size:max(14px,calc(9.8*var(--u)));line-height:1.3}
-.flow .nd.k{background:var(--ink);color:#fff;border-color:var(--ink)}
-.flow .br{display:flex;flex-wrap:wrap;gap:6px}
-.cjm{display:grid;grid-template-columns:max(96px,calc(84*var(--u))) repeat(4,minmax(0,1fr));margin-top:calc(40*var(--u));font-size:max(13.5px,calc(9.4*var(--u)));line-height:1.4;border-top:1px solid var(--ink)}
-.cjm>*{padding:.8em .9em .9em 0;border-bottom:1px solid var(--line)}
-.cjm .hd{font-weight:700;font-size:max(14.5px,calc(10.2*var(--u)))}
-.cjm .rl{font-family:var(--mono);font-weight:500;font-size:var(--lbs);text-transform:uppercase;letter-spacing:.04em;color:var(--gray);padding-top:1em}
-.cjm .st{color:var(--soft)}
-.cjmw{overflow-x:auto}.cjmw .cjm{min-width:760px}
-.jobs3{display:grid;gap:calc(10*var(--u));margin-top:calc(30*var(--u))}
-.jobs3 p{background:var(--panel);padding:calc(14*var(--u)) calc(18*var(--u));font-size:max(15px,calc(10.6*var(--u)));line-height:1.45}
-.jobs3 p b{font-weight:400;color:var(--gray)}
-.mb{margin-top:calc(44*var(--u));display:grid;gap:max(26px,calc(34*var(--u)))}
-.mb .r{display:grid;gap:7px}
-.mb .h{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.mb .h span{font-weight:500;font-size:max(15px,calc(10.4*var(--u)))}
-.mb .h em{font-style:normal;font-family:var(--serif);font-size:max(30px,calc(30*var(--u)));line-height:1}
-.mb .tk{position:relative;height:calc(14*var(--u));min-height:12px;background:rgba(0,0,0,.08);border-radius:3px}
-.mb .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--ink);border-radius:3px;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
-.mb .tk s{position:absolute;top:-5px;bottom:-5px;left:var(--b);width:2px;background:#c9472b}
-.mb .n{font-size:max(13px,calc(9.2*var(--u)));color:var(--soft)}
-.mb .n s{display:inline-block;width:10px;height:2px;background:#c9472b;vertical-align:.3em;margin-right:.5em;text-decoration:none}
-.mb.anim .tk i{width:0}.mb.anim.go .tk i{width:var(--w)}
-.chap>div{min-width:0}.flow .br{max-width:100%}.jobs3 p{overflow-wrap:anywhere}@media (max-width:700px){.flow{grid-template-columns:1fr}.mb .h em{font-size:26px}}
-</style>"""
-MB_JS = """<script>(function(){var f=document.querySelector('.mb');if(!f||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;f.classList.add('anim');
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();requestAnimationFrame(function(){f.classList.add('go')})}},{threshold:.3}).observe(f)})();</script>"""
-
-def flowlane(title, items):
-    def li(x):
-        if isinstance(x, list): return '<li><div class="br">%s</div></li>' % "".join('<span class="nd">%s</span>' % esc(t) for t in x)
-        k = x.startswith("!"); x = x.lstrip("!")
-        return '<li><span class="nd%s">%s</span></li>' % (" k" if k else "", esc(x))
-    return '<div class="ln"><p class="lbl gray">%s</p><ol>%s</ol></div>' % (esc(title), "".join(li(x) for x in items))
-
 def _reset():
     _n[0] = 0; return ""
 
 def mon_content():
-    flow = ('<div class="flow">' +
-            flowlane("New free users", ["Use Juro on the Free plan", ["Create more than 10 documents", "Add more members", "Something else"], "!Upgrade the plan", "Choose a plan", "Fill in payment details", "Check the current plan"]) +
-            flowlane("Paid users", ["Need extra features, or don't need them right now", ["Upgrade the plan", "Downgrade the plan", "Cancel the plan"], "Say why, if leaving", "See the new status", "Get an invoice by email"]) +
-            '</div><p class="lbl gray cap">User flows for both groups, redrawn from the research board</p>')
-    cols = ["Trigger points", "Plans page", "Payment", "Current plan"]
-    goal = ["Upgrade the plan", "Choose the plan", "Fill in the payment information", "Check my current plan"]
-    qs = ["What will I get when I improve my plan?", "What is the difference between these plans?", "What can I pay with? How do I get an invoice?", "Which features and limits do I have? How do I upgrade, downgrade or cancel?"]
-    stop = ["Can’t find an upgrade button", "No feature that matters to me", "No card at hand, card declined, expired card, wrong CVC, a currency the card doesn’t support", "Not sure what changed after paying"]
-    cjm = ('<div class="cjmw"><div class="cjm"><span></span>' + "".join('<span class="hd">%s</span>' % esc(c) for c in cols) +
-           '<span class="rl">Goal</span>' + "".join('<span>%s</span>' % esc(x) for x in goal) +
-           '<span class="rl">Questions</span>' + "".join('<span>%s</span>' % esc(x) for x in qs) +
-           '<span class="rl">Stoppers</span>' + "".join('<span class="st">%s</span>' % esc(x) for x in stop) + '</div></div>'
-           '<p class="lbl gray cap">Product CJM for the first stage of self-serve billing</p>')
-    jobs = ('<div class="jobs3">' + "".join('<p><b>%s</b> %s</p>' % (esc(a), esc(b)) for a, b in [
-        ("As a free user,", "I want to upgrade the plan myself to get more documents, more members and integrations."),
-        ("As a free user,", "I want to pay myself, because my company’s rules don’t let me use a service for free."),
-        ("As a paid user,", "I want to downgrade the plan myself when I don’t need the extra features right now.")]) + '</div>')
-    rows = [("Trial to paid", 23, 18.2, "23%", "Benchmark for trials without a card: 18.2%"),
-            ("Teams at the document limit who upgraded", 13, None, "13%", "Free organizations that hit 10 documents"),
-            ("New payments without a demo", 26, None, "26%", "Self-serve share of new paid plans")]
-    mb = ('<div class="mb">' + "".join(
-        '<div class="r"><div class="h"><span>%s</span><em>%s</em></div><div class="tk" style="--w:%.1f%%%s"><i></i>%s</div><p class="n">%s%s</p></div>'
-        % (esc(a), t, v / 30 * 100, (";--b:%.1f%%" % (b / 30 * 100)) if b else "", "<s></s>" if b else "", "<s></s>" if b else "", esc(n))
-        for a, v, b, t, n in rows) + '</div><p class="lbl gray cap">Five months after launch. Benchmarks: First Page Sage, B2B SaaS</p>' + MB_JS)
+    def card(lbl, title, items):
+        return ('<div class="qc"><p class="lbl gray">%s</p><p class="h3">%s</p>%s</div>'
+                % (esc(lbl), esc(title), "".join('<p class="js"><b>%s</b> %s</p>' % (esc(a), esc(b)) for a, b in items)))
+    jobs = ('<div class="cards">' +
+            card("Group 1", "Free users", [("As a free user,", "I want to upgrade the plan myself to get more documents, more members and integrations."),
+                                            ("As a free user,", "I want to pay myself, because my company’s rules don’t let me use a service for free."),
+                                            ("As a free user,", "I want to upgrade myself after support showed me a demo of the paid plan and I got interested.")]) +
+            card("Group 2", "Paid users", [("As a paid user,", "I want to upgrade the plan myself, because I need more features."),
+                                            ("As a paid user,", "I want to downgrade or cancel myself when I don’t need the extra features right now.")]) +
+            '</div>')
+    cjm = kv(("Trigger", "What will I get if I upgrade? The first stopper: not finding an upgrade button at all"),
+             ("Plans", "What is the difference between the plans? Stopper: no feature that matters to me"),
+             ("Payment", "What can I pay with, and how do I get an invoice? Stoppers: no card at hand, a declined card, a wrong CVC"),
+             ("Current plan", "Which features and limits do I have now, and how do I change or cancel the plan?"))
+    # итоги в манере графиков Sweed: подпись над полосой, число моноширинным у конца полосы, серая полоса как ориентир
+    def bar(cls, v, txt):
+        w = v / 26 * 84
+        num = txt.replace("%", ""); dec = len(num.split(".")[1]) if "." in num else 0
+        return ('<div class="abt%s" data-w="%.1f" data-v="%s" data-p="" data-s="%%" data-d="%d"><i style="width:%.1f%%"></i>'
+                '<em style="left:calc(%.1f%% + 10px)">%s</em></div>') % (cls, w, num, dec, w, w, txt)
+    rows = [("Trial to paid", [("", 18.2, "18.2%"), (" b", 23, "23%")]),
+            ("Teams at the document limit who upgraded", [(" b", 13, "13%")]),
+            ("New payments without a demo", [(" b", 26, "26%")])]
+    mb = ('<div class="abbars" id="abbars"><div class="abk lbl gray"><span><i></i>B2B SaaS benchmark</span><span><i class="b"></i>Juro</span></div>' +
+          "".join('<div class="abr"><span class="abl">%s</span>%s</div>' % (esc(l), "".join(bar(c, v, t) for c, v, t in bs)) for l, bs in rows) +
+          '</div>' + AB_BARS_JS)
     return (
-      MON_CSS +
+      AB_CSS +
       study('<p class="state">Self-serve monetization: a pricing page, paywalls and a free trial instead of a sales call</p>' +
             body(ps("Juro had a generous Free plan and three paid plans, Lite, Team and Enterprise. To move to any of them, a team had to book a demo with sales. It took time, and most teams never did it: almost everything they needed was already free.",
                     "I designed the self-serve path end to end: the research, the flows, the pricing page, paywalls on the free limits and a 14-day free trial of Lite. It shipped in two stages.")), "Case study 1") +
       chapter("Paying meant a sales call", body(ps("Before any screens I collected hypotheses from colleagues and turned them into questions. Why do teams stay on Free and never book a demo? Small companies had no budget for a sales process, others wanted to try the paid features before committing, and almost nobody hit a wall that made paying necessary.",
                  "So the task had two halves. Give teams a reason to pay at the moment they need more, and let them pay without talking to anyone."))) +
-      chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.")) + flow + jobs + cjm) +
+      chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.",
+                 "I mapped both groups’ flows and the questions people ask on the way to paying. Every step got its own question, and the answer had to be on the screen.")) + jobs +
+          '<div style="margin-top:calc(56*var(--u))">' + body(ps("The questions behind each step of the path:")) + cjm + '</div>') +
       chapter("A paywall where the need appears", body(ps("The first stage launched the basics: a plans page in Settings, payment, a confirmation and the current plan, with subscription management and invoices handled by Stripe. The triggers sit on the Free limit of 10 documents.",
                  "At document eight a toast says how many are left and offers an upgrade. At ten, a modal explains what happened and leads to the plans. The upgrade takes three screens: plans, card details, done.")) +
           pvid("juro-limit", "Walkthrough: document limit, upgrade to Lite, payment and confirmation") + '<p class="lbl gray cap">From the document limit to a paid plan in three screens</p>') +
@@ -1628,7 +1590,7 @@ def mon_content():
                  "Downgrading is not punished. The modal lists what stops working and says plainly that members and contracts created during the trial stay.")) +
           pvid("juro-trial-end", "Walkthrough: trial expired, choosing a plan and downgrading to Free") + '<p class="lbl gray cap">The end of the trial: choosing a plan and an honest downgrade</p>') +
       chapter("What changed", body(ps("Five months after launch, 13% of teams that hit the document limit moved to a paid plan, and 26% of new paid plans came without a demo.",
-                 "The trial, with no card required, converted 23% of teams to paid, above the 18.2% B2B SaaS benchmark for trials without a card.")) + mb)
+                 "The trial, with no card required, converted 23% of teams to paid. The B2B SaaS benchmark for trials without a card is 18.2%, according to First Page Sage.")) + mb)
     )
 
 def juro_content():

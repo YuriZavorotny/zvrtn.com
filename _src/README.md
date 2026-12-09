@@ -61,3 +61,10 @@ npx remotion render ProfiRepick out/repick.mp4    # v/profi-repick.mp4
 ```
 
 Для обложки нужны public/reel.mp4 и public/reel_last.jpg (фрагмент рекламного ролика с заменённым логотипом, в репо не кладём).
+
+## Монетизация Juro (proto/juromon_src, proto/juromon_remotion)
+
+Экраны Juro 2023 собраны в `juromon_src/app.html?s=<состояние>&l=base|ov|all`. `python3 shot.py ../juromon_remotion/public` снимает базовые экраны, слои оверлеев и hot.json с координатами кнопок.
+Ролики: `cd juromon_remotion && npm i && npx remotion render src/index.ts Limit|Trial|TrialEnd out/X.mp4 --browser-executable=<chrome> --jpeg-quality=95`, затем ffmpeg crf 20 preset slow faststart в v/juro-limit|trial|trial-end.mp4 и постер из первого кадра. Таймлайны в src/Root.tsx.
+
+Правила оформления кейсов: CASE_RULES.md.
