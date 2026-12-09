@@ -1059,7 +1059,8 @@ TICK_CSS = ('<style>.abt .tk{position:absolute;top:-7px;bottom:-7px;width:2px;ma
             '.abt .tk small{position:absolute;top:calc(100% + 4px);left:50%;translate:-50% 0;font-family:var(--mono);font-size:max(11.5px,calc(8.6*var(--u)));color:#c9472b;white-space:nowrap}'
             '.abr.hast{padding-bottom:max(16px,calc(16*var(--u)))}'
             '.abbars.tkb .abt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:84%;background:rgba(0,0,0,.06);border-radius:4px}'
-            '.abk .t{display:inline-block;width:2px;height:1.1em;background:#c9472b;margin-right:.6em;vertical-align:-.2em}</style>')
+            '.abk .t{display:inline-block;position:relative;width:1.6em;height:.55em;border-radius:2px;background:rgba(0,0,0,.12);margin-right:.6em;vertical-align:.05em}'
+            '.abk .t::after{content:"";position:absolute;left:60%;top:-.3em;bottom:-.3em;width:2px;background:#c9472b}.abk span{margin-right:.8em}</style>')
 
 
 JOURNEY_CSS = """<style>
@@ -1085,6 +1086,36 @@ def journey(steps):
         '<li><p class="st">%02d %s</p><p class="q">%s</p><p class="x">%s</p><p class="a"><b>On screen</b>%s</p></li>'
         % (i + 1, esc(st), esc(q), "".join('<span>%s</span>' % esc(x) for x in xs), esc(a)) for i, (st, q, xs, a) in enumerate(steps)) + '</ol>'
 
+
+JURO_FLOW = ('<style>.abflow.jf .fx.ai{stroke:#000}.abflow.jf .v.ai rect{fill:#000}.abflow.jf .abkey b{background:#000}'
+  '.abflow.jf g,.abflow.jf path{transition:opacity .6s ease}.abflow.jf .p1,.abflow.jf .p2,.abflow.jf .p3{opacity:.22}.abflow.jf.s1 .p1,.abflow.jf.s2 .p2,.abflow.jf.s3 .p3{opacity:1}'
+  '.abflow.jf.s0 .p1,.abflow.jf.s0 .p2,.abflow.jf.s0 .p3{opacity:1}.abflow.jf .rest rect{fill:#16b97c}.abflow.jf .rest .nt{fill:#fff}</style>'
+  '<div class="abflow jf s0" id="jflow"><div class="abhd"><p class="lbl gray abcap"><span class="n">01</span><span class="t">A limit triggers the upgrade: a toast at 8 documents, a modal at 10</span></p></div>'
+  '<div class="abst"><svg viewBox="0 28 760 236" role="img" aria-label="Free plan, document limit, plans page, then pay now or start a 14-day trial, both lead to the Lite plan without a sales call.">'
+  '<path class="bs p1" d="M118 150H150"/><path class="fx p1" d="M118 150H150" pathLength="100"/>'
+  '<path class="bs p1" d="M268 150H300"/><path class="fx p1" d="M268 150H300" pathLength="100"/>'
+  '<path class="bs p2 ai" d="M418 150C444 150 444 70 470 70"/><path class="fx p2 ai" d="M418 150C444 150 444 70 470 70" pathLength="100"/>'
+  '<path class="bs p2 ai" d="M418 150H470"/><path class="fx p2 ai" d="M418 150H470" pathLength="100"/>'
+  '<path class="bs p2" d="M418 150C444 150 444 230 470 230"/>'
+  '<path class="bs p3 ai" d="M580 70C603 70 603 150 626 150"/><path class="fx p3 ai" d="M580 70C603 70 603 150 626 150" pathLength="100"/>'
+  '<path class="bs p3 ai" d="M580 150H626"/><path class="fx p3 ai" d="M580 150H626" pathLength="100"/>'
+  '<g class="nodes p1"><g transform="translate(0,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Free plan</text><text class="ns" x="14" y="40">10 DOCUMENTS</text></g>'
+  '<g transform="translate(150,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Limit</text><text class="ns" x="14" y="40">AT 8 AND 10 DOCS</text></g></g>'
+  '<g class="nodes p2"><g transform="translate(300,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Plans</text><text class="ns" x="14" y="40">ONE TABLE</text></g></g>'
+  '<g class="v ai p2" transform="translate(470,52)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">14-day trial</text></g>'
+  '<g class="v ai p2" transform="translate(470,132)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Pay now</text></g>'
+  '<g class="v p2" transform="translate(470,212)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Stay on Free</text></g>'
+  '<text class="ns p2" x="470" y="44">NO CARD</text>'
+  '<g class="rest p3" transform="translate(626,130)"><rect width="134" height="40" rx="20"/><text class="nt" x="18" y="25">Lite plan</text></g>'
+  '<text class="ns p3" x="626" y="122">NO SALES CALL</text>'
+  '</svg></div><p class="lbl gray abkey"><b></b>Self-serve path</p></div>'
+  '<script>(()=>{const W=document.getElementById("jflow");if(!W||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+  'const cap=W.querySelector(".abcap"),cN=cap.querySelector(".n"),cT=cap.querySelector(".t");'
+  'const C=[["01","A limit triggers the upgrade: a toast at 8 documents, a modal at 10"],["02","Plans in one table: pay now or try Lite for 14 days, no card"],["03","Both lead to the Lite plan without a sales call"]];'
+  'const sc=x=>{if(W.scrollWidth>W.clientWidth+4)W.scrollTo({left:x?W.scrollWidth:0,behavior:"smooth"})};'
+  'let i=-1,tm=0;const go=()=>{i=(i+1)%3;sc(i>0);cap.classList.add("abs");W.className="abflow jf s"+(i+1);setTimeout(()=>{cN.textContent=C[i][0];cT.textContent=C[i][1];cap.classList.remove("abs")},450)};'
+  'new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!tm){go();tm=setInterval(go,3600)}}else{clearInterval(tm);tm=0}}),{threshold:.35}).observe(W)})();</script>')
+
 def tick_bars(rows, keys, scale):
     """Результат чёрной полосой, бенчмарк засечкой на ней со значением под засечкой. rows: (подпись, значение, текст, бенчмарк|None, текст бенчмарка)."""
     out = ""
@@ -1099,7 +1130,7 @@ def tick_bars(rows, keys, scale):
             '<div class="abk lbl gray" style="margin:max(20px,calc(24*var(--u))) 0 0"><span><i class="b"></i>%s</span><span><b class="t"></b>%s</span></div>' % keys
             + AB_BARS_JS.replace('o.disconnect();', 'o.disconnect();W.classList.add("on");'))
 
-AB_CSS = ('<style>'+'.abflow{box-sizing:border-box;width:100%;max-width:calc(100vw - 2*var(--m));min-width:0;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;margin-top:calc(40*var(--u));background:rgba(255,255,255,.45);padding:calc(30*var(--u)) calc(32*var(--u)) calc(34*var(--u));overflow-x:auto}.abhd{margin-bottom:calc(18*var(--u))}.abhd .lbl{margin:0}.abflow .abkey{margin:calc(20*var(--u)) 0 0}.abcap .n{color:#000;margin-right:.9em}.abcap .t{display:inline-block;transition:opacity .5s,translate .5s}.abcap.abs .t{opacity:0;translate:0 4px}.abkey b{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#a682ff;margin-right:.6em;vertical-align:-.05em}.abst{transition:opacity .9s ease}.abflow.abfo .abst{opacity:0}.abflow svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}.abflow .bs{fill:none;stroke:rgba(0,0,0,.16);stroke-width:1.2}.abflow .fx{fill:none;stroke:rgba(0,0,0,.55);stroke-width:2;stroke-linecap:round;stroke-dasharray:18 82;animation:abfx 3.4s linear infinite;transition:opacity .9s}.abflow .fx.ai{stroke:#a682ff}@keyframes abfx{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.abflow .nodes rect,.abflow .v rect{fill:#fff}.abflow .v.ai rect{fill:#a682ff}.abflow .v.ai .nt{fill:#fff}.abflow .nt{font-family:var(--grot);font-weight:500;font-size:14px;fill:#000}.abflow .ns{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;fill:#86857f}.abflow .pc{font-family:var(--grot);font-weight:500;font-size:12px;fill:#000}.abflow .tk{fill:rgba(0,0,0,.07)}.abflow .bars rect[class^=fl]{fill:rgba(0,0,0,.55)}.abflow .bars .fl.ai{fill:#a682ff}.abflow .v,.abflow .b,.abflow .bs,.abflow .bars,.abflow .win,.abflow .rest{transition:opacity .9s ease}.abflow .v rect{transition:stroke-width .6s}.abflow .win,.abflow .rest,.abflow .rl{opacity:0}.abflow .rest rect{fill:#000}.abflow .rest .nt{fill:#fff}.abflow.abw .v1 rect{stroke:#000;stroke-width:2}.abflow.abw .win{opacity:1}.abflow.abw .v0,.abflow.abw .v2,.abflow.abw .b0,.abflow.abw .b2,.abflow.abw .bs.ln0,.abflow.abw .bs.ln2{opacity:.22}.abflow.abw .fx.ln0,.abflow.abw .fx.ln2{opacity:0}.abflow.abroll .bars{opacity:0}.abflow.abroll .rest,.abflow.abroll .rl{opacity:1}.abflow.abroll .fx.ln1{stroke:#a682ff}@media (prefers-reduced-motion:reduce){.abflow .fx{animation:none;opacity:0}}'+
+AB_CSS = ('<style>'+'.abflow{box-sizing:border-box;width:100%;max-width:calc(100vw - 2*var(--m));min-width:0;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;margin-top:calc(40*var(--u));background:rgba(255,255,255,.45);padding:calc(30*var(--u)) calc(32*var(--u)) calc(34*var(--u));overflow-x:auto}.abhd{margin-bottom:calc(18*var(--u))}.abflow .abhd,.abflow .abkey{position:sticky;left:0;max-width:calc(100vw - 2*var(--m) - 64*var(--u))}.abhd .lbl{margin:0}.abflow .abkey{margin:calc(20*var(--u)) 0 0}.abcap .n{color:#000;margin-right:.9em}.abcap .t{display:inline-block;transition:opacity .5s,translate .5s}.abcap.abs .t{opacity:0;translate:0 4px}.abkey b{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#a682ff;margin-right:.6em;vertical-align:-.05em}.abst{transition:opacity .9s ease}.abflow.abfo .abst{opacity:0}.abflow svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}.abflow .bs{fill:none;stroke:rgba(0,0,0,.16);stroke-width:1.2}.abflow .fx{fill:none;stroke:rgba(0,0,0,.55);stroke-width:2;stroke-linecap:round;stroke-dasharray:18 82;animation:abfx 3.4s linear infinite;transition:opacity .9s}.abflow .fx.ai{stroke:#a682ff}@keyframes abfx{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.abflow .nodes rect,.abflow .v rect{fill:#fff}.abflow .v.ai rect{fill:#a682ff}.abflow .v.ai .nt{fill:#fff}.abflow .nt{font-family:var(--grot);font-weight:500;font-size:14px;fill:#000}.abflow .ns{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;fill:#86857f}.abflow .pc{font-family:var(--grot);font-weight:500;font-size:12px;fill:#000}.abflow .tk{fill:rgba(0,0,0,.07)}.abflow .bars rect[class^=fl]{fill:rgba(0,0,0,.55)}.abflow .bars .fl.ai{fill:#a682ff}.abflow .v,.abflow .b,.abflow .bs,.abflow .bars,.abflow .win,.abflow .rest{transition:opacity .9s ease}.abflow .v rect{transition:stroke-width .6s}.abflow .win,.abflow .rest,.abflow .rl{opacity:0}.abflow .rest rect{fill:#000}.abflow .rest .nt{fill:#fff}.abflow.abw .v1 rect{stroke:#000;stroke-width:2}.abflow.abw .win{opacity:1}.abflow.abw .v0,.abflow.abw .v2,.abflow.abw .b0,.abflow.abw .b2,.abflow.abw .bs.ln0,.abflow.abw .bs.ln2{opacity:.22}.abflow.abw .fx.ln0,.abflow.abw .fx.ln2{opacity:0}.abflow.abroll .bars{opacity:0}.abflow.abroll .rest,.abflow.abroll .rl{opacity:1}.abflow.abroll .fx.ln1{stroke:#a682ff}@media (prefers-reduced-motion:reduce){.abflow .fx{animation:none;opacity:0}}'+
   '.abbars{margin-top:calc(40*var(--u));display:grid;gap:max(34px,calc(46*var(--u)))}.abr{display:grid;gap:5px}.abr .abl{margin-bottom:6px}.abk{margin-bottom:-6px}.abt{position:relative;height:calc(20*var(--u));min-height:20px;display:flex;align-items:center}'
   '.abt i{position:absolute;left:0;top:0;bottom:0;background:rgba(0,0,0,.13);border-radius:4px}.abt.b i{background:#000}.abl{font-family:var(--grot);font-weight:450;font-size:max(15px,calc(10.2*var(--u)));line-height:1.3}'
   '.abt em{position:absolute;top:50%;translate:0 -50%;font-style:normal;font-family:var(--mono);font-size:max(13px,calc(10*var(--u)));color:#000;white-space:nowrap}'
@@ -1632,11 +1663,8 @@ def mon_content():
       chapter("Paying meant a sales call", body(ps("Before any screens I collected hypotheses from colleagues and turned them into questions. Why do teams stay on Free and never book a demo? Small companies had no budget for a sales process, others wanted to try the paid features before committing, and almost nobody hit a wall that made paying necessary.",
                  "So the task had two halves. Give teams a reason to pay at the moment they need more, and let them pay without talking to anyone."))) +
       chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.",
-                 "I mapped both groups’ flows and the questions people ask on the way to paying. Every step got its question, its stoppers and an answer that had to be on the screen.")) + jobs +
-          journey([("Trigger", "What do I get if I upgrade?", ["No visible upgrade button"], "A toast at 8 of 10 documents, a modal at 10"),
-                   ("Plans", "How do the plans differ?", ["No feature that matters to me"], "One table: price, limits and what each plan adds"),
-                   ("Payment", "What can I pay with, and where is the invoice?", ["No card at hand", "Declined card, wrong CVC"], "Card details, invoice email and the total side by side"),
-                   ("Current plan", "What do I have now, and how do I change it?", [], "A banner with the plan, the next charge and Manage subscription")])) +
+                 "I mapped both groups’ flows and the questions people ask on the way to paying: what do I get, how do the plans differ, what can I pay with. Each step had to answer its question on the screen, and the payment step had to survive a declined card or a wrong CVC.")) + jobs +
+          JURO_FLOW) +
       chapter("A paywall where the need appears", body(ps("The first stage launched the basics: a plans page in Settings, payment, a confirmation and the current plan, with subscription management and invoices handled by Stripe. The triggers sit on the Free limit of 10 documents.",
                  "At document eight a toast says how many are left and offers an upgrade. At ten, a modal explains what happened and leads to the plans. The upgrade takes three screens: plans, card details, done.")) +
           pvid("juro-limit", "Walkthrough: document limit, upgrade to Lite, payment and confirmation") + '<p class="lbl gray cap">From the document limit to a paid plan in three screens</p>') +
