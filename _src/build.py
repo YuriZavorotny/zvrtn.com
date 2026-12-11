@@ -1340,7 +1340,7 @@ def content(slug):
 
 # ------------------------------------------------------------------ Профи: AI-подбор репетиторов
 PERSONAS = [
- {"name": "Oksana", "seg": "Parent, 47", "ctx": "Looking for a maths tutor for her daughter before the final exams",
+ {"name": "Oksana", "seg": "Parent, 42", "img": "syn-oksana", "vid": "syn-oksana", "ctx": "Looking for a maths tutor for her daughter before the final exams",
   "bio": "Mother of a final-year student. Wants a real teacher, skips anyone over 5,000 ₽ an hour.",
   "traits": [["Trusts", "Education, reviews, a friend’s advice"], ["Puts off", "Template offers, prices over 5,000"], ["Decides", "Her daughter has the last word"]],
   "modes": {
@@ -1364,7 +1364,7 @@ PERSONAS = [
     ("Idea: AI picks three tutors and explains why each fits. Would you write to one?",
      "If it says something real, education, reviews, how they are with kids, then yes. If it says “a perfect fit for you”, I scroll past."),
    ]}},
- {"name": "Roman", "seg": "Student, 17", "ctx": "Preparing for computer science and physics exams on his own, on his phone",
+ {"name": "Roman", "seg": "Student, 17", "img": "syn-roman", "vid": "syn-roman", "ctx": "Preparing for computer science and physics exams on his own, on his phone",
   "bio": "Final year of school, stuck below 80 on mock exams. Picks a tutor on his phone in fifteen minutes.",
   "traits": [["Trusts", "Proven exam results, a 4.8 to 4.9 rating"], ["Puts off", "Auto-replies, reviews without results"], ["Decides", "Alone, in about fifteen minutes"]],
   "modes": {
@@ -1419,19 +1419,26 @@ SR_CSS = """<style>
 .syn .md button:hover{color:var(--kt)}
 .syn .md button.on{background:var(--k2);color:var(--kt)}
 .syn{display:flex;flex-direction:column;height:min(80vh,calc(460*var(--u)))}
-.syn .bd{display:grid;grid-template-columns:calc(220*var(--u)) minmax(0,1fr);flex:1;min-height:0}
-.syn .pp{display:flex;flex-direction:column;gap:4px;padding:12px;border-right:1px solid var(--kl)}
-.syn .pp button{display:flex;align-items:flex-start;gap:12px;width:100%%;text-align:left;padding:14px;border-radius:12px;color:var(--kt)}
-.syn .pp button:hover{background:rgba(255,255,255,.03)}
-.syn .pp button.on{background:var(--k2)}
-.syn .av{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%%;display:flex;align-items:center;justify-content:center;color:var(--k0);font-weight:600;font-size:14px}
-.syn .pp .nl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.syn .pp .nl span{color:#c9cbd2;font-size:.84em;font-weight:500}
-.syn .pp .bio{display:block;font-style:normal;color:#7c7f89;font-size:.84em;line-height:1.5;margin-top:5px;text-wrap:pretty}
-
-.syn .pp button>div{flex:1;min-width:0}
-.syn .mbio{display:none}
-.syn .pp b{display:block;font-weight:600;line-height:1.3}.syn .pp span{display:block;color:var(--kg);font-size:.87em;line-height:1.3}
+.syn .bd{display:grid;grid-template-columns:calc(240*var(--u)) minmax(0,1fr);flex:1;min-height:0}
+.syn .pp{display:flex;flex-direction:column;gap:10px;padding:12px;border-right:1px solid var(--kl);min-height:0}
+.syn .pv{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:#000}
+.syn .pv img,.syn .pv video{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:50%% 24%%;opacity:0;transition:opacity .6s}
+.syn .pv .on{opacity:1}
+.syn .pv img.on{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.07) translateY(-1.2%%)}}
+.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:64px 16px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.82));pointer-events:none}
+.syn .pnm .nl{display:flex;align-items:baseline;gap:8px}
+.syn .pnm b{font-weight:600;font-size:1.18em;letter-spacing:-.01em}
+.syn .pnm span{color:#c9cbd2;font-size:.84em}
+.syn .pnm em{display:block;font-style:normal;color:#b9bbc3;font-size:.82em;line-height:1.45;margin-top:4px;text-wrap:pretty}
+.syn .pnm i{display:inline-block;width:7px;height:7px;border-radius:50%%;background:#3ccf75;margin-right:6px;vertical-align:.08em;box-shadow:0 0 0 3px rgba(60,207,117,.18)}
+.syn .sw{display:flex;gap:6px;flex:none}
+.syn .sw button{flex:1;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;color:var(--kg);font-size:.9em;font-weight:500;border:1px solid var(--kl)}
+.syn .sw button:hover{color:var(--kt)}
+.syn .sw button.on{background:var(--k2);color:var(--kt);border-color:transparent}
+.syn .sw img{width:28px;height:28px;border-radius:50%%;flex:none;object-fit:cover}
+.syn .sw button.on img{box-shadow:0 0 0 2px var(--ac)}
+.syn .sw b{font-weight:500}.syn .sw small{display:none}
 .syn .cv{display:flex;flex-direction:column;min-width:0;min-height:0}
 .syn .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:18px 24px 14px;min-height:0;overflow:auto}
 .syn .log{gap:14px}
@@ -1473,13 +1480,18 @@ SR_CSS = """<style>
 .syn .t small .src{font-style:normal;font-weight:500;color:var(--kg);margin-left:.7em;padding:.1em .45em;border:1px solid var(--kl);border-radius:5px;font-size:.92em}
 .syn .t.nt small{color:var(--kg)}.syn .t.nt p{color:var(--kg);font-size:.92em;background:transparent;border:1px dashed var(--kl)}
 .syn button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.syn .pp .ib{display:none}
 @media (prefers-reduced-motion:reduce){.syn .dots i,.syn .t.in{animation:none}}
 @media (max-width:700px){
  .pipe{grid-template-columns:1fr}
  .syn .tb{flex-wrap:wrap;padding:12px}.syn .md{margin-left:0;width:100%%}.syn .md button{flex:1;padding:.5em .2em;font-size:.84em}
- .syn{height:min(82svh,700px)}.syn .sg button{font-size:14px;padding:8px 12px}.syn .ask input{font-size:16px}.syn .bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.syn .pp .bio,.syn .pp .nl span{display:none}.syn .pp button{align-items:center;padding:6px 12px 6px 6px;gap:8px;width:auto;border-radius:999px;font-size:14px}.syn .pp .av{width:26px;height:26px;font-size:12px}.syn .pp{gap:6px;align-items:center}.syn .pp .ib{display:flex;margin-left:auto;width:32px;height:32px;padding:0;align-items:center;justify-content:center;border-radius:50%;color:var(--kg)}.syn .pp .ib,.syn .pp .ib:hover,.syn.sb .pp .ib{background:none}.syn.sb .pp .ib{color:var(--kt)}.syn .pp .ib svg{transition:transform .2s}.syn.sb .pp .ib svg{transform:rotate(180deg)}.syn.sb .pp{border-bottom-color:transparent}.syn .mbio{display:none;padding:0 16px 12px;color:var(--kg);font-size:13px;line-height:1.45;border-bottom:1px solid var(--kl)}.syn.sb .mbio{display:block}.syn .pp{flex-direction:row;border-right:0;border-bottom:1px solid var(--kl);padding:8px}
- .syn .log{padding:18px 16px;max-height:none}.syn .phd{padding:16px}.syn .pp .hd span,.syn .pp button span{display:none}.syn .sg{padding:10px 16px 14px}.syn .ask{margin:0 16px 16px}.syn .log{min-height:0}.syn .sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}.syn .sg::-webkit-scrollbar{display:none}.syn .sg button{flex:none;white-space:nowrap}
+ .syn{height:min(86svh,760px)}.syn .sg button{font-size:14px;padding:8px 12px}.syn .ask input{font-size:16px}
+ .syn .bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:8px}
+ .syn .pv{display:none}
+ .syn .sw button{font-size:15px;border-radius:14px;padding:6px 12px 6px 6px;gap:10px;text-align:left}.syn .sw img{width:44px;height:52px;border-radius:10px}.syn .sw button.on img{box-shadow:none}.syn .sw button.on{box-shadow:inset 0 0 0 1px var(--ac)}
+ .syn .sw span{display:flex;flex-direction:column;line-height:1.25}.syn .sw small{display:block;color:var(--kg);font-size:13px}
+ .syn .log{padding:18px 16px;max-height:none;min-height:0}.syn .phd{padding:16px}.syn .sg{padding:10px 16px 14px}.syn .ask{margin:0 16px 16px}
+ .syn .log{min-height:0}.syn .sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}.syn .sg::-webkit-scrollbar{display:none}.syn .sg button{flex:none;white-space:nowrap}
 }
 /* stages */
 .chb{margin-top:calc(56*var(--u))}
@@ -1527,8 +1539,8 @@ r=document.getElementById('syn'),pp=r.querySelector('.pp'),cv=r.querySelector('.
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function turn(k,who,txt,anim,src){var d=el('div','t '+k+(anim?' in':''));var sm=el('small',null,who);if(src){sm.appendChild(el('em','src','From the interview'))}d.appendChild(sm);d.appendChild(el('p',null,txt));return d}
 function show(){var p=P[cur];r.dataset.p=cur;
-[].forEach.call(pp.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});
-cv.innerHTML='';var mb=el('p','mbio',p.name+', '+p.seg.toLowerCase()+'. '+p.bio);cv.appendChild(mb);var log=el('div','log');log.setAttribute('aria-live','polite');cv.appendChild(log);var sg=el('div','sg');cv.appendChild(sg);
+[].forEach.call(sw.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});[].forEach.call(pv.querySelectorAll('img,video'),function(m){var o=m===P[cur]._m;m.classList.toggle('on',o);if(m.tagName=='VIDEO'){if(o&&!RM)m.play().catch(function(){});else m.pause()}});pn.innerHTML='';var nl=el('div','nl');var nb=el('b');nb.appendChild(el('i'));nb.appendChild(document.createTextNode(p.name));nl.appendChild(nb);nl.appendChild(el('span',null,p.seg));pn.appendChild(nl);pn.appendChild(el('em',null,p.bio));
+cv.innerHTML='';var log=el('div','log');log.setAttribute('aria-live','polite');cv.appendChild(log);var sg=el('div','sg');cv.appendChild(sg);
 var fm=el('form','ask');var inp=el('input');inp.type='text';inp.placeholder='Ask '+p.name+' a question';inp.setAttribute('aria-label','Ask '+p.name+' a question');var sb=el('button',null,'Send');sb.type='submit';fm.appendChild(inp);fm.appendChild(sb);cv.appendChild(fm);
 function reply(q,a,note,src){log.innerHTML='';log.appendChild(turn('q','You',q,1));var d=turn('a'+(note?' nt':''),note?'Demo':p.name,'',1,src);d.lastChild.className='dots';d.lastChild.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;
  setTimeout(function(){d.lastChild.className='';d.lastChild.textContent=a;log.scrollTop=log.scrollHeight},RM?0:1100)}
@@ -1539,8 +1551,11 @@ fm.onsubmit=function(ev){ev.preventDefault();var q=inp.value.trim();if(!q)return
 [].concat(p.modes.hypothesis,p.modes.interview,p.modes.prototype).forEach(function(qa,n){
  if(n==0){log.appendChild(turn('q','You',qa[0]));log.appendChild(turn('a',p.name,qa[1],0,qa[2]));return}
  var b=el('button',null,qa[0]);b.type='button';b.onclick=function(){b.remove();reply(qa[0],qa[1],0,qa[2])};sg.appendChild(b)});}
-P.forEach(function(p,i){var b=el('button');b.type='button';var a=el('i','av',p.name[0]);a.style.background=COL[i];b.appendChild(a);var w=el('div');var nl=el('div','nl');nl.appendChild(el('b',null,p.name));nl.appendChild(el('span',null,p.seg));w.appendChild(nl);w.appendChild(el('em','bio',p.bio));b.appendChild(w);b.onclick=function(){cur=i;show()};pp.appendChild(b)});
-var ib=el('button','ib');ib.type='button';ib.setAttribute('aria-label','Show persona details');ib.setAttribute('aria-expanded','false');ib.innerHTML='<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9.5l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>';ib.onclick=function(){var o=r.classList.toggle('sb');ib.setAttribute('aria-expanded',o)};pp.appendChild(ib);
+var pv=el('div','pv'),pn=el('div','pnm'),sw=el('div','sw');pp.appendChild(pv);pp.appendChild(sw);
+P.forEach(function(p,i){var im=el('img');im.src='img/'+p.img+'.jpg';im.alt='Portrait of '+p.name+', synthetic respondent';im.decoding='async';pv.appendChild(im);p._m=im;
+ if(p.vid){var v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster='img/'+p.img+'.jpg';v.src='v/'+p.vid+'.mp4';v.setAttribute('aria-hidden','true');pv.appendChild(v);p._m=v}
+ var b=el('button');b.type='button';var a=el('img');a.src='img/'+p.img+'-av.jpg';a.alt='';b.appendChild(a);var tx=el('span');tx.appendChild(el('b',null,p.name));tx.appendChild(el('small',null,p.seg));b.appendChild(tx);b.onclick=function(){cur=i;show()};sw.appendChild(b)});
+pv.appendChild(pn);
 show()})();</script>"""
 
 CH_JS = """<script>(function(){var f=document.querySelector('figure.ch');if(!f)return;
