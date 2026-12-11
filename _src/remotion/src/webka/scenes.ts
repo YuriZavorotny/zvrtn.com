@@ -92,30 +92,33 @@ return function render(t){
 
 export function sPersonal(R){
 // Viewer (left) asks for a personal broadcast, host (right) accepts; both enter one-on-one
-const V=R[0];stream(V,'av0.jpg');
-const H=R[1];stream(H,'av5.jpg');
+const V=R[0];stream(V,'avv.jpg');
+const H=R[1];stream(H,'avh.jpg');
 const vb=V.querySelector('.msgs'),hb=H.querySelector('.msgs');
 const vpill=$(`<div class="pill">Personal broadcast</div>`);V.appendChild(vpill);
 const vdim=$(`<div class="abs" style="inset:0;background:rgba(0,0,0,.4)"></div>`);V.appendChild(vdim);
-const s1=$(`<div class="sheet"><div class="hdl"></div><div class="avs"><img src="${A}av0.jpg"><img src="${A}av5.jpg"></div><h4>Personal broadcast</h4>
+const s1=$(`<div class="sheet"><div class="hdl"></div><div class="avs"><img src="${A}avv.jpg"><img src="${A}avh.jpg"></div><h4>Personal broadcast</h4>
 <p>Talk to the host one on one.<br>All of their attention is on you.</p><div class="price">Price <b>100</b><span class="coin">C</span><b style="font-weight:500;font-size:15px;color:#1c1c1e">/ min</b></div>
 <div class="bt green">Invite</div></div>`);V.appendChild(s1);
-const s2=$(`<div class="sheet"><div class="hdl"></div><div class="avs"><img src="${A}av0.jpg"><img src="${A}av5.jpg"></div><h4>Invitation sent</h4>
+const s2=$(`<div class="sheet"><div class="hdl"></div><div class="avs"><img src="${A}avv.jpg"><img src="${A}avh.jpg"></div><h4>Invitation sent</h4>
 <p>Waiting for the host to accept</p><div class="price">Price <b>100</b><span class="coin">C</span><b style="font-weight:500;font-size:15px;color:#1c1c1e">/ min</b></div>
 <div class="bt grey">Cancel invitation</div></div>`);V.appendChild(s2);
 const vban=$(`<div class="toast" style="bottom:36px"><div style="font:600 17px Inter">Personal broadcast started</div>
-<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font:500 15px Inter"><img src="${A}av5.jpg" style="width:28px;height:28px;border-radius:50%">Alex Morozov</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font:500 15px Inter"><img src="${A}avh.jpg" style="width:28px;height:28px;border-radius:50%">Alex Morozov</div>
 <div style="font:400 13px Inter;color:#8e8e93;margin-top:4px">accepted your invitation</div></div>`);V.appendChild(vban);
 const vchip=$(`<div class="chip"><span class="dot"></span><span class="tm">00:00</span></div>`);V.appendChild(vchip);
 const vbal=$(`<div class="chip" style="left:auto;right:56px"><span class="coin">C</span><span class="bl">1 400</span></div>`);V.appendChild(vbal);
-const vme=$(`<div class="cam" style="left:16px;top:420px;width:104px;height:140px;background-image:url(${A}face0.jpg)"></div>`);V.appendChild(vme);
+const vme=$(`<div class="cam" style="left:16px;top:420px;width:104px;height:140px;background-image:url(${A}viewerself.jpg)"></div>`);V.appendChild(vme);
 // host side
 const hcard=$(`<div class="card" style="bottom:34px"><div style="font:400 15px Inter">Request for a personal broadcast</div>
-<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><img src="${A}av0.jpg" style="width:36px;height:36px;border-radius:50%"><div style="flex:1;font:500 15px/18px Inter">Maria Viktuk<br><span style="font-weight:400;color:#8e8e93">@Marivy</span></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><img src="${A}avv.jpg" style="width:36px;height:36px;border-radius:50%"><div style="flex:1;font:500 15px/18px Inter">Maria Viktuk<br><span style="font-weight:400;color:#8e8e93">@Marivy</span></div>
 <div class="bt green acc" style="margin:0;height:38px;width:96px;font-size:15px;border-radius:10px">Accept</div></div></div>`);H.appendChild(hcard);
 const hchip=$(`<div class="chip"><span class="dot"></span><span class="tm">00:00</span></div>`);H.appendChild(hchip);
 const hearn=$(`<div class="chip" style="left:auto;right:56px">+<span class="er">0</span><span class="coin">C</span></div>`);H.appendChild(hearn);
-const hv=$(`<div class="cam" style="right:16px;top:100px;width:120px;height:160px;background-image:url(${A}face0.jpg)"></div>`);H.appendChild(hv);
+const hv=$(`<div class="cam" style="right:16px;top:100px;width:120px;height:160px;background-image:url(${A}hostself.jpg)"></div>`);H.appendChild(hv);
+const hlive=$(`<div class="chip"><span class="dot"></span>LIVE<span style="opacity:.7;font-weight:500">312 viewers</span></div>`);H.appendChild(hlive);
+H.querySelector('.ctr .pp').style.display='none';
+const hend=$(`<div class="abs" style="left:50%;bottom:104px;margin-left:-60px;width:120px;height:44px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font:600 15px Inter">End</div>`);H.appendChild(hend);
 const TV=touch(V),TH=touch(H);
 const MV=[0.3,1.2],MH=[0.3,1.2];
 const ST=8.2;
@@ -134,7 +137,7 @@ return function render(t){
   // session
   const k=E(t,ST,ST+.4);
   const ban=E(t,ST+.1,ST+.45)*(1-E(t,ST+2.6,ST+2.9));vban.style.opacity=ban;vban.style.transform=`translateY(${(1-ban)*30}px)`;
-  [vchip,vbal,hchip,hearn].forEach(e=>e.style.opacity=k);
+  [vchip,vbal,hchip,hearn].forEach(e=>e.style.opacity=k);hlive.style.opacity=1-k;
   vchip.querySelector('.tm').textContent=clock(t);hchip.querySelector('.tm').textContent=clock(t);
   vbal.querySelector('.bl').textContent=on?'1 300':'1 400';hearn.querySelector('.er').textContent=on?'100':'0';
   vme.style.opacity=E(t,ST+.2,ST+.6);hv.style.opacity=E(t,ST+.2,ST+.6);hv.style.transform=`scale(${.85+.15*E(t,ST+.2,ST+.6)})`;
