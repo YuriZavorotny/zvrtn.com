@@ -1590,7 +1590,7 @@ def kv(*rows):
     return '<dl class="kv">%s</dl>' % "".join('<dt>%s</dt><dd%s>%s</dd>' % (esc(k), ' class="ai"' if k == "AI" else "", esc(v)) for k, v in rows)
 
 PULLS.update({
-  "How we listened": "Nine interviews became two people the whole team could talk to any day.",
+  "How we listened": "In-depth interviews became two people the whole team could talk to any day.",
   "Synthetic respondents": "Weak hypotheses died in a chat window, not in a two-week A/B test.",
   "One hypothesis, two voices": "",
   "The order wizard: criteria before the pick": "Every answer visibly narrows the field, and the price step sells experience, not a number.",
@@ -1622,7 +1622,7 @@ def profi_content():
            '<p class="lbl gray cap">Try it: type a question. Replies marked “From the interview” are real quotes, translated; the rest paraphrase the personas’ prompts. The real tool runs live on Claude.</p>'
            + SR_JS.replace("__P__", json.dumps(PERSONAS, ensure_ascii=False)))
     pipe = ('<ol class="pipe" aria-label="How a synthetic respondent is built">'
-            '<li><em>Research</em><b>Interviews</b><span>9 in-depth interviews</span></li>'
+            '<li><em>Research</em><b>Interviews</b><span>In-depth interviews</span></li>'
             '<li class="ai"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/></svg>AI persona</em><b>Persona prompt</b><span>Quotes, habits and deal-breakers turned into a system prompt</span></li>'
             '<li class="ai"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/></svg>AI session</em><b>Session mode</b><span>Interview, prototype test or hypothesis check</span></li>'
             '<li class="ai"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/></svg>LLM</em><b>Claude</b><span>Answers in the persona’s voice and pushes back</span></li>'
@@ -1652,7 +1652,7 @@ def profi_content():
             body(ps("A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. The gap between interest in a specialist and the first message was the biggest drop in the funnel.",
                     "The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.")), "Case study 2") +
       SR_CSS +
-      chapter("Synthetic respondents", body(ps("Before the first iteration we ran 9 in-depth interviews with parents and students who had looked for a tutor on Profi, and turned two of them into synthetic respondents: AI personas on Claude, each with a system prompt built from interview quotes, habits and contradictions.",
+      chapter("Synthetic respondents", body(ps("Before the first iteration we ran in-depth interviews with parents and students who had looked for a tutor on Profi, and turned two of them into synthetic respondents: AI personas on Claude, each with a system prompt built from interview quotes, habits and contradictions.",
                  "There were always more hypotheses than A/B slots. The personas let us cut weak ideas in a chat window before they took a test, in three modes: interview, prototype test and hypothesis check. I later packaged the approach as a reusable Claude skill.")) + pipe + syn) +
       chapter("The order wizard: criteria before the pick", body(ps("A good pick needs the client’s criteria, and most people don’t write them down in a request. So the order turned into a short quiz: who is studying, the grade, the tutor’s age and gender, how many lessons, when to start, the budget, and anything else the tutor should know. One question per screen, a progress bar on top.",
                  "Two details carried the quiz. The All pros counter in the tab drops with every answer, from 1,256 to 678, so each step shows its effect. And the budget step names what each price buys, from tutors starting out to masters of their craft, so the client chooses a level of experience, not just a number. Then a short loader says what is happening, and the client lands on the top three with a way to change the criteria. These answers are what the LLM reads in iterations III and IV.")) + quad(["Wizard step one: who is studying, with the All pros counter at 1,256", "Budget step: each price range named by tutor experience, counter at 689", "Loader: showed your task to pros, collected offers, picking the best", "Top three for the task with a link to change search criteria"])) +
