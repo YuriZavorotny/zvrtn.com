@@ -31,7 +31,7 @@ CASES = [
       product="Internal feedback processing system", link=("feedbackportal.microsoft.com", "https://feedbackportal.microsoft.com/feedback/"),
       metric=["Feedback processing 2.7x", "Requests analyzed per day +170%", "~200 feedback items a day"]),
  dict(slug="real-time-tech", title="Real Time Tech", role="Senior Product Designer", period="Oct 2017 – Oct 2019", video="v/webka.mp4",
-      product="Webka, live-streaming platform", link=("webka.com", "https://webka.com/air/3CZW98Zhk4"),
+      product="Webka, live streaming with paid one-on-one sessions", link=("webka.com", "https://webka.com/air/3CZW98Zhk4"),
       stores=[("Google Play", "https://play.google.com/store/apps/details?id=com.webka.app"), ("App Store", "https://apps.apple.com/ru/app/webka-com/id1534358718?l=en-GB")]),
  dict(slug="it-test", title="IT Test", role="Lead UX/UI Designer", period="Dec 2015 – Oct 2017", video="v/streamdesk.mp4",
       product="StreamDesk crypto exchange and Freezio skating app", link=("ittest-team.ru", "https://en.ittest-team.ru/")),
@@ -1129,13 +1129,14 @@ def tick_bars(rows, keys, scale):
     for r in rows:
         lab, v, vt, b, bt = r[:5]; sc = r[5] if len(r) > 5 else scale   # свой масштаб строки, если величины разной природы
         w = v / sc * 84
+        L = (b / sc * 84 + 1) if (b is not None and 0 < b / sc * 84 - w < 8) else w   # засечка сразу за полосой: подпись за засечкой
         num = vt.replace("%", ""); dec = len(num.split(".")[1]) if "." in num else 0
         tk = ('<span class="tk" style="left:%.1f%%"><small>%s</small></span>' % (b / sc * 84, bt)) if b is not None else ""
-        out += ('<div class="abr%s"><span class="abl">%s</span><div class="abt b" data-w="%.1f" data-v="%s" data-p="" data-s="%%" data-d="%d"><i style="width:%.1f%%"></i>'
-                '<em style="left:calc(%.1f%% + 10px)">%s</em>%s</div></div>') % (" hast" if tk else "", esc(lab), w, num, dec, w, w, vt, tk)
+        out += ('<div class="abr%s"><span class="abl">%s</span><div class="abt b" data-w="%.1f"%s data-v="%s" data-p="" data-s="%%" data-d="%d"><i style="width:%.1f%%"></i>'
+                '<em style="left:calc(%.1f%% + 10px)">%s</em>%s</div></div>') % (" hast" if tk else "", esc(lab), w, (' data-l="%.1f"' % L) if L != w else "", num, dec, w, L, vt, tk)
     return (TICK_CSS + '<div class="abbars tkb" id="abbars">' + out + '</div>'
             '<div class="abk lbl gray" style="margin:max(20px,calc(24*var(--u))) 0 0"><span><i class="b"></i>%s</span><span><b class="t"></b>%s</span></div>' % keys
-            + AB_BARS_JS.replace('o.disconnect();', 'o.disconnect();W.classList.add("on");'))
+            + (AB_BARS_JS if 'data-l=' not in out else AB_BARS_JS.replace('w:+e.dataset.w,', 'w:+e.dataset.w,l:+(e.dataset.l||0),').replace('t.m.style.left="calc("+w+"% + 10px)"', 't.m.style.left="calc("+Math.max(w,t.l*k)+"% + 10px)"')).replace('o.disconnect();', 'o.disconnect();W.classList.add("on");'))
 
 AB_CSS = ('<style>'+'.abflow{box-sizing:border-box;width:100%;max-width:calc(100vw - 2*var(--m));min-width:0;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;margin-top:calc(40*var(--u));background:rgba(255,255,255,.45);padding:calc(30*var(--u)) calc(32*var(--u)) calc(34*var(--u));overflow-x:auto}.abhd{margin-bottom:calc(18*var(--u))}.abflow .abhd,.abflow .abkey{position:sticky;left:0;max-width:calc(100vw - 2*var(--m) - 64*var(--u))}.abhd .lbl{margin:0}.abflow .abkey{margin:calc(20*var(--u)) 0 0}.abcap .n{color:#000;margin-right:.9em}.abcap .t{display:inline-block;transition:opacity .5s,translate .5s}.abcap.abs .t{opacity:0;translate:0 4px}.abkey b{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#a682ff;margin-right:.6em;vertical-align:-.05em}.abst{transition:opacity .9s ease}.abflow.abfo .abst{opacity:0}.abflow svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}.abflow .bs{fill:none;stroke:rgba(0,0,0,.16);stroke-width:1.2}.abflow .fx{fill:none;stroke:rgba(0,0,0,.55);stroke-width:2;stroke-linecap:round;stroke-dasharray:18 82;animation:abfx 3.4s linear infinite;transition:opacity .9s}.abflow .fx.ai{stroke:#a682ff}@keyframes abfx{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.abflow .nodes rect,.abflow .v rect{fill:#fff}.abflow .v.ai rect{fill:#a682ff}.abflow .v.ai .nt{fill:#fff}.abflow .nt{font-family:var(--grot);font-weight:500;font-size:14px;fill:#000}.abflow .ns{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;fill:#86857f}.abflow .pc{font-family:var(--grot);font-weight:500;font-size:12px;fill:#000}.abflow .tk{fill:rgba(0,0,0,.07)}.abflow .bars rect[class^=fl]{fill:rgba(0,0,0,.55)}.abflow .bars .fl.ai{fill:#a682ff}.abflow .v,.abflow .b,.abflow .bs,.abflow .bars,.abflow .win,.abflow .rest{transition:opacity .9s ease}.abflow .v rect{transition:stroke-width .6s}.abflow .win,.abflow .rest,.abflow .rl{opacity:0}.abflow .rest rect{fill:#000}.abflow .rest .nt{fill:#fff}.abflow.abw .v1 rect{stroke:#000;stroke-width:2}.abflow.abw .win{opacity:1}.abflow.abw .v0,.abflow.abw .v2,.abflow.abw .b0,.abflow.abw .b2,.abflow.abw .bs.ln0,.abflow.abw .bs.ln2{opacity:.22}.abflow.abw .fx.ln0,.abflow.abw .fx.ln2{opacity:0}.abflow.abroll .bars{opacity:0}.abflow.abroll .rest,.abflow.abroll .rl{opacity:1}.abflow.abroll .fx.ln1{stroke:#a682ff}@media (prefers-reduced-motion:reduce){.abflow .fx{animation:none;opacity:0}}'+
   '.abbars{margin-top:calc(40*var(--u));display:grid;gap:max(34px,calc(46*var(--u)))}.abr{display:grid;gap:5px}.abr .abl{margin-bottom:6px}.abk{margin-bottom:-6px}.abt{position:relative;height:calc(20*var(--u));min-height:20px;display:flex;align-items:center}'
@@ -1255,14 +1256,42 @@ def content(slug):
               ps("A feedback item is more than a message. Its page keeps the context, the discussion and the features it relates to, and a new feature can be created straight from it.")) +
               pvid("azure-item", "Walkthrough: opening a feedback item, creating a feature from it and the print view") + '<p class="lbl gray cap">From a feedback item to a new feature, and the print view</p>'))
     if slug == "real-time-tech":
+        PULLS.update({
+          "A stream you can step into": "Watching is free, and the way in is always one tap away.",
+          "Chat that works for the host": "For the host, every message is a chance to start a conversation.",
+          "One on one, from both sides": "The same personal broadcast, as the viewer and as the host see it.",
+          "Topping up coins": "Coins are a tap away from the profile, with the price in dollars always in view.",
+          "Reasons to come back": "Closed broadcasts for a host’s own circle, and replays of the best moments.",
+          "First months after launch": "Early numbers on a small audience, read for what they are.",
+        })
+        def cap(t): return '<p class="lbl gray cap">%s</p>' % esc(t)
+        def pv(n, label, op="100%"):   # ролик на всю ширину; на мобилке кадр сужается до телефона
+            return pvid(n, label).replace('<div class="vshot">', '<div class="vshot wkv" style="--op:%s">' % op, 1)
+        WK_CSS = ('<style>.wkw{margin:0 var(--m)}.wkw .vshot{margin-top:calc(56*var(--u))}'
+                  '@media (max-width:700px){.wkv video{aspect-ratio:1000/1196;object-fit:cover;object-position:var(--op) 50%}}</style>')
+        def wide(v, c): return '<div class="wkw">%s%s</div>' % (v, cap(c))
         return (
           company(body(ps("Real Time Technologies was developing a live-streaming platform Webka that combined Twitch-style interactivity with the structured format of MasterClass, built for teaching and professional sessions rather than entertainment. The product launched on desktop and mobile."))) +
-          role(body(ps("I led the design of the platform’s core experience. My role covered both product definition and UX: translating live teaching workflows into a scalable interaction model, designing controls that work in real time, and ensuring low-friction engagement for different audience types."))) +
-          study('<p class="state">A live platform where the interface has to work in real time</p>' +
-                body(ps("The core experience covered five areas: streaming interfaces, viewer interaction models, discovery and session tools, onboarding for creators, and internal studio tools.",
-                        "I conducted research with streamers and early adopters, validated participation mechanics, and helped evolve the interface through several iterations as new use cases emerged.",
-                        "In parallel, I managed the design direction for the wider product team: aligning interaction patterns across desktop and mobile, mentoring designers, and working closely with engineering to ensure performance and usability in live conditions."))) +
-          marquee("webka", range(1, 7), "min(32vh,calc(200*var(--u)))", "25vh"))
+          role(body(ps("I designed Webka end to end: the stream, the chat, viewers on camera, personal broadcasts, the wallet, profiles and the map, in the iOS and Android apps and on the web. My role covered both product definition and UX: translating live workflows into an interaction model, designing controls that work in real time, and keeping engagement low-friction for viewers and hosts.",
+                       "I ran research with streamers and early adopters, and managed the design direction for the wider product team: aligning interaction patterns across desktop and mobile, mentoring designers, and working with engineering on performance in live conditions."))) +
+          results(nums([("34 min", "Average time<mbr>in a stream", ""), ("3.5", "Chat messages<mbr>per viewer", ""),
+                        ("2.6%", "Viewers who<mbr>bought coins", ""), ("~$10", "Average personal<mbr>broadcast", "")], "four")) +
+          WK_CSS + study('<p class="state">From watching a stream to paying for a one-on-one session</p>' +
+                body(ps("Webka made money along one path. A viewer comes to a free group broadcast, talks in the chat or joins on camera, and the most engaged move into a personal broadcast with the host, paid by the minute in coins. Every screen on that path had one job: make the next step obvious without pushing.",
+                        "About 80% of the usage was in the iOS and Android apps, so the case follows the app. I rebuilt the screens in English from my Principle prototypes and Figma files; the host videos come from those prototypes. The numbers are from the first months after launch."))) +
+          chapter("A stream you can step into", body(ps("A group broadcast opens with the host in full screen and the chat over the video. The people button opens the participants and the offer of a personal broadcast. Viewers can take a free spot and turn on their own camera, so the room feels alive before anyone pays.",
+              "In the first months 5.1% of viewers connected their camera. Tiles can be moved around, so the host stays visible."))) + wide(pv("webka-stream", "Walkthrough: a group broadcast, the participants, a viewer joining on camera"), "Group broadcast: participants, the personal broadcast offer, a viewer on camera") +
+          chapter("Chat that works for the host", body(ps("Chat was the main way viewers took part: 3.5 messages per viewer. A highlighted message stands out at the bottom of the stream.",
+              "Tapping a viewer opens everything the host can do with them: a personal message, an invite to a free personal broadcast, the profile, removing from the chat, blocking. The reply is written right over the stream, so the host never leaves the broadcast."))) + wide(pv("webka-chat", "Walkthrough: a highlighted message, the actions on that viewer, a personal reply"), "A highlighted message, actions on the viewer, a personal reply") +
+          chapter("One on one, from both sides", body(ps("A personal broadcast is a one-on-one session with the host, paid by the minute. The viewer sees the price before inviting, then a waiting state that can be cancelled.",
+              "The host gets the request as a card over their own stream and accepts it in one tap. Then both sides see the timer; the viewer sees the balance, the host sees what they earn. On average 1.1 viewers per stream moved into a personal broadcast, for about 21 minutes and around $10 per session."))) + wide(pv("webka-personal", "Walkthrough: the viewer invites the host to a personal broadcast, the host accepts", "95%"), "Viewer on the left, host on the right") +
+          chapter("Topping up coins", body(ps("The balance sits on the profile, and Get coins is the main button there. Top-up offers two packs with dollar prices and a custom amount, where the dollar total updates as you type, so nobody has to convert coins in their head.",
+              "In the first months 2.6% of viewers bought coins."))) + wide(pv("webka-coins", "Walkthrough: from the profile to topping up coins with a pack or a custom amount"), "Profile, packs, a custom amount, the balance after paying") +
+          chapter("Reasons to come back", body(ps("Hosts could run closed broadcasts for their own circle, with free invitations. Broadcasts could be saved, watched again and shared, with the host’s favourites marked.",
+              "Retention was 34% on day 1, 10% on day 7 and 6% on day 30. Adjust’s cross-app averages are 26%, 13% and 7%: the first day held well above average, while day 7 and day 30 came in a little below it.")) +
+              AB_CSS + tick_bars([("Day 1 retention", 34, "34%", 26, "26%"), ("Day 7 retention", 10, "10%", 13, "13%"), ("Day 30 retention", 6, "6%", 7, "7%")], ("Webka", "Cross-app average (Adjust)"), 40)) +
+          chapter("First months after launch", body(ps("Webka launched with 44 hosts and around 300 viewers, and I followed it live for its first couple of months. People stayed: 34 minutes in an average stream, and on average more than one paid personal broadcast came out of every stream.",
+              "These are early numbers on a small audience. What they showed was the shape of the business: a free room that keeps people talking, and a paid one-on-one that a small share of viewers is happy to pay for."))))
     if slug == "it-test":
         def sdv(n, label):
             return ('<div class="vshot"><video src="v/streamdesk-%s.mp4" poster="v/streamdesk-%s.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video></div>' % (n, n, label))

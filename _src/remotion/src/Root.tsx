@@ -10,6 +10,7 @@ import { Still } from "remotion";
 import { DeskCover, DT } from "./sd2/desktop";
 import { CoverUnfold, CU, DealUnfold, DU, RefUnfold, RU, NotesUnfold, NU, PayUnfold, PU } from "./sd2/unfold";
 import { COVER_END, Cover2, DealChapter, Escrow, ReferralChapter, NotesChapter, MarketStill, PaymentsStill, FLOW, ESC_END, REF_END, NT_END, FPS2 } from "./sd2/scenes";
+import { WebkaClip, WEBKA } from "./webka/Clip";
 import { SdAccount, SdCover, SdDeal, SdReferral, SdStill, DURS, SD_FPS } from "./sd/clips";
 
 const PhoneStill: React.FC = () => (
@@ -58,6 +59,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SdAccount" component={SdAccount} durationInFrames={Math.round(DURS.acc * SD_FPS)} fps={SD_FPS} width={2000} height={1196} />
       {["confirm", "status0", "status3", "sent", "ref1", "ref2", "pay0", "pay1", "notif"].map((w) => (
         <Still key={w} id={`sd-${w}`} component={SdStill} width={750} height={2400} defaultProps={{ which: w }} />
+      ))}
+      {Object.entries(WEBKA).map(([id, d]) => (
+        <Composition key={id} id={id} component={WebkaClip} defaultProps={{ def: d }} durationInFrames={Math.round(d.dur * 60)} fps={60} width={2000} height={1196} />
       ))}
       <Composition id="PhoneStill" component={PhoneStill} durationInFrames={1} fps={FPS} width={824} height={1460} />
     </>
