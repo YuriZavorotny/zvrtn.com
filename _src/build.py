@@ -1288,8 +1288,8 @@ def content(slug):
           chapter("Topping up coins", body(ps("The balance sits on the profile, and Get coins is the main button there. Top-up offers two packs with dollar prices and a custom amount, where the dollar total updates as you type, so nobody has to convert coins in their head.",
               "In the first months 2.6% of viewers bought coins."))) + wide(pv("webka-coins", "Walkthrough: from the profile to topping up coins with a pack or a custom amount"), "Profile, packs, a custom amount, the balance after paying") +
           chapter("Reasons to come back", body(ps("Hosts could run closed broadcasts for their own circle, with free invitations. Broadcasts could be saved, watched again and shared, with the host’s favourites marked.",
-              "Retention was 34% on day 1, 10% on day 7 and 6% on day 30. Adjust’s cross-app averages are 26%, 13% and 7%: the first day held well above average, while day 7 and day 30 came in a little below it.")) +
-              AB_CSS + tick_bars([("Day 1 retention", 34, "34%", 26, "26%"), ("Day 7 retention", 10, "10%", 13, "13%"), ("Day 30 retention", 6, "6%", 7, "7%")], ("Webka", "Cross-app average (Adjust)"), 40)) +
+              "Retention was 34% on day 1, 12% on day 7 and 8% on day 30. Adjust’s cross-app averages are 26%, 13% and 7%: the first day held well above average, day 7 came in a little below it and day 30 slightly above.")) +
+              AB_CSS + tick_bars([("Day 1 retention", 34, "34%", 26, "26%"), ("Day 7 retention", 12, "12%", 13, "13%"), ("Day 30 retention", 8, "8%", 7, "7%")], ("Webka", "Cross-app average (Adjust)"), 40)) +
           chapter("First months after launch", body(ps("Webka launched with 44 hosts and around 300 viewers, and I followed it live for its first couple of months. People stayed: 34 minutes in an average stream, and on average more than one paid personal broadcast came out of every stream.",
               "These are early numbers on a small audience. What they showed was the shape of the business: a free room that keeps people talking, and a paid one-on-one that a small share of viewers is happy to pay for."))))
     if slug == "it-test":
