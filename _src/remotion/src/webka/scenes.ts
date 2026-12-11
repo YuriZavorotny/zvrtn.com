@@ -8,17 +8,15 @@ const box=P.querySelector('.msgs');
 const tiles=$(`<div class="tiles"></div>`);P.appendChild(tiles);
 const slot=$(`<div class="slot" style="left:16px;top:0;width:56px;height:56px">+</div>`);tiles.appendChild(slot);
 const tf=[1,2,3,0].map((f,i)=>{const e=$(`<div class="tl" style="left:${80+i*62}px;top:0;width:56px;height:56px;background-image:url(${A}face${f}.jpg)"></div>`);tiles.appendChild(e);return e});
-const pill=$(`<div class="pill">Personal broadcast</div>`);P.appendChild(pill);
 const mine=$(`<div class="cam" style="background-image:url(${A}me.jpg)"></div>`);P.appendChild(mine);
 const big=$(`<div class="cam" style="background-image:url(${A}face4.jpg)"></div>`);P.appendChild(big);
 const T=touch(P);
 const MT=[0.4,1.6,2.9,8.6,10.6];
 return function render(t){
-  chatFeed(box,t,MT,0,2,-1);
+  chatFeed(box,t,MT,0,1,-1);
   // participants open at 4.0
   const o=E(t,4.05,4.5);
   tiles.style.opacity=o;tiles.style.transform=`translateY(${(1-o)*-20}px)`;
-  pill.style.opacity=o;pill.style.transform=`translateY(${(1-o)*14}px)`;
   P.querySelector('.ctr .pp').style.transform=`scale(${t>3.95&&t<4.15?.92:1})`;
   // own camera: tap the slot at 6.0, tile drops out of the slot into place
   const j=E(t,6.1,6.75);

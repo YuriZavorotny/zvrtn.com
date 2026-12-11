@@ -81,7 +81,7 @@ const one = (video?: string, white?: boolean): Phone[] => [{ x: 1290, y: 68, s: 
 export const WEBKA: Record<string, ClipDef> = {
   WebkaStream: { scene: "sStream", dur: 12, foot: "Group broadcast, viewer’s phone. iOS and Android, 2019", phones: one("hostA.mp4"), caps: [
     [0, "A free group broadcast. The chat runs over the video."],
-    [3.85, "The people button opens the participants and the personal broadcast offer."],
+    [3.85, "The people button opens the participants."],
     [5.85, "A viewer takes the free spot and turns on the camera."],
     [7.7, "Another viewer joins. Tiles can be moved, so the host stays in view."]] },
   WebkaChat: { scene: "sChat", dur: 13, foot: "Chat, host’s phone. iOS and Android, 2019", phones: one("hostB.mp4"), caps: [
