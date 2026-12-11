@@ -1340,13 +1340,13 @@ def content(slug):
 
 # ------------------------------------------------------------------ Профи: AI-подбор репетиторов
 PERSONAS = [
- {"name": "Oksana", "seg": "Parent, 42", "img": "syn-oksana", "vid": "syn-oksana", "ctx": "Looking for a maths tutor for her daughter before the final exams",
-  "bio": "Kindergarten teacher in St Petersburg. Her daughter Dasha, 16, needs 75 in maths for architecture school; the mock exam gave 64.",
-  "traits": [["Trusts", "A real teacher, a friend’s advice"], ["Puts off", "Template offers, over 5,000 ₽"], ["Decides", "Dasha has the last word"]],
+ {"name": "Oksana", "seg": "Parent, 42", "img": "syn-oksana", "vid": "syn-oksana", "ctx": "Looking for a maths tutor for her son Roman before the final exams",
+  "bio": "Kindergarten teacher in St Petersburg. Her son Roman, 17, is preparing for the final exams, and she is the one choosing a tutor for him.",
+  "traits": [["Trusts", "A real teacher, a friend’s advice"], ["Puts off", "Template offers, over 5,000 ₽"], ["Decides", "Her son has the last word"]],
   "modes": {
    "interview": [
     ("How do you usually look for a tutor?",
-     "Honestly? The dream is a friend handing me one: here, take this one. We went through three or four tutors before we found ours, my daughter kept saying she was falling asleep. So now I want to see everyone at once, not just the ones who replied. The last word is hers."),
+     "Honestly? The dream is a friend handing me one: here, take this one. We went through three or four tutors before we found ours, my son kept saying he was falling asleep. So now I want to see everyone at once, not just the ones who replied. The last word is his."),
     ("What do you think of the offers tutors send you?",
      "I barely read them. It’s dead information, he didn’t write it himself. Feels like you’re chatting with a bot."),
     ("Did you read the offers at all?", "I didn’t pay any attention to the offers at all.", "i"),
@@ -1361,7 +1361,7 @@ PERSONAS = [
    ],
    "prototype": [
     ("Here’s a new screen: three tutors on top, each with “Why they fit you”. What do you do first?",
-     "Photos, then education, then reviews, then price. If the price says 5,000 I’m gone, you can find one for 2,500. And where do I save the two I like? I want to show them to my daughter, right now I take screenshots."),
+     "Photos, then education, then reviews, then price. If the price says 5,000 I’m gone, you can find one for 2,500. And where do I save the two I like? I want to show them to my son, right now I take screenshots."),
    ],
    "hypothesis": [
     ("Idea: AI picks three tutors and explains why each fits. Would you write to one?",
@@ -1432,13 +1432,13 @@ SR_CSS = """<style>
 .syn .pv .on{opacity:1}
 .syn .pv img.on{animation:kb 14s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.07) translateY(-1.2%%)}}
-.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:64px 16px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.82));pointer-events:none}
+.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:90px 14px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.86));pointer-events:none}
 .syn .pnm .nl{display:flex;align-items:baseline;gap:8px}
 .syn .pnm b{font-weight:600;font-size:1.18em;letter-spacing:-.01em}
 .syn .pnm span{color:#c9cbd2;font-size:.84em}
-.syn .pnm em{display:block;font-style:normal;color:#b9bbc3;font-size:.82em;line-height:1.45;margin-top:4px;text-wrap:pretty}
+.syn .pnm em{display:block;font-style:normal;color:#d3d5db;font-size:.82em;line-height:1.45;margin-top:5px;text-wrap:pretty}
 .syn .pnm i{display:inline-block;width:7px;height:7px;border-radius:50%%;background:#3ccf75;margin-right:6px;vertical-align:.08em;box-shadow:0 0 0 3px rgba(60,207,117,.18)}
-.syn .pnm dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;font-size:.78em;line-height:1.35}.syn .pnm dt{color:#8d8f99}.syn .pnm dd{margin:0;color:#dcdde2}
+.syn .pnm .gl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.78em;line-height:1.35}.syn .pnm .gl dt{color:rgba(255,255,255,.6)}.syn .pnm .gl dd{margin:0;color:#fff}
 .syn .sw{display:flex;gap:6px;flex:none}
 .syn .sw button{flex:1;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;text-align:left;color:var(--kg);font-size:.9em;font-weight:500;border:1px solid var(--kl)}
 .syn .sw button:hover{color:var(--kt)}
@@ -1494,7 +1494,7 @@ SR_CSS = """<style>
  .syn{height:min(86svh,760px)}.syn .sg button{font-size:14px;padding:8px 12px}.syn .ask input{font-size:16px}
  .syn .bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:8px}
- .syn .pv{display:none}.syn .pnm dl{display:none}
+ .syn .pv{display:none}.syn .pnm .gl{display:none}
  .syn .sw button{font-size:15px;border-radius:14px;padding:6px 12px 6px 6px;gap:10px;text-align:left}.syn .sw img{width:44px;height:52px;border-radius:10px}.syn .sw button.on img{box-shadow:none}.syn .sw button.on{box-shadow:inset 0 0 0 1px var(--ac)}
  .syn .sw span{display:flex;flex-direction:column;line-height:1.25}.syn .sw small{display:block;color:var(--kg);font-size:13px}
  .syn .log{padding:18px 16px;max-height:none;min-height:0}.syn .phd{padding:16px}.syn .sg{padding:10px 16px 14px}.syn .ask{margin:0 16px 16px}
@@ -1546,7 +1546,7 @@ r=document.getElementById('syn'),pp=r.querySelector('.pp'),cv=r.querySelector('.
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function turn(k,who,txt,anim,src){var d=el('div','t '+k+(anim?' in':''));var sm=el('small',null,who);if(src){sm.appendChild(el('em','src','From the interview'))}d.appendChild(sm);d.appendChild(el('p',null,txt));return d}
 function show(){var p=P[cur];r.dataset.p=cur;
-[].forEach.call(sw.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});[].forEach.call(pv.querySelectorAll('img,video'),function(m){var o=m===P[cur]._m;m.classList.toggle('on',o);if(m.tagName=='VIDEO'){if(o&&!RM)m.play().catch(function(){});else m.pause()}});pn.innerHTML='';var nl=el('div','nl');var nb=el('b');nb.appendChild(el('i'));nb.appendChild(document.createTextNode(p.name));nl.appendChild(nb);nl.appendChild(el('span',null,p.seg));pn.appendChild(nl);pn.appendChild(el('em',null,p.bio));var dl=el('dl');p.traits.forEach(function(t){dl.appendChild(el('dt',null,t[0]));dl.appendChild(el('dd',null,t[1]))});pn.appendChild(dl);
+[].forEach.call(sw.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});[].forEach.call(pv.querySelectorAll('img,video'),function(m){var o=m===P[cur]._m;m.classList.toggle('on',o);if(m.tagName=='VIDEO'){if(o&&!RM)m.play().catch(function(){});else m.pause()}});pn.innerHTML='';var nl=el('div','nl');var nb=el('b');nb.appendChild(el('i'));nb.appendChild(document.createTextNode(p.name));nl.appendChild(nb);nl.appendChild(el('span',null,p.seg));pn.appendChild(nl);pn.appendChild(el('em',null,p.bio));var dl=el('dl','gl');p.traits.forEach(function(t){dl.appendChild(el('dt',null,t[0]));dl.appendChild(el('dd',null,t[1]))});pn.appendChild(dl);
 cv.innerHTML='';var log=el('div','log');log.setAttribute('aria-live','polite');cv.appendChild(log);var sg=el('div','sg');cv.appendChild(sg);
 var fm=el('form','ask');var inp=el('input');inp.type='text';inp.placeholder='Ask '+p.name+' a question';inp.setAttribute('aria-label','Ask '+p.name+' a question');var sb=el('button',null,'Send');sb.type='submit';fm.appendChild(inp);fm.appendChild(sb);cv.appendChild(fm);
 function reply(q,a,note,src){log.innerHTML='';log.appendChild(turn('q','You',q,1));var d=turn('a'+(note?' nt':''),note?'Demo':p.name,'',1,src);d.lastChild.className='dots';d.lastChild.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;
@@ -1558,7 +1558,7 @@ fm.onsubmit=function(ev){ev.preventDefault();var q=inp.value.trim();if(!q)return
 [].concat(p.modes.hypothesis,p.modes.interview,p.modes.prototype).forEach(function(qa,n){
  if(n==0){log.appendChild(turn('q','You',qa[0]));log.appendChild(turn('a',p.name,qa[1],0,qa[2]));return}
  var b=el('button',null,qa[0]);b.type='button';b.onclick=function(){b.remove();reply(qa[0],qa[1],0,qa[2])};sg.appendChild(b)});}
-var pv=el('div','pv'),pn=el('div','pnm'),sw=el('div','sw');pp.appendChild(pv);pp.appendChild(sw);
+var pv=el('div','pv'),pn=el('div','pnm'),sw=el('div','sw');pp.appendChild(sw);pp.appendChild(pv);
 P.forEach(function(p,i){var im=el('img');im.src='img/'+p.img+'.jpg';im.alt='Portrait of '+p.name+', synthetic respondent';im.decoding='async';pv.appendChild(im);p._m=im;
  if(p.vid){var v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster='img/'+p.img+'.jpg';v.src='v/'+p.vid+'.mp4';v.setAttribute('aria-hidden','true');pv.appendChild(v);p._m=v}
  var b=el('button');b.type='button';var a=el('img');a.src='img/'+p.img+'-av.jpg';a.alt='';b.appendChild(a);var tx=el('span');tx.appendChild(el('b',null,p.name));tx.appendChild(el('small',null,p.seg));b.appendChild(tx);b.onclick=function(){cur=i;show()};sw.appendChild(b)});
