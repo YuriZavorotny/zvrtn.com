@@ -622,7 +622,7 @@ var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
 })();
 /* увеличение скриншотов по клику */
 (function(){
-function ok(e){return !e.closest(".ndaw,.lb,a,.cmp,header,nav,footer,.mq figure[aria-hidden]")}
+function ok(e){return !e.closest(".ndaw,.syn .sw,.lb,a,.cmp,header,nav,footer,.mq figure[aria-hidden]")}
 var figs=[].slice.call(document.querySelectorAll(".shots figure, .mq figure:not([aria-hidden]), main video, main img")).filter(function(e){
   if(!ok(e))return false;if(e.tagName!=="FIGURE"&&e.closest(".shots figure, .mq figure"))return false;return true});
 if(!figs.length) return;
@@ -1417,22 +1417,22 @@ SR_CSS = """<style>
 .syn{--k0:#111216;--k1:#17181d;--k2:#202228;--kl:rgba(255,255,255,.08);--kt:#ecebe6;--kg:#8d8f99;--ac:#f5b641;
  margin-top:calc(36*var(--u));background:var(--k0);color:var(--kt);border-radius:0;overflow:hidden;font-family:var(--grot);font-size:max(15px,calc(10.6*var(--u)));line-height:1.5}
 .syn[data-p="1"]{--ac:#8fb3ff}
-.syn .tb{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--kl)}
-.syn .tb b{font-weight:600}
-.syn .tb small{font-size:.72em;font-weight:600;letter-spacing:.04em;line-height:1;color:#f5b641;background:rgba(245,182,65,.13);padding:.35em .55em;border-radius:5px}
+.syn .tb{display:flex;align-items:center;gap:14px;padding:24px 32px;border-bottom:1px solid var(--kl)}
+.syn .tb b{font-weight:600}.syn .tb svg.wm{height:max(20px,calc(15*var(--u)));width:auto;display:block;flex:none}
+.syn .tb small{margin-left:auto;font-size:.95em;font-weight:700;letter-spacing:.1em;line-height:1;color:#c4b0ff;background:rgba(150,110,255,.22);padding:.6em .95em;border-radius:8px}
 .syn .md{display:flex;gap:2px;margin-left:auto;white-space:nowrap;background:var(--k1);border-radius:10px;padding:3px}
 .syn .md button{padding:.4em .85em;border-radius:7px;color:var(--kg);font-size:.9em}
 .syn .md button:hover{color:var(--kt)}
 .syn .md button.on{background:var(--k2);color:var(--kt)}
-.syn{display:flex;flex-direction:column;height:min(80vh,calc(460*var(--u)))}
+.syn{display:flex;flex-direction:column;height:min(86vh,calc(540*var(--u)))}
 .syn .bd{display:grid;grid-template-columns:calc(240*var(--u)) minmax(0,1fr);flex:1;min-height:0}
-.syn .pp{display:flex;flex-direction:column;gap:10px;padding:12px;border-right:1px solid var(--kl);min-height:0}
+.syn .pp{display:flex;flex-direction:column;gap:16px;padding:24px;border-right:1px solid var(--kl);min-height:0}
 .syn .pv{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:#000}
 .syn .pv img,.syn .pv video{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:50%% 24%%;opacity:0;transition:opacity .6s}
 .syn .pv .on{opacity:1}
 .syn .pv img.on{animation:kb 14s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.07) translateY(-1.2%%)}}
-.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:90px 14px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.86));pointer-events:none}
+.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 28px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.86));pointer-events:none}
 .syn .pnm .nl{display:flex;align-items:baseline;gap:8px}
 .syn .pnm b{font-weight:600;font-size:1.18em;letter-spacing:-.01em}
 .syn .pnm span{color:#c9cbd2;font-size:.84em}
@@ -1447,7 +1447,7 @@ SR_CSS = """<style>
 .syn .sw button.on img{box-shadow:0 0 0 2px var(--ac)}
 .syn .sw span{display:flex;flex-direction:column;line-height:1.25;min-width:0}.syn .sw b{font-weight:500}.syn .sw small{color:var(--kg);font-size:.86em}
 .syn .cv{display:flex;flex-direction:column;min-width:0;min-height:0}
-.syn .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:18px 24px 14px;min-height:0;overflow:auto}
+.syn .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:28px 32px 20px;min-height:0;overflow:auto}
 .syn .log{gap:14px}
 .syn .t{max-width:min(36em,82%)}
 .syn .t small{display:block;font-size:.8em;font-weight:600;color:var(--kg);margin:0 0 5px 4px}
@@ -1463,7 +1463,7 @@ SR_CSS = """<style>
 @keyframes si{from{opacity:0;transform:translateY(6px)}}
 .syn .dots{display:inline-flex;gap:5px;padding:.5em 0}.syn .dots i{width:6px;height:6px;border-radius:50%%;background:var(--ac);animation:sd 1s infinite}.syn .dots i:nth-child(2){animation-delay:.15s}.syn .dots i:nth-child(3){animation-delay:.3s}
 @keyframes sd{0%%,100%%{opacity:.25}50%%{opacity:1}}
-.syn .sg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:10px 24px 14px}
+.syn .sg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:12px 32px 20px}
 .syn .sg::-webkit-scrollbar{display:none}
 .syn .sg button{flex:none;white-space:nowrap}
 .syn .sg{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
@@ -1473,12 +1473,12 @@ SR_CSS = """<style>
 .syn .sg button:hover{border-color:var(--ac)}
 .syn .sg button[disabled]{display:none}
 .syn .sg button:nth-child(n+6){display:none}
-.syn .phd{padding:18px 24px 16px;border-bottom:1px solid var(--kl)}
+.syn .phd{padding:28px 32px;border-bottom:1px solid var(--kl)}
 .syn .phd .hn{display:block}
 .syn .phd .hn b{font-weight:600}
 .syn .phd .hn span{color:var(--kg)}
 .syn .phd p{margin-top:6px;color:var(--kg);max-width:48em;font-size:max(13px,.86em);line-height:1.45}
-.syn .ask{display:flex;gap:8px;margin:0 24px 20px;padding:6px 6px 6px 16px;border-radius:12px;background:#22242b}
+.syn .ask{display:flex;gap:8px;margin:0 32px 32px;padding:8px 8px 8px 20px;border-radius:12px;background:#22242b}
 .syn .ask:focus-within{background:#272a31}
 .syn .ask input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--kt);font:inherit;font-size:max(15px,.95em)}
 .syn .ask input::placeholder{color:#8d8f99}
@@ -1490,14 +1490,14 @@ SR_CSS = """<style>
 @media (prefers-reduced-motion:reduce){.syn .dots i,.syn .t.in{animation:none}}
 @media (max-width:700px){
  .pipe{grid-template-columns:1fr}
- .syn .tb{flex-wrap:wrap;padding:12px}.syn .md{margin-left:0;width:100%%}.syn .md button{flex:1;padding:.5em .2em;font-size:.84em}
+ .syn .tb{flex-wrap:wrap;padding:20px 24px}.syn .md{margin-left:0;width:100%%}.syn .md button{flex:1;padding:.5em .2em;font-size:.84em}
  .syn{height:min(86svh,760px)}.syn .sg button{font-size:14px;padding:8px 12px}.syn .ask input{font-size:16px}
  .syn .bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- .syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:8px}
+ .syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:16px 20px}
  .syn .pv{display:none}.syn .pnm .gl{display:none}
  .syn .sw button{font-size:15px;border-radius:14px;padding:6px 12px 6px 6px;gap:10px;text-align:left}.syn .sw img{width:44px;height:52px;border-radius:10px}.syn .sw button.on img{box-shadow:none}.syn .sw button.on{box-shadow:inset 0 0 0 1px var(--ac)}
  .syn .sw span{display:flex;flex-direction:column;line-height:1.25}.syn .sw small{display:block;color:var(--kg);font-size:13px}
- .syn .log{padding:18px 16px;max-height:none;min-height:0}.syn .phd{padding:16px}.syn .sg{padding:10px 16px 14px}.syn .ask{margin:0 16px 16px}
+ .syn .log{padding:24px 20px;max-height:none;min-height:0}.syn .phd{padding:20px}.syn .sg{padding:10px 20px 18px}.syn .ask{margin:0 20px 24px}
  .syn .log{min-height:0}.syn .sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}.syn .sg::-webkit-scrollbar{display:none}.syn .sg button{flex:none;white-space:nowrap}
 }
 /* stages */
@@ -1546,7 +1546,7 @@ r=document.getElementById('syn'),pp=r.querySelector('.pp'),cv=r.querySelector('.
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function turn(k,who,txt,anim,src){var d=el('div','t '+k+(anim?' in':''));var sm=el('small',null,who);if(src){sm.appendChild(el('em','src','From the interview'))}d.appendChild(sm);d.appendChild(el('p',null,txt));return d}
 function show(){var p=P[cur];r.dataset.p=cur;
-[].forEach.call(sw.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});[].forEach.call(pv.querySelectorAll('img,video'),function(m){var o=m===P[cur]._m;m.classList.toggle('on',o);if(m.tagName=='VIDEO'){if(o&&!RM)m.play().catch(function(){});else m.pause()}});pn.innerHTML='';var nl=el('div','nl');var nb=el('b');nb.appendChild(el('i'));nb.appendChild(document.createTextNode(p.name));nl.appendChild(nb);nl.appendChild(el('span',null,p.seg));pn.appendChild(nl);pn.appendChild(el('em',null,p.bio));var dl=el('dl','gl');p.traits.forEach(function(t){dl.appendChild(el('dt',null,t[0]));dl.appendChild(el('dd',null,t[1]))});pn.appendChild(dl);
+[].forEach.call(sw.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k==cur);b.setAttribute('aria-pressed',k==cur)});[].forEach.call(pv.querySelectorAll('img,video'),function(m){var o=m===P[cur]._m;m.classList.toggle('on',o);if(m.tagName=='VIDEO'){if(o&&!RM)m.play().catch(function(){});else m.pause()}});pn.innerHTML='';var nl=el('div','nl');var nb=el('b');nb.appendChild(el('i'));nb.appendChild(document.createTextNode(p.name));nl.appendChild(nb);nl.appendChild(el('span',null,p.seg));pn.appendChild(nl);pn.appendChild(el('em',null,p.bio));
 cv.innerHTML='';var log=el('div','log');log.setAttribute('aria-live','polite');cv.appendChild(log);var sg=el('div','sg');cv.appendChild(sg);
 var fm=el('form','ask');var inp=el('input');inp.type='text';inp.placeholder='Ask '+p.name+' a question';inp.setAttribute('aria-label','Ask '+p.name+' a question');var sb=el('button',null,'Send');sb.type='submit';fm.appendChild(inp);fm.appendChild(sb);cv.appendChild(fm);
 function reply(q,a,note,src){log.innerHTML='';log.appendChild(turn('q','You',q,1));var d=turn('a'+(note?' nt':''),note?'Demo':p.name,'',1,src);d.lastChild.className='dots';d.lastChild.innerHTML='<i></i><i></i><i></i>';log.appendChild(d);log.scrollTop=log.scrollHeight;
@@ -1617,7 +1617,7 @@ PULLS.update({
 })
 
 def profi_content():
-    syn = ('<div class="syn" id="syn"><div class="tb"><b>Synthetic respondents</b><small>AI</small></div>'
+    syn = ('<div class="syn" id="syn">'
            '<div class="bd"><div class="pp"></div><div class="cv"></div></div></div>'
            '<p class="lbl gray cap">Try it: type a question. Replies marked “From the interview” are real quotes, translated; the rest paraphrase the personas’ prompts. The real tool runs live on Claude.</p>'
            + SR_JS.replace("__P__", json.dumps(PERSONAS, ensure_ascii=False)))

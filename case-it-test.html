@@ -1104,7 +1104,7 @@ var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
 })();
 /* увеличение скриншотов по клику */
 (function(){
-function ok(e){return !e.closest(".ndaw,.lb,a,.cmp,header,nav,footer,.mq figure[aria-hidden]")}
+function ok(e){return !e.closest(".ndaw,.syn .sw,.lb,a,.cmp,header,nav,footer,.mq figure[aria-hidden]")}
 var figs=[].slice.call(document.querySelectorAll(".shots figure, .mq figure:not([aria-hidden]), main video, main img")).filter(function(e){
   if(!ok(e))return false;if(e.tagName!=="FIGURE"&&e.closest(".shots figure, .mq figure"))return false;return true});
 if(!figs.length) return;
