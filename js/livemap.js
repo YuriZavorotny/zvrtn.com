@@ -20,7 +20,7 @@ const EXC = [
   { id: 'Exception: Student campus', p: [[305, -62], [560, -62], [560, -232], [305, -232]] },
   { id: 'Exception', p: [[40, -2], [40, -232], [205, -232]] }
 ];
-const LABELS = [['Park Blvd', 292, -560], ['Broadway', -420, -466], ['Ash St', -470, 0], ['San Diego Fwy', -260, 395], ['5th Ave', -318, -640], ['G St', 520, -818]];
+const LABELS = [];
 
 const lerp = (a, b, k) => a + (b - a) * k;
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -67,6 +67,22 @@ export async function initLiveMap(root) {
   scene.add(new THREE.Mesh(mergeGeometries(rg[0]), new THREE.MeshBasicMaterial({ color: COL.road })));
   if (rg[1].length) scene.add(new THREE.Mesh(mergeGeometries(rg[1]), new THREE.MeshBasicMaterial({ color: COL.fwy })));
 
+  // street names, flat on the ground
+  const lg = new THREE.Group(); scene.add(lg);
+  for (const [name, x1, y1, x2, y2] of (data.L || [])) {
+    const c = document.createElement('canvas'), fs = 44, ctx = c.getContext('2d');
+    ctx.font = `500 ${fs}px "Inter Tight", Inter, Arial`; const tw = Math.ceil(ctx.measureText(name).width) + 16;
+    c.width = tw; c.height = fs + 16; const g = c.getContext('2d');
+    g.font = `500 ${fs}px "Inter Tight", Inter, Arial`; g.textBaseline = 'middle'; g.lineWidth = 10; g.strokeStyle = 'rgba(251,250,247,.95)'; g.fillStyle = '#7d7b74';
+    g.strokeText(name, 8, c.height / 2); g.fillText(name, 8, c.height / 2);
+    const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
+    const L = Math.hypot(x2 - x1, y2 - y1), h = 17, w = h * tw / c.height;
+    if (w > L * 1.6) continue;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    let ang = Math.atan2(y2 - y1, x2 - x1); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
+    mesh.rotation.x = -Math.PI / 2; mesh.rotation.z = ang; mesh.position.set((x1 + x2) / 2, 1.4, -(y1 + y2) / 2); lg.add(mesh);
+  }
+
   // buildings
   const bl = [];
   for (const b of data.B) {
@@ -110,7 +126,7 @@ export async function initLiveMap(root) {
     for (const [x, z] of [[-14, 9], [-14, -9], [17, 9], [17, -9]]) { const w = new THREE.Mesh(vWheel, mDark); w.position.set(x, 4.2, z); g.add(w); }
     g.scale.setScalar(1.15); return g;
   }
-  const carGeo = null, pinHead = new THREE.SphereGeometry(13, 20, 14), pinStem = new THREE.ConeGeometry(6, 30, 12);
+  const carGeo = null, pinHead = new THREE.SphereGeometry(13, 24, 16), pinStem = new THREE.ConeGeometry(11.3, 26, 24, 1, true);
   const C = data.C.map((c, k) => {
     const pts = c.r, cum = [0];
     for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -125,8 +141,8 @@ export async function initLiveMap(root) {
     cg.add(plan, done, car, ring);
     const stops = c.s.map(i => {
       const g = new THREE.Group(); const [x, y] = pts[i]; g.position.set(x, 0, -y);
-      const m = new THREE.MeshLambertMaterial({ color: 0xffffff }); const head = new THREE.Mesh(pinHead, m); head.position.y = 44;
-      const stem = new THREE.Mesh(pinStem, new THREE.MeshLambertMaterial({ color: 0x111111 })); stem.rotation.x = Math.PI; stem.position.y = 17;
+      const m = new THREE.MeshLambertMaterial({ color: 0xffffff }); const head = new THREE.Mesh(pinHead, m); head.position.y = 40; m.side = THREE.DoubleSide;
+      const stem = new THREE.Mesh(pinStem, m); stem.rotation.x = Math.PI; stem.position.y = 20.6;
       g.add(head, stem); g.scale.setScalar(.001); og.add(g); return { g, m, i, d: cum[i] };
     });
     return { pts, cum, len: cum[cum.length - 1], plan, done, doneG, car, mat, ring, stops, base, rove, off: k * 9.5, speed: 34 + (k % 3) * 6 };
@@ -220,7 +236,7 @@ export async function initLiveMap(root) {
     renderer.render(scene, cam); place(labels); place(zlab);
   }
   if (window.LM_CAPTURE) {
-    window.lmStep = (t, p, q, fov) => { simT = t; cam.position.set(p[0], p[1], p[2]); { const d = Math.hypot(p[0]-q[0], p[1]-q[1], p[2]-q[2]); scene.fog.near = d*1.05; scene.fog.far = d*1.05+1300; } cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
+    window.lmStep = (t, p, q, fov) => { simT = t; cam.position.set(p[0], p[1], p[2]); if (window.LM_CAPTURE.distFog) { const d = Math.hypot(p[0]-q[0], p[1]-q[1], p[2]-q[2]); scene.fog.near = d*1.05; scene.fog.far = d*1.05+1300; } cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
     window.lmTarget = [target.x, target.y, target.z]; root.classList.add('ready'); return;
   }
   new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: '100px' }).observe(root);
