@@ -18,10 +18,10 @@ ICO_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 ICO_OUT = '<svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19L19 5"/><path d="M8.5 5H19v10.5"/></svg>'
 
 CASES = [
- dict(slug="profi", title="Profi", role="Senior Product Designer", period="Mar 2026 – Nov 2026", video="v/profi.mp4", big=True,
+ dict(slug="profi", title="Profi", role="Senior Product Designer", period="Mar 2026 – Dec 2026", video="v/profi.mp4", big=True,
       product="Premium and AI tutor matching, service marketplace", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
       metric=["Client-to-contact conversion +23.5%", "94% of Premium subscribers on auto-renewal", "5+ A/B tests in 6 months"]),
- dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Feb 2026", video="v/sweed.mp4", big=True,
+ dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Mar 2026", video="v/sweed.mp4", big=True,
       product="AI marketing and admin platform for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
       metric=["Orders placed 2.8x", "Open rate +19%", "CTR +12%", "Revenue per user +$27"]),
  dict(slug="juro", title="Juro", role="Lead Product Designer", period="Sep 2020 – Dec 2023", video="v/juro.mp4", big=True,
