@@ -1200,12 +1200,12 @@ _CLU = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circ
 _HOME = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circle cx="22" cy="28" r="18" fill="#1b7073"/><path d="M14 29 22 21 30 29M17 27V36H27V27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>'
 def _mk(rows):
     return '<div class="mk">' + "".join('<div class="mk-i">%s<span class="lbl">%s</span></div>' % (svg, esc(t)) for svg, t in rows) + '</div>'
-MARKERS = ('<div class="mkw"><div><p class="lbl gray">Orders</p>' + _mk([(_pin(), "Scheduled"), (_pin("#111"), "Unscheduled"), (_pin("#111", txt="A"), "ASAP"), (_pin("#111", txt="E"), "Express"),
-           (_pin(badge=True), "Needs attention"), (_CLU, "A group of orders"), (_HOME, "Store")]) + '</div>'
-           '<div><p class="lbl gray">Couriers</p>' + _mk([(_sq("#f5b641"), "On the way"), (_sq("#111"), "Stopped"), (_sq("#fff"), "Idle"), (_sq("#22a25c"), "Roving"),
-           (_sq("#e23a4e"), "Emergency"), (_sq("#fff", badge=True), "Late or delayed")]) + '</div></div>')
+MARKERS = ('<div class="mkw"><div>' + _mk([(_pin(), "Scheduled"), (_pin("#111"), "Unscheduled"), (_pin("#111", txt="A"), "ASAP"), (_pin("#111", txt="E"), "Express"),
+           (_pin(badge=True), "Needs attention"), (_CLU, "A group of orders"), (_HOME, "Store")]) + '<p class="lbl gray cap">Orders and the store: pins</p></div>'
+           '<div>' + _mk([(_sq("#f5b641"), "On the way"), (_sq("#111"), "Stopped"), (_sq("#fff"), "Idle"), (_sq("#22a25c"), "Roving"),
+           (_sq("#e23a4e"), "Emergency"), (_sq("#fff", badge=True), "Late or delayed")]) + '<p class="lbl gray cap">Couriers: squares</p></div></div>')
 MK_CSS = ('<style>.mkw{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));margin-top:calc(40*var(--u))}'
-  '.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:18px}.mk-i{display:flex;align-items:center;gap:10px}.mk-i svg{flex:none;width:34px;height:44px}'
+  '.mkw>div{display:flex;flex-direction:column}.mkw>div>.cap{margin-top:auto;padding-top:22px}.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-bottom:6px}.mk-i{display:flex;align-items:center;gap:10px}.mk-i svg{flex:none;width:34px;height:44px}'
   '@media (max-width:700px){.mkw{grid-template-columns:1fr}.mk{grid-template-columns:1fr 1fr}}'
   '.sch{margin-top:calc(40*var(--u));background:#fff;padding:calc(30*var(--u)) calc(32*var(--u))}.sch-r{display:grid;grid-template-columns:42px 1fr;align-items:center;height:30px}'
   '.sch-r .lbl{color:#86857f}.sch-b{position:relative;height:6px;display:grid;grid-template-columns:repeat(24,1fr);gap:3px}.sch-b i{border-radius:3px}.sch-b i.c{background:#e2e0db;height:3px;align-self:center}.sch-b i.g{background:#22a25c}.sch-b i.r{background:#e23a4e}'
@@ -1264,7 +1264,7 @@ MAPS = (MK_CSS +
   chapter("Where delivery stops", _img("img/sweed-exception.jpg", "An exception zone drawn over the delivery map: a student campus", "2000/1114") + _cap("An exception zone drawn over the map") +
       _txt("A zone is drawn by postcodes, but the rules are often about single places. So a store can draw an exception zone right on the map, like a student campus, and take it out of delivery.",
            "Addresses that must never get a delivery, a school for example, live in a blocked list. Stores keep these lists in spreadsheets, so the list imports from xlsx or csv and keeps a note on why each address is there.")) +
-  chapter("One visual language for the map", MARKERS + _cap("The marker set from the dispatch mocks, redrawn") +
+  chapter("One visual language for the map", MARKERS +
       _txt("Dispatch shows dozens of orders and couriers at once, so the map needed a small, strict set of marks before any screen. Orders are pins and couriers are squares, so the two never mix. Fill says the order type, colour says the courier status, and a badge says something needs a person.",
            "The same set runs through the filters, the legend and the lists next to the map, so a dispatcher reads the map without a key after the first day.")) +
   chapter("Dispatch on one screen", _vid("sweed-dispatch", "Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view") + _cap("Dispatch: orders on the map, couriers by status, alerts, the table view") +
