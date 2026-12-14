@@ -302,7 +302,7 @@ img,video{display:block;max-width:100%%}
 .csnav{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(14*var(--u));margin:calc(84*var(--u)) var(--m) 0}
 .csnav a{display:flex;flex-direction:column;gap:calc(12*var(--u));padding:calc(24*var(--u)) calc(30*var(--u)) calc(28*var(--u));border:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
 .csnav a:hover,.csnav a:focus-visible{background:var(--panel);border-color:transparent}
-.csnav .lbl{margin:0}
+.csnav.n3{grid-template-columns:repeat(3,1fr)}.csnav .lbl{margin:0}
 .csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .csnav a:hover .ar,.csnav a:focus-visible .ar{width:.84em}.csnav a:hover .ar svg,.csnav a:focus-visible .ar svg{transform:none}
 html{scroll-behavior:smooth}
@@ -1170,18 +1170,17 @@ AB_AI = (
 )
 
 
-LM_CSS = ('<style>.lmw{margin:calc(64*var(--u)) var(--m) 0}.livemap{position:relative}.lm-stage{position:relative;aspect-ratio:2000/1100;overflow:hidden;cursor:grab;background:var(--bg)}'
+LM_CSS = ('<style>.lmw{margin:calc(14*var(--u)) var(--m) 0}.livemap{position:relative}.lm-stage{position:relative;aspect-ratio:2000/1100;overflow:hidden;cursor:grab;background:var(--bg)}'
   '.lm-stage:active{cursor:grabbing}.lm-stage canvas{display:block;width:100%;height:100%}.lm-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
   '.lm-lab{position:absolute;left:0;top:0;font-family:var(--mono);font-size:max(10px,calc(8*var(--u)));letter-spacing:.04em;text-transform:uppercase;color:#55544f;white-space:nowrap;transition:opacity .3s;text-shadow:0 0 3px #fbfaf7,0 0 3px #fbfaf7}'
   '.lm-lab.z{color:#000;background:#fff;padding:3px 7px;text-shadow:none;border-radius:2px}.lm-lab.z.off{color:#86857f}'
-  '.lm-hud{position:absolute;left:calc(18*var(--u));top:calc(18*var(--u));background:#fff;padding:calc(14*var(--u)) calc(16*var(--u));display:grid;grid-template-columns:auto auto;gap:6px 22px;font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em}'
-  '.lm-hud b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.lm-hud i{display:inline-block;width:.75em;height:.75em;margin-right:.6em;vertical-align:-.05em;border:1px solid #111}'
+  '.lm-hud{position:absolute;left:calc(18*var(--u));top:calc(18*var(--u));background:#fff;padding:calc(14*var(--u)) calc(16*var(--u));display:grid;grid-template-columns:auto;gap:7px;font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em}'
+  '.lm-hud span{display:flex;align-items:center;gap:8px}.lm-hud .sep{height:1px;background:var(--line);margin:4px 0}.lm-hud b{font-weight:500;margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}.lm-hud i{display:inline-block;width:.75em;height:.75em;margin-right:.6em;vertical-align:-.05em;border:1px solid #111}'
   '.lm-layers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lm-layers button{font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border:1px solid var(--line);background:transparent;color:#86857f;cursor:pointer}'
   '.lm-layers button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.livemap.fail .lm-stage{background:url(v/sweed-livemap.jpg) center/cover}'
   '@media (max-width:700px){.lmw{margin:40px 0 0}.lm-stage{aspect-ratio:4/5}.lm-hud{left:10px;top:10px;gap:4px 14px}.lm-layers{padding:0 var(--m)}.lmw .cap{padding:0 var(--m)}}</style>')
 LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage" role="img" aria-label="Simulated delivery zones and couriers on downtown San Diego streets"><div class="lm-labs"></div>'
-  '<div class="lm-hud"><span><i style="background:#f5b641"></i>On the way</span><b data-k="way">0</b><span><i style="background:#111"></i>Stopped</span><b data-k="stop">0</b>'
-  '<span><i style="background:#22a25c"></i>Roving</span><b data-k="rove">0</b><span><i style="background:#22a25c;border-radius:50%"></i>Delivered</span><b data-k="done">0</b></div></div>'
+  '<div class="lm-hud"><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#3d7be0"/></svg>Scheduled</span><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#f5b641"/></svg>ASAP</span><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#22a25c"/></svg>Delivered</span><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#e23a4e"/></svg>Failed</span><span class="sep"></span><span>Vans on the way <b data-k="way">0</b></span><span>Orders delivered <b data-k="done">0</b></span><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div></div>'
   '<div class="lm-layers" role="group" aria-label="Map layers"><button data-layer="zones" aria-pressed="true">Zones</button><button data-layer="exc" aria-pressed="true">Exceptions</button>'
   '<button data-layer="cour" aria-pressed="true">Couriers</button><button data-layer="ord" aria-pressed="true">Orders</button><button data-layer="bld" aria-pressed="true">Buildings</button></div></div>'
   '<p class="lbl gray cap">A live simulation on real streets: downtown San Diego, the area used in the delivery mocks. Zones, exceptions and couriers follow the designs. On a computer, drag to rotate. Map data © OpenStreetMap contributors</p></div>'
@@ -1251,30 +1250,32 @@ PULLS.update({
   "What Sweed sells today": "The public feature list, line by line.",
   "Where delivery is legal": "Every state writes its own rules, and the product has to follow them.",
 })
+US_SVG = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "us_states.svg")).read()
+US_CSS = ('<style>.usm{display:block;width:100%;height:auto}.usm path{stroke:#ecebe8;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:opacity .2s}'
+  '.usm:hover path{opacity:.45}.usm path:hover{opacity:1;stroke:#000;stroke-width:2.4}.usk{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}.usk i{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.6em;vertical-align:-.05em}'
+  '.ush{min-height:1.4em;margin-top:14px}</style>')
+US_MAP = (US_CSS + '<div class="usw">' + US_SVG + '<p class="lbl ush" aria-live="polite">Hover a state</p><div class="usk lbl">'
+  '<span><i style="background:#22a25c"></i>Recreational and medical · 11</span><span><i style="background:#f5b641"></i>Medical only · 12</span>'
+  '<span><i style="background:#bdbab2"></i>Gifting only · 2</span><span><i style="background:#dad8d2"></i>No dispensary delivery</span></div></div>'
+  '<script>(function(){var m=document.querySelector(".usm"),h=document.querySelector(".ush");if(!m)return;m.addEventListener("mouseover",function(e){var p=e.target.closest("path");if(p)h.textContent=p.dataset.n+": "+p.dataset.v});m.addEventListener("mouseleave",function(){h.textContent="Hover a state"})})()</script>')
+PULLS.update({"Delivery orders grew every year": "10%, then 12%, then 15% a year."})
 MAPS = (MK_CSS +
   study('<p class="state">Delivery on a map: zones for stores, dispatch for staff, a route app for couriers</p>' +
-        body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom and with how much cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed: the zone settings in the admin portal, the dispatch map and the courier app.', 'I was the only designer on this feature. Couriers had to stay inside the Sweed app, because the route and the manifest must stay in the system. What the admin draws is what dispatch sees and where the courier may deliver.')) +
-        '<div style="margin-top:calc(48*var(--u))">' + nums([("38", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>' +
-        _cap("Store and courier counts are estimates from chain sizes and 2 to 3 couriers per store. Not every store delivers.") + GROW, "Case study") +
-  LIVEMAP +
-  chapter("Where delivery is legal", _img("img/us-delivery.jpg", "Map of US states that allow cannabis delivery: recreational and medical, medical only, gifting only, none", "2000/1150") +
-      _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
+        body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom and with how much cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed: the zone settings in the admin portal, the dispatch map and the courier app.',
+                'I was the only designer on this feature. Couriers had to stay inside the Sweed app, because the route and the manifest must stay in the system. What the admin draws is what dispatch sees and where the courier may deliver.')) +
+        '<div style="margin-top:calc(48*var(--u))">' + nums([("38", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>', "Case study") +
+  chapter("Where delivery is legal", US_MAP + _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
       _txt('Every state sets its own rules, so zones, windows, documents and limits are settings per store, not fixed behavior.')) +
-  chapter("Zones and their week", _sched() + _cap("A zone’s weekly schedule, from the design mocks") +
-      _txt('A store builds zones from cities and ZIP codes, each with its own fee, minimum order and free-delivery threshold. Every zone has a weekly timeline of delivery and blocked windows, plus cut-off rules for late orders.')) +
-  chapter("Where delivery stops", _img("img/sweed-exception.jpg", "An exception zone drawn over the delivery map: a student campus", "2000/1114") + _cap("An exception zone drawn over the map") +
-      _txt('Exceptions are free shapes drawn on the map, like a student campus. Addresses that must never get a delivery, a school for example, sit in a blocked list imported from xlsx or csv.')) +
-  chapter("One visual language for the map", MARKERS +
-      _txt('Orders are pins and couriers are squares, so they never mix. Fill and letter say the order type, color says the courier status, and a badge says a person is needed. The same set runs through the filters, the legend and the lists.')) +
   chapter("Dispatch on one screen", _vid("sweed-dispatch", "Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view") + _cap("Dispatch: orders on the map, couriers by status, alerts, the table view") +
       _txt('Orders sit on the map by time window, next to a list of how full each window is. Alt-click picks several pins to assign at once. Couriers are grouped by status, alerts surface late or broken-down couriers, and a chat is one click away.')) +
-  chapter("When a route does not fit", _img("img/sweed-optimize.jpg", "Editing a route by hand, and a warning that five orders cannot be delivered in time", "2000/1180") + _cap("Editing a route by hand, and orders that fall out of optimization") +
-      _txt('Routes are planned automatically, and a dispatcher can reorder stops by hand while the editor checks the courier’s cash limit. When orders cannot make it in time, the system names them and offers three ways out.')) +
-  chapter("A courier’s day in one app", _vid("sweed-courier-app", "The courier app: the route on the map, the order, documents, signature and payment, then the next stop") + _cap("The courier app: route, order, documents, signature, payment, next stop") +
-      _txt('The map is the main screen: only the route is in color, and Navigate and Info are the only buttons. A shift starts with a PIN pad, a vehicle and a manifest scan, and at the door the courier checks ID and the medical card, then takes the signature and the payment.', 'Failing an order needs a reason, an emergency sounds an alarm, and irreversible actions need a hold instead of a tap.')) +
-  chapter("Orders in a zone, no route", _vid("sweed-roving", "Roving: a courier on duty in a zone gets a new order and accepts it") + _cap("Roving: a zone, a new order, accept or skip") +
-      _txt('On duty in a zone, the courier gets orders one by one and accepts or skips each one on the map.')) +
-  chapter("What Sweed sells today", body(ps("Sweed’s public delivery page lists the features below. Each of them is a part of the product I designed, on the right.")) + FEATS)
+  chapter("Zones and their week", _sched() + _cap("A zone’s weekly schedule, from the design mocks") +
+      _txt('A store builds zones from cities and ZIP codes, each with its own fee, minimum order and free-delivery threshold. Every zone has a weekly timeline of delivery and blocked windows, plus cut-off rules for late orders. Exceptions are free shapes drawn on the map, and blocked addresses import from xlsx or csv.')) +
+  chapter("One visual language for the map", MARKERS +
+      _txt('Orders are pins and couriers are squares, so they never mix. Fill and letter say the order type, color says the courier status, and a badge says a person is needed. The same set runs through the filters, the legend and the lists.')) +
+  chapter("A courier’s day in one app", _vid("sweed-courier-app", "The courier app: the route on the map in the middle, roving in a zone and a new order on the sides") + _cap("The route on the map, roving in a zone, a new order") +
+      _txt('The map is the main screen: only the route is in color, and Navigate and Info are the only buttons. A shift starts with a PIN pad, a vehicle and a manifest scan, and at the door the courier checks ID and the medical card, then takes the signature and the payment.',
+           'Besides planned trips there is roving: on duty in a zone, the courier gets orders one by one and accepts or skips each on the map.')) +
+  chapter("Delivery orders grew every year", "%%GROWCH%%")
 )
 
 
@@ -1326,14 +1327,23 @@ def content(slug):
         new = [chs[2], chs[1], chs[3], chs[4], chs[0]]
         new = [re.sub(r'<p class="lbl gray">\d\d</p>', '<p class="lbl gray">%02d</p>' % (i + 1), c, count=1) for i, c in enumerate(new)]
         s = s[:start] + "".join(new) + s[end:]
-        s = s.replace(old, nums([("2.8x", "Order-placed rate", ""), ("+$27", "Revenue per user", ""),
-                  ("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "four"))
+        s = re.sub(r'  <section class="panel">\s*<p class="lbl gray">Results</p>.*?</section>\n', '', s, count=1, flags=re.S)
         # роль: акцент на A/B и Sweed AI
         a = "<p>I drove the redesign of core operational workflows"; assert a in s
         s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the dispatch map and the courier app.</p><p>I also led marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
         # старый обзор платформы уходит в конец, перед ним новая история про A/B и AI
         st = s.index('  <section class="study">')
-        s = s[:st] + MAPS + AB_AI + s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
+        bars = [("2023", "Delivery orders", 10, "+10%", ""), ("2024", "Delivery orders", 12, "+12%", ""), ("2025", "Delivery orders", 15, "+15%", "fin")]
+        growch = (JURO_CSS + '<figure class="ch" aria-label="Delivery orders on the platform, growth year over year"><div class="cb j3">' +
+             "".join('<div class="%s" tabindex="0"><span class="bw"><span class="vw"><span class="v" data-v="%s">%s</span><span class="tt">%s: delivery orders %s year over year</span></span><i style="--h:calc(%s * var(--u))"></i></span><b>%s</b><span class="n">%s</span></div>'
+                     % (cls, v, t, k, t, round(v / 15 * 230, 1), k, esc(n)) for k, n, v, t, cls in bars) +
+             '</div><figcaption class="lbl gray cap">Delivery orders on the platform, growth year over year</figcaption>'
+             '<table class="vh"><caption>Delivery orders, growth year over year</caption><tr><th>Year</th><th>Growth</th></tr>' +
+             "".join('<tr><td>%s</td><td>%s</td></tr>' % (k, t) for k, n, v, t, cls in bars) + '</table></figure>' + CH_JS)
+        ab = AB_AI.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("2.8x", "Order-placed rate", ""), ("+$27", "Revenue per user", "")], "three") + '</div>\n  </section>\n', 1)
+        rest = s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
+        rest = rest.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three") + '</div>\n  </section>\n', 1)
+        s = s[:st] + LIVEMAP + MAPS.replace('<p class="pull">10%, then 12%, then 15% a year.</p>', '<p class="pull">10%, then 12%, then 15% a year.</p>').replace("%%GROWCH%%", growch) + ab + rest
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
             n = [0]
@@ -1925,7 +1935,7 @@ def premium_study():
 
 CS_SHORT = [("Premium for specialists", "Premium for specialists"), ("Teaching an LLM", "AI tutor matching"),
             ("Self-serve monetization", "Self-serve monetization"), ("Rebuilding the contract editor", "Contract editor redesign"),
-            ("A/B testing with Sweed AI", "A/B testing with Sweed AI"), ("Delivery on a map", "Maps and delivery"), ("Designing the Admin Portal", "Admin Portal across all streams"),
+            ("A/B testing with Sweed AI", "A/B testing with Sweed AI"), ("Delivery on a map", "Maps and delivery"), ("Designing the Admin Portal", "Admin Portal"),
             ("Buying crypto", "StreamDesk, P2P crypto exchange"), ("Making a jump", "Freezio, figure skating app")]
 
 def case_nav(s):
@@ -1949,7 +1959,7 @@ def case_nav(s):
         for k, v in CS_SHORT:
             if t.startswith(k): return v
         return t.split(":")[0]
-    nav = ('  <nav class="csnav" aria-label="Case studies on this page">' + "".join(
+    nav = ('  <nav class="csnav%s" aria-label="Case studies on this page">' % (" n3" if len(cards) == 3 else "") + "".join(
         '<a href="#cs%d"><span class="lbl gray">%s</span><span class="t">%s%s</span></a>'
         % (k, "Case study %d" % k, esc(short(h)), ARROW) for k, lab, h in cards) + '</nav>\n')
     i = s.index('<section class="cintro">'); j = s.index('</section>', i) + len('</section>\n')
