@@ -45,7 +45,7 @@ export async function initLiveMap(root) {
   const touch = matchMedia('(hover: none)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stage = root.querySelector('.lm-stage');
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!window.LM_CAPTURE });
   renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2));
   stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
@@ -170,6 +170,10 @@ export async function initLiveMap(root) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; simT += still ? 0 : dt;
     if (intro < 1) { intro = Math.min(1, intro + dt / 3.2); cam.position.lerpVectors(camStart, camEnd, ease(intro)); cam.lookAt(target); }
     else controls.update();
+    tick();
+    requestAnimationFrame(frame);
+  }
+  function tick() {
     halo.scale.setScalar(1 + .25 * Math.sin(simT * 3));
     let n = { way: 0, stop: 0, rove: 0 };
     for (const c of C) {
@@ -213,7 +217,10 @@ export async function initLiveMap(root) {
     }
     if (hud.way) { hud.way.textContent = n.way; hud.stop.textContent = n.stop; hud.rove.textContent = n.rove; hud.done.textContent = delivered; }
     renderer.render(scene, cam); place(labels); place(zlab);
-    requestAnimationFrame(frame);
+  }
+  if (window.LM_CAPTURE) {
+    window.lmStep = (t, p, q, fov) => { simT = t; cam.position.set(p[0], p[1], p[2]); cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
+    window.lmTarget = [target.x, target.y, target.z]; root.classList.add('ready'); return;
   }
   new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: '100px' }).observe(root);
   root.classList.add('ready');
