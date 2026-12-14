@@ -58,14 +58,14 @@ export async function initLiveMap(root) {
 
   // ground, parks, roads
   const [X0, X1, Y0, Y1] = data.box, cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshBasicMaterial({ color: COL.ground }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshBasicMaterial({ color: COL.ground })); const TH = { ground: ground.material };
   ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -.5, -cy); scene.add(ground);
   const parks = data.P.map(f => { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); return flat(new THREE.ShapeGeometry(shapeOf(p)), .1); });
-  if (parks.length) scene.add(new THREE.Mesh(mergeGeometries(parks), new THREE.MeshBasicMaterial({ color: COL.park })));
+  if (parks.length) { const pm = new THREE.Mesh(mergeGeometries(parks), new THREE.MeshBasicMaterial({ color: COL.park })); TH.park = pm.material; scene.add(pm); }
   const W = { 1: 3, 2: 8, 3: 10, 4: 12, 5: 16 }, rg = { 0: [], 1: [] };
   for (const r of data.R) { const p = []; for (let i = 1; i < r.length; i += 2) p.push([r[i], r[i + 1]]); rg[r[0] === 5 ? 1 : 0].push(ribbon(p, W[r[0]], r[0] === 5 ? .4 : .25)); }
-  scene.add(new THREE.Mesh(mergeGeometries(rg[0]), new THREE.MeshBasicMaterial({ color: COL.road })));
-  if (rg[1].length) scene.add(new THREE.Mesh(mergeGeometries(rg[1]), new THREE.MeshBasicMaterial({ color: COL.fwy })));
+  { const rm = new THREE.Mesh(mergeGeometries(rg[0]), new THREE.MeshBasicMaterial({ color: COL.road })); TH.road = rm.material; scene.add(rm); }
+  if (rg[1].length) { const fm = new THREE.Mesh(mergeGeometries(rg[1]), new THREE.MeshBasicMaterial({ color: COL.fwy })); TH.fwy = fm.material; scene.add(fm); }
 
   // street names, flat on the ground
   const lg = new THREE.Group(); scene.add(lg);
@@ -91,7 +91,7 @@ export async function initLiveMap(root) {
     const h = b[0] || Math.min(28, 7 + Math.sqrt(Math.abs(area)) * .18 + (Math.abs(p[0][0] * 7 + p[0][1] * 13) % 9));
     const g = new THREE.ExtrudeGeometry(shapeOf(p), { depth: h * .75, bevelEnabled: false }); g.rotateX(-Math.PI / 2); bl.push(g);
   }
-  const blds = new THREE.Mesh(mergeGeometries(bl), new THREE.MeshLambertMaterial({ color: COL.bld })); scene.add(blds);
+  const blds = new THREE.Mesh(mergeGeometries(bl), new THREE.MeshLambertMaterial({ color: COL.bld })); scene.add(blds); TH.bld = blds.material;
 
   // zones and exceptions
   const zg = new THREE.Group(), eg = new THREE.Group(); scene.add(zg, eg);
@@ -147,6 +147,22 @@ export async function initLiveMap(root) {
     });
     return { pts, cum, len: cum[cum.length - 1], plan, done, doneG, car, mat, ring, stops, base, rove, off: k * 9.5, speed: 34 + (k % 3) * 6 };
   });
+
+  // status bubbles over couriers (capture only)
+  const BUB = !!(window.LM_CAPTURE && window.LM_CAPTURE.bubbles);
+  function bubTex(txt, bgc) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '600 40px "Inter Tight", Inter, Arial';
+    const w = Math.ceil(g.measureText(txt).width) + 48; c.width = w; c.height = 76;
+    g.font = '600 40px "Inter Tight", Inter, Arial'; g.fillStyle = bgc; const r = 30;
+    g.beginPath(); g.moveTo(r, 4); g.arcTo(w - 4, 4, w - 4, 72, r); g.arcTo(w - 4, 72, 4, 72, r); g.arcTo(4, 72, 4, 4, r); g.arcTo(4, 4, w - 4, 4, r); g.fill();
+    g.fillStyle = bgc === '#ffffff' ? '#111' : '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 24, 40);
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return { t, a: w / 76 };
+  }
+  if (BUB) C.forEach((c, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, transparent: true })); sp.renderOrder = 10; c.bub = sp; c.bubKey = ''; scene.add(sp); });
+  function setBub(c, key, txt, col) {
+    if (c.bubKey === key) return; c.bubKey = key; const b = bubTex(txt, col);
+    if (c.bub.material.map) c.bub.material.map.dispose(); c.bub.material.map = b.t; c.bub.material.needsUpdate = true; c.bub.scale.set(26 * b.a, 26, 1);
+  }
 
   // HUD
   const q = s => root.querySelector(s);
@@ -220,6 +236,15 @@ export async function initLiveMap(root) {
       c.mat.color.setHex(col); c.ring.material.opacity = em ? .5 + .4 * Math.sin(simT * 10) : 0;
       if (state === 'idle') c.doneG.setDrawRange(0, 0);
       if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
+      if (BUB) {
+        c.bub.position.set(c.car.position.x, 48, c.car.position.z);
+        const ki = C.indexOf(c), left = Math.max(1, Math.round((c.len - d) / c.speed / 6));
+        if (em) setBub(c, 'em', 'Emergency', '#e23a4e');
+        else if (state === 'stop') setBub(c, 'st' + k, ['Delivering', 'ID check', '$56.21 paid', 'Signed'][(k + ki) % 4], '#111111');
+        else if (state === 'idle') setBub(c, 'id', 'At the store', '#ffffff');
+        else if (state === 'rove') setBub(c, 'ro', 'Roving · Downtown', '#22a25c');
+        else setBub(c, 'w' + k + (left > 4 ? 'a' : 'b'), left > 4 ? 'On the way · ' + left + ' min' : 'Arriving · ' + left + ' min', '#f5b641');
+      }
       // orders: appear before the courier reaches them, turn green when delivered
       c.stops.forEach((s, j) => {
         const reached = d >= s.d && (state !== 'idle');
@@ -235,8 +260,12 @@ export async function initLiveMap(root) {
     if (hud.way) { hud.way.textContent = n.way; hud.stop.textContent = n.stop; hud.rove.textContent = n.rove; hud.done.textContent = delivered; }
     renderer.render(scene, cam); place(labels); place(zlab);
   }
+  const LIGHT = { ground: COL.ground, road: COL.road, fwy: COL.fwy, bld: COL.bld, park: COL.park }, DARK = { ground: 0x1c1f1f, road: 0x343838, fwy: 0x3c4040, bld: 0x2a2d2e, park: 0x1f2b23 };
+  const ca = new THREE.Color(), cb = new THREE.Color();
+  function theme(k) { for (const n in LIGHT) if (TH[n]) TH[n].color.copy(ca.setHex(LIGHT[n]).lerp(cb.setHex(DARK[n]), k));
+    scene.fog.color.copy(ca.copy(bg).lerp(cb.setHex(0x151616), k)); renderer.setClearColor(scene.fog.color, k > 0 ? 1 : 0); }
   if (window.LM_CAPTURE) {
-    window.lmStep = (t, p, q, fov) => { simT = t; cam.position.set(p[0], p[1], p[2]); if (window.LM_CAPTURE.distFog) { const d = Math.hypot(p[0]-q[0], p[1]-q[1], p[2]-q[2]); scene.fog.near = d*1.05; scene.fog.far = d*1.05+1300; } cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
+    window.lmStep = (t, p, q, fov, th) => { simT = t; theme(th || 0); cam.position.set(p[0], p[1], p[2]); if (window.LM_CAPTURE.distFog) { const d = Math.hypot(p[0]-q[0], p[1]-q[1], p[2]-q[2]); scene.fog.near = d*1.05; scene.fog.far = d*1.05+1300; } cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
     window.lmTarget = [target.x, target.y, target.z]; root.classList.add('ready'); return;
   }
   new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: '100px' }).observe(root);
