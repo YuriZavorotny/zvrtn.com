@@ -1170,42 +1170,115 @@ AB_AI = (
 )
 
 
+LM_CSS = ('<style>.lmw{margin:calc(64*var(--u)) var(--m) 0}.livemap{position:relative}.lm-stage{position:relative;aspect-ratio:2000/1100;overflow:hidden;cursor:grab;background:var(--bg)}'
+  '.lm-stage:active{cursor:grabbing}.lm-stage canvas{display:block;width:100%;height:100%}.lm-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
+  '.lm-lab{position:absolute;left:0;top:0;font-family:var(--mono);font-size:max(10px,calc(8*var(--u)));letter-spacing:.04em;text-transform:uppercase;color:#55544f;white-space:nowrap;transition:opacity .3s;text-shadow:0 0 3px #fbfaf7,0 0 3px #fbfaf7}'
+  '.lm-lab.z{color:#000;background:#fff;padding:3px 7px;text-shadow:none;border-radius:2px}.lm-lab.z.off{color:#86857f}'
+  '.lm-hud{position:absolute;left:calc(18*var(--u));top:calc(18*var(--u));background:#fff;padding:calc(14*var(--u)) calc(16*var(--u));display:grid;grid-template-columns:auto auto;gap:6px 22px;font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em}'
+  '.lm-hud b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.lm-hud i{display:inline-block;width:.75em;height:.75em;margin-right:.6em;vertical-align:-.05em;border:1px solid #111}'
+  '.lm-layers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lm-layers button{font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border:1px solid var(--line);background:transparent;color:#86857f;cursor:pointer}'
+  '.lm-layers button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.livemap.fail .lm-stage{background:url(v/sweed-livemap.jpg) center/cover}'
+  '@media (max-width:700px){.lmw{margin:40px 0 0}.lm-stage{aspect-ratio:4/5}.lm-hud{left:10px;top:10px;gap:4px 14px}.lm-layers{padding:0 var(--m)}.lmw .cap{padding:0 var(--m)}}</style>')
+LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage"><div class="lm-labs"></div>'
+  '<div class="lm-hud"><span><i style="background:#f5b641"></i>On the way</span><b data-k="way">0</b><span><i style="background:#111"></i>Stopped</span><b data-k="stop">0</b>'
+  '<span><i style="background:#22a25c"></i>Roving</span><b data-k="rove">0</b><span><i style="background:#22a25c;border-radius:50%"></i>Delivered</span><b data-k="done">0</b></div></div>'
+  '<div class="lm-layers" role="group" aria-label="Map layers"><button data-layer="zones" aria-pressed="true">Zones</button><button data-layer="exc" aria-pressed="true">Exceptions</button>'
+  '<button data-layer="cour" aria-pressed="true">Couriers</button><button data-layer="ord" aria-pressed="true">Orders</button><button data-layer="bld" aria-pressed="true">Buildings</button></div></div>'
+  '<p class="lbl gray cap">A live simulation on real streets: downtown San Diego, the area used in the delivery mocks. Zones, exceptions and couriers follow the designs. On a computer, drag to rotate. Map data © OpenStreetMap contributors</p></div>'
+  '<script type="module" src="js/livemap.js"></script>')
+
+def _pin(fill="#fff", stroke="#111", txt="", badge=False, tc="#fff"):
+    s = ('<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><path d="M22 53C22 53 5 33 5 20A17 17 0 1 1 39 20C39 33 22 53 22 53Z" fill="%s" stroke="%s" stroke-width="3"/>' % (fill, stroke))
+    if txt: s += '<text x="22" y="26" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="700" font-size="15" fill="%s">%s</text>' % (tc, txt)
+    if badge: s += '<circle cx="35" cy="9" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="35" y="13.5" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="700" font-size="12" fill="#111">!</text>'
+    return s + '</svg>'
+def _sq(fill, stroke="#111", badge=False):
+    s = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><rect x="8" y="16" width="28" height="28" fill="%s" stroke="%s" stroke-width="3.5"/>' % (fill, stroke)
+    if badge: s += '<circle cx="36" cy="14" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="36" y="18.5" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="700" font-size="12" fill="#111">!</text>'
+    return s + '</svg>'
+_CLU = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circle cx="22" cy="28" r="18" fill="#111"/><text x="22" y="33" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="600" font-size="13" fill="#fff">12</text></svg>'
+_HOME = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circle cx="22" cy="28" r="18" fill="#1b7073"/><path d="M14 29 22 21 30 29M17 27V36H27V27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>'
+def _mk(rows):
+    return '<div class="mk">' + "".join('<div class="mk-i">%s<span class="lbl">%s</span></div>' % (svg, esc(t)) for svg, t in rows) + '</div>'
+MARKERS = ('<div class="mkw"><div><p class="lbl gray">Orders</p>' + _mk([(_pin(), "Scheduled"), (_pin("#111"), "Unscheduled"), (_pin("#111", txt="A"), "ASAP"), (_pin("#111", txt="E"), "Express"),
+           (_pin(badge=True), "Needs attention"), (_CLU, "A group of orders"), (_HOME, "Store")]) + '</div>'
+           '<div><p class="lbl gray">Couriers</p>' + _mk([(_sq("#f5b641"), "On the way"), (_sq("#111"), "Stopped"), (_sq("#fff"), "Idle"), (_sq("#22a25c"), "Roving"),
+           (_sq("#e23a4e"), "Emergency"), (_sq("#fff", badge=True), "Late or delayed")]) + '</div></div>')
+MK_CSS = ('<style>.mkw{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));margin-top:calc(40*var(--u));background:#fff;padding:calc(34*var(--u)) calc(36*var(--u))}'
+  '.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:18px}.mk-i{display:flex;align-items:center;gap:10px}.mk-i svg{flex:none;width:34px;height:44px}'
+  '@media (max-width:700px){.mkw{grid-template-columns:1fr;padding:24px 20px}.mk{grid-template-columns:1fr 1fr}}'
+  '.sch{margin-top:calc(40*var(--u));background:#fff;padding:calc(30*var(--u)) calc(32*var(--u))}.sch-r{display:grid;grid-template-columns:42px 1fr;align-items:center;height:30px}'
+  '.sch-r .lbl{color:#86857f}.sch-b{position:relative;height:6px;display:grid;grid-template-columns:repeat(24,1fr);gap:3px}.sch-b i{border-radius:3px}.sch-b i.c{background:#e2e0db;height:3px;align-self:center}.sch-b i.g{background:#22a25c}.sch-b i.r{background:#e23a4e}'
+  '.sch-h{display:grid;grid-template-columns:42px repeat(6,1fr);margin-bottom:10px}.sch-h span{font-family:var(--mono);font-size:max(10px,calc(8*var(--u)));color:#86857f}'
+  '.sch-k{display:flex;gap:20px;margin-top:16px}.sch-k i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.6em;vertical-align:-.05em}'
+  '.feat{margin-top:calc(40*var(--u));border-top:1px solid var(--line)}.feat>div{display:grid;grid-template-columns:1fr 1.25fr;gap:calc(30*var(--u));padding:16px 0;border-bottom:1px solid var(--line)}'
+  '.feat b{font-weight:500}.feat p{margin:0;color:var(--soft)}@media (max-width:700px){.feat>div{grid-template-columns:1fr;gap:4px}}</style>')
+def _sched():
+    wk = "cccc" + "rrrr" + "g"*9 + "rr" + "ggg" + "r" + "c"
+    fr = "cccc" + "rrrr" + "g"*9 + "g" + "rgg" + "rr" + "c"
+    we = "cc" + "rrrrrr" + "g"*15 + "c"
+    rows = [("MO", wk), ("TU", fr), ("WE", fr), ("TH", wk), ("FR", wk), ("SA", we), ("SU", we)]
+    h = '<div class="sch-h"><span></span>' + "".join("<span>%s</span>" % x for x in ["12 AM", "4 AM", "8 AM", "12 PM", "4 PM", "8 PM"]) + '</div>'
+    return ('<div class="sch">' + h + "".join('<div class="sch-r"><span class="lbl">%s</span><div class="sch-b">%s</div></div>' % (d, "".join('<i class="%s"></i>' % c for c in r)) for d, r in rows)
+            + '<div class="sch-k lbl"><span><i style="background:#22a25c"></i>Delivery windows</span><span><i style="background:#e23a4e"></i>Blocked windows</span></div></div>')
+FEAT = [("Route and zone compliance", "Zones drawn on the map, exception zones and blocked addresses in the Delivery settings"),
+        ("Delivery scheduling", "A weekly schedule per zone, time windows and cut-off rules"),
+        ("Manifests", "Scanning every package and case against the manifest before a trip starts"),
+        ("Planned against actual routes, delays, emergencies", "Late banners and alerts in Dispatch, the emergency button and stops in the courier app"),
+        ("Customer and order verification", "ID and medical card checks at the door, required documents per order type"),
+        ("Trip and vehicle management", "Trips, vehicles that are regional or tied to stores, assignment from the map"),
+        ("Communication and payment", "Call and chat with the customer, signature and tip, AeroPay checkout, a failed payment")]
+FEATS = ('<div class="feat">' + "".join('<div><b>%s</b><p>%s</p></div>' % (esc(a), esc(b)) for a, b in FEAT) + '</div>'
+         '<a class="lbl ul lk" href="https://www.sweedpos.com/delivery" target="_blank" rel="noopener">Sweed delivery features%s</a>' % ICO_OUT)
+def _img(src, alt, ar):
+    return '<div class="vshot" style="margin-top:0"><img src="%s" alt="%s" style="display:block;width:100%%;height:auto;aspect-ratio:%s" loading="lazy" decoding="async"></div>' % (src, esc(alt), ar)
+def _vid(n, label):
+    return '<div class="vshot" style="margin-top:0"><video src="v/%s.mp4" poster="v/%s.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video></div>' % (n, n, esc(label))
+def _cap(t): return '<p class="lbl gray cap">%s</p>' % esc(t)
+def _txt(*p, after=""): return '<div style="margin-top:calc(40*var(--u))">' + body(ps(*p), after) + '</div>'
+
 PULLS.update({
   "Zones on a map": "A store draws where it delivers, and when.",
-  "Dispatch on one screen": "Dispatch sees every order and every courier on the same map.",
-  "A courier’s day in one app": "Everything a courier does, from clock-in to signature, happens in one app.",
+  "Where delivery stops": "A zone is not enough. Some places inside it must stay out.",
+  "One visual language for the map": "Every state of an order or a courier has its own mark.",
+  "Dispatch on one screen": "Every order and every courier on the same map.",
+  "When a route does not fit": "The system says what went wrong and offers a way out.",
+  "A courier’s day in one app": "The map is the main screen. Everything else is one tap away.",
   "Orders in a zone, no route": "Not every order needs a planned route.",
-  "Where it runs": "Delivery runs wherever a store runs on Sweed.",
+  "What Sweed sells today": "Each line of Sweed’s public delivery page is a part of the product I designed.",
+  "Where delivery is legal": "Every state writes its own rules, and the product has to follow them.",
 })
-MAPS = (
-  study('<p class="state">Delivery on a map: zones for admins, a compliant route app for couriers</p>' +
-        body(ps("Cannabis delivery is regulated. Where a store may deliver, to whom, and along which route has to be controlled and provable. I designed all three parts of that: the Delivery settings in the admin portal, where stores draw zones, block addresses and assign vehicles, the dispatch map, where staff watch and assign orders, and the courier app that runs every order from clock-in to signature.",
-                "I was the only designer on this feature. Couriers had to keep working inside the Sweed app, because the route and the manifest have to stay in the system, so an ordinary navigator was not an option. The same map logic runs through all three: what the admin draws is what dispatch sees and what the courier is allowed to follow.")), "Case study") +
-  chapter("Zones on a map",
-      '<div class="vshot" style="margin-top:0"><video src="v/sweed-delivery-admin.mp4" poster="v/sweed-delivery-admin.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: delivery zones on a map, zone schedule and cut-off rules, exception zone, blocked addresses, documents and vehicles"></video></div>'
-      '<p class="lbl gray cap">Delivery settings: zones, schedule, exceptions, addresses, documents, vehicles</p>'
-      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("In Settings, Delivery, a store draws its zones on a map. A zone is a set of cities and postcodes with its own delivery fee, minimum order and a threshold for free delivery. Every zone has a weekly schedule, so one area can be served in the evening and another only at lunch."),
-      ul("Cut-off rules: how late before a time window an order can still be placed, set by conditions on the period and the cut-off point",
-         "Exception zones: a shape drawn over the map, such as a student campus, that takes its area out of delivery",
-         "Blocked addresses: a list uploaded from xlsx or csv, with a note such as a school",
-         "Vehicles and documents: each car is regional or tied to specific stores, and each order type has its own list of checked documents")) + '</div>') +
-  chapter("Dispatch on one screen",
-      '<div class="vshot" style="margin-top:0"><video src="v/sweed-dispatch.mp4" poster="v/sweed-dispatch.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view"></video></div>'
-      '<p class="lbl gray cap">Dispatch: orders on the map, couriers by status, alerts, table view</p>'
-      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("Dispatch is where the store watches deliveries as they happen. Orders are pins on the map, and the filters show them by status: stopped, idle, on the way or roving. A list of time windows shows how full each one is, and the same orders are available as a table.",
-                "Alt-click selects several pins at once, so a dispatcher can pick a group of orders and assign them in one go. Couriers are listed by status, with emergencies at the top. Alerts pull out the cases that need a person right now, such as a mechanical issue or a late delivery, and a chat with the courier is one click away.")) + '</div>') +
-  chapter("A courier’s day in one app",
-      '<div class="vshot" style="margin-top:0"><video src="v/sweed-courier-app.mp4" poster="v/sweed-courier-app.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough of the courier app: clock in, vehicle, trip, manifest, scanning, route, order, signature and payment, failed delivery, emergency, break"></video></div>'
-      '<p class="lbl gray cap">The courier app, from clock-in to a failed delivery and a break</p>'
-      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("A shift starts with taking a PIN pad terminal and choosing a vehicle. Then the courier scans every package and case against the manifest, and follows the trip stop by stop on the map, with a banner when an order is running late. At the door the app checks the customer’s ID, takes the signature and the tip, and collects the payment.",
-                "Things go wrong on the road, so the exits are designed too. Failing an order asks for a reason from a fixed list, an emergency button sounds an alarm, and a lunch break pauses the trip. Actions that are hard to undo, such as failing an order or closing a shift, need a hold instead of a tap.")) + '</div>') +
-  chapter("Orders in a zone, no route",
-      '<div class="vshot" style="margin-top:0"><video src="v/sweed-roving.mp4" poster="v/sweed-roving.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Roving: a courier on duty in a zone gets a new order and accepts it"></video></div>'
-      '<p class="lbl gray cap">Roving: a zone, a new order, accept or skip</p>'
-      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("Besides planned trips, I designed roving. The courier goes on duty in a zone, and orders reach them one by one. Each new order shows the address on the map, and the courier accepts it or skips it. An accepted order opens like any other stop on a trip.")) + '</div>') +
-  chapter("Where it runs", body(ps("Delivery is part of the platform, so it runs wherever a store uses Sweed: more than 30 retail chains, including Curaleaf and Verano.")) +
-      '<div style="margin-top:calc(40*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>' +
-      '<p class="lbl gray cap">Estimates from store counts and 2 to 3 couriers per store. Not every store delivers.</p>')
+MAPS = (MK_CSS +
+  study('<p class="state">Delivery on a map: zones for stores, dispatch for staff, a route app for couriers</p>' +
+        body(ps("Cannabis delivery in the US is regulated. Where a store may deliver, to whom, along which route and with how much cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed: the zone settings in the admin portal, the dispatch map where staff watch and assign orders, and the courier app that runs every order from clock-in to signature.",
+                "I was the only designer on this feature. Couriers had to keep working inside the Sweed app, because the route and the manifest have to stay in the system, so an ordinary navigator was not an option. One map logic runs through all three parts: what the admin draws is what dispatch sees and what the courier is allowed to follow.")) +
+        '<div style="margin-top:calc(48*var(--u))">' + nums([("38", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>' +
+        _cap("Store and courier counts are estimates from chain sizes and 2 to 3 couriers per store. Not every store delivers."), "Case study") +
+  LIVEMAP +
+  chapter("Zones on a map", _sched() + _cap("A zone’s weekly schedule, from the design mocks") +
+      _txt("In Settings, Delivery, a store draws its zones on the map. A zone is a set of cities and postcodes with its own delivery fee, minimum order and threshold for free delivery, and a zone can be switched off without deleting it.",
+           "Every zone has its own week. Delivery windows and blocked windows sit on one timeline per day, and cut-off rules decide how late an order can still get into a window: by a condition on the time left and a point before the start, after the start or before the end.")) +
+  chapter("Where delivery stops", _img("img/sweed-exception.jpg", "An exception zone drawn over the delivery map: a student campus", "2000/1114") + _cap("An exception zone drawn over the map") +
+      _txt("A zone is drawn by postcodes, but the rules are often about single places. So a store can draw an exception zone right on the map, like a student campus, and take it out of delivery.",
+           "Addresses that must never get a delivery, a school for example, live in a blocked list. Stores keep these lists in spreadsheets, so the list imports from xlsx or csv and keeps a note on why each address is there.")) +
+  chapter("One visual language for the map", MARKERS + _cap("The marker set from the dispatch mocks, redrawn") +
+      _txt("Dispatch shows dozens of orders and couriers at once, so the map needed a small, strict set of marks before any screen. Orders are pins and couriers are squares, so the two never mix. Fill says the order type, colour says the courier status, and a badge says something needs a person.",
+           "The same set runs through the filters, the legend and the lists next to the map, so a dispatcher reads the map without a key after the first day.")) +
+  chapter("Dispatch on one screen", _vid("sweed-dispatch", "Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view") + _cap("Dispatch: orders on the map, couriers by status, alerts, the table view") +
+      _txt("Dispatch is where a store watches deliveries as they happen. The map shows orders by time window, and a list next to it shows how full each window is. Alt-click selects several pins at once, so a dispatcher can pick a group of orders and assign them in one go.",
+           "Couriers are grouped by status, with emergencies at the top. Alerts pull out what needs a person right now, such as a mechanical issue or a late delivery, and a chat with the courier is one click away. The same orders are also there as a table.")) +
+  chapter("When a route does not fit", _img("img/sweed-optimize.jpg", "Editing a route by hand, and a warning that five orders cannot be delivered in time", "2000/1180") + _cap("Editing a route by hand, and orders that fall out of optimization") +
+      _txt("Routes are planned automatically, and a dispatcher can still change the order of stops by hand. The editor checks the trip as it changes: when the cash a courier would carry goes over the limit, it says by how much.",
+           "When some orders cannot be delivered in time, the system names them and offers three ways out: cancel the optimization, continue without those orders, or go back and change the settings.")) +
+  chapter("A courier’s day in one app", _vid("sweed-courier-app", "The courier app: the route on the map, the order, documents, signature and payment, then the next stop") + _cap("The courier app: route, order, documents, signature, payment, next stop") +
+      _txt("For a courier the map is the main screen. The route leads from the store to the next customer, and Navigate and Info are the only two buttons over it. At the door the app checks the customer’s ID and medical card, takes the signature and the tip, and collects the payment.",
+           "A shift starts with taking a PIN pad terminal, choosing a vehicle and scanning every package against the manifest. Things go wrong on the road, so the exits are designed too: failing an order asks for a reason from a fixed list, an emergency button sounds an alarm, and actions that are hard to undo need a hold instead of a tap.")) +
+  chapter("Orders in a zone, no route", _vid("sweed-roving", "Roving: a courier on duty in a zone gets a new order and accepts it") + _cap("Roving: a zone, a new order, accept or skip") +
+      _txt("Besides planned trips, I designed roving. The courier goes on duty in a zone and orders reach them one by one. Each new order shows the address on the map, and the courier accepts it or skips it. An accepted order opens like any other stop.")) +
+  chapter("What Sweed sells today", body(ps("Sweed’s public delivery page lists the features below. Each of them is a part of the product I designed, on the right.")) + FEATS) +
+  chapter("Where delivery is legal", _img("img/us-delivery.jpg", "Map of US states that allow cannabis delivery: recreational and medical, medical only, gifting only, none", "2000/1150") +
+      _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
+      _txt("Delivery rules change from state to state: who may deliver, when, with which documents and how much a customer may buy. That is why so much of the design is settings rather than fixed behaviour: zones, windows, documents and limits are set per store, and the courier app follows them."))
 )
 
 

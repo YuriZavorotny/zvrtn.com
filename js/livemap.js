@@ -1,0 +1,222 @@
+// Live delivery map: downtown San Diego from OpenStreetMap, zones and couriers from the Sweed delivery mocks.
+// A simulation on real streets. © OpenStreetMap contributors (ODbL).
+import * as THREE from './three.module.min.js';
+import { OrbitControls } from './OrbitControls.js';
+import { mergeGeometries } from './BufferGeometryUtils.js';
+
+const COL = {
+  ground: 0xe3e1dc, road: 0xfbfaf7, fwy: 0xffffff, bld: 0xdedbd4, park: 0xd3e0cc,
+  yellow: 0xf5b641, green: 0x22a25c, gray: 0x8d8f99, red: 0xe23a4e, teal: 0x1b7073,
+  onway: 0xf5b641, stopped: 0x111111, idle: 0xffffff, rove: 0x22a25c, emerg: 0xe23a4e, done: 0x22a25c
+};
+// zones drawn after the mocks (local metres, x east, y north)
+const ZONES = [
+  { id: 'Zone #1', c: COL.yellow, a: .34, p: [[-735, 2], [118, 2], [118, 210], [30, 300], [-300, 330], [-735, 330]] },
+  { id: 'Zone #2', c: COL.green, a: .24, p: [[-735, -465], [292, -465], [292, 2], [-735, 2]] },
+  { id: 'Zone #3', c: COL.green, a: .24, p: [[292, -820], [900, -820], [900, -232], [292, -232]] },
+  { id: 'Zone #4', c: COL.gray, a: .2, off: 1, p: [[-735, -820], [292, -820], [292, -465], [-735, -465]] }
+];
+const EXC = [
+  { id: 'Exception: Student campus', p: [[305, -62], [560, -62], [560, -232], [305, -232]] },
+  { id: 'Exception', p: [[40, -2], [40, -232], [205, -232]] }
+];
+const LABELS = [['Park Blvd', 292, -560], ['Broadway', -420, -466], ['Ash St', -470, 0], ['San Diego Fwy', -260, 395], ['5th Ave', -318, -640], ['G St', 520, -818]];
+
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+function shapeOf(pts) { const s = new THREE.Shape(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); return s; }
+function flat(geo, y) { geo.rotateX(-Math.PI / 2); geo.translate(0, y, 0); return geo; }
+
+function ribbon(pts, w, y) {           // polyline -> flat strip, in order, 6 vertices per segment
+  const pos = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    let dx = x2 - x1, dy = y2 - y1; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+    const nx = -dy * w / 2, ny = dx * w / 2, ex = dx * w / 2, ey = dy * w / 2;
+    const a = [x1 - nx - ex, y1 - ny - ey], b = [x1 + nx - ex, y1 + ny - ey], c = [x2 + nx + ex, y2 + ny + ey], d = [x2 - nx + ex, y2 - ny + ey];
+    for (const q of [a, c, b, a, d, c]) pos.push(q[0], y, -q[1]);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); return g;
+}
+
+export async function initLiveMap(root) {
+  const data = await fetch(root.dataset.src || 'js/sdmap.json').then(r => r.json());
+  const touch = matchMedia('(hover: none)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = root.querySelector('.lm-stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2));
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const bg = new THREE.Color(root.dataset.bg || '#ecebe8');
+  scene.fog = new THREE.Fog(bg, 2200, 4200);
+  const cam = new THREE.PerspectiveCamera(32, 1, 10, 8000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfcac0, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 400); scene.add(sun);
+
+  // ground, parks, roads
+  const [X0, X1, Y0, Y1] = data.box, cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshBasicMaterial({ color: COL.ground }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -.5, -cy); scene.add(ground);
+  const parks = data.P.map(f => { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); return flat(new THREE.ShapeGeometry(shapeOf(p)), .1); });
+  if (parks.length) scene.add(new THREE.Mesh(mergeGeometries(parks), new THREE.MeshBasicMaterial({ color: COL.park })));
+  const W = { 1: 3, 2: 8, 3: 10, 4: 12, 5: 16 }, rg = { 0: [], 1: [] };
+  for (const r of data.R) { const p = []; for (let i = 1; i < r.length; i += 2) p.push([r[i], r[i + 1]]); rg[r[0] === 5 ? 1 : 0].push(ribbon(p, W[r[0]], r[0] === 5 ? .4 : .25)); }
+  scene.add(new THREE.Mesh(mergeGeometries(rg[0]), new THREE.MeshBasicMaterial({ color: COL.road })));
+  if (rg[1].length) scene.add(new THREE.Mesh(mergeGeometries(rg[1]), new THREE.MeshBasicMaterial({ color: COL.fwy })));
+
+  // buildings
+  const bl = [];
+  for (const b of data.B) {
+    const p = []; for (let i = 1; i < b.length; i += 2) p.push([b[i], b[i + 1]]);
+    let area = 0; for (let i = 0; i < p.length; i++) { const [a1, a2] = p[i], [b1, b2] = p[(i + 1) % p.length]; area += a1 * b2 - b1 * a2; }
+    const h = b[0] || Math.min(28, 7 + Math.sqrt(Math.abs(area)) * .18 + (Math.abs(p[0][0] * 7 + p[0][1] * 13) % 9));
+    const g = new THREE.ExtrudeGeometry(shapeOf(p), { depth: h * .75, bevelEnabled: false }); g.rotateX(-Math.PI / 2); bl.push(g);
+  }
+  const blds = new THREE.Mesh(mergeGeometries(bl), new THREE.MeshLambertMaterial({ color: COL.bld })); scene.add(blds);
+
+  // zones and exceptions
+  const zg = new THREE.Group(), eg = new THREE.Group(); scene.add(zg, eg);
+  const outline = (p, c, y, w) => new THREE.Mesh(ribbon([...p, p[0]], w, y), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .9, depthWrite: false }));
+  for (const z of ZONES) {
+    zg.add(new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(z.p)), .8), new THREE.MeshBasicMaterial({ color: z.c, transparent: true, opacity: z.a, depthWrite: false })));
+    zg.add(outline(z.p, z.c, .9, 7));
+  }
+  for (const e of EXC) {
+    eg.add(new THREE.Mesh(flat(new THREE.ShapeGeometry(shapeOf(e.p)), 1), new THREE.MeshBasicMaterial({ color: COL.red, transparent: true, opacity: .3, depthWrite: false })));
+    eg.add(outline(e.p, COL.red, 1.1, 5));
+  }
+
+  // store
+  const [sx, sy] = data.S;
+  const store = new THREE.Group(); store.position.set(sx, 0, -sy); scene.add(store);
+  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(12, 12, 90, 24), new THREE.MeshLambertMaterial({ color: COL.teal })); pillar.position.y = 45; store.add(pillar);
+  const halo = new THREE.Mesh(new THREE.RingGeometry(20, 26, 48), new THREE.MeshBasicMaterial({ color: COL.teal, transparent: true, opacity: .6, depthWrite: false })); halo.rotation.x = -Math.PI / 2; halo.position.y = 1.5; store.add(halo);
+
+  // couriers, routes, orders
+  const cg = new THREE.Group(), og = new THREE.Group(); scene.add(cg, og);
+  // low-poly delivery van: proportions first, body / glass / wheels as separate parts
+  const vBody = new THREE.BoxGeometry(36, 15, 18), vCab = new THREE.BoxGeometry(12, 9, 17), vGlass = new THREE.BoxGeometry(2, 6, 15),
+        vWheel = new THREE.CylinderGeometry(4.2, 4.2, 3, 14), mDark = new THREE.MeshLambertMaterial({ color: 0x1a1a1a }), mGlass = new THREE.MeshLambertMaterial({ color: 0x2b3a40 });
+  vWheel.rotateX(Math.PI / 2);
+  function van(mat) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(vBody, mat); body.position.set(-4, 11.5, 0); g.add(body);
+    body.add(new THREE.LineSegments(new THREE.EdgesGeometry(vBody), new THREE.LineBasicMaterial({ color: 0x111111 })));
+    const cab = new THREE.Mesh(vCab, mat); cab.position.set(19, 8.5, 0); g.add(cab);
+    const gl = new THREE.Mesh(vGlass, mGlass); gl.position.set(25.2, 10, 0); g.add(gl);
+    for (const [x, z] of [[-14, 9], [-14, -9], [17, 9], [17, -9]]) { const w = new THREE.Mesh(vWheel, mDark); w.position.set(x, 4.2, z); g.add(w); }
+    g.scale.setScalar(1.15); return g;
+  }
+  const carGeo = null, pinHead = new THREE.SphereGeometry(13, 20, 14), pinStem = new THREE.ConeGeometry(6, 30, 12);
+  const C = data.C.map((c, k) => {
+    const pts = c.r, cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const rove = k === data.C.length - 1;
+    const base = rove ? COL.rove : COL.onway;
+    const plan = new THREE.Mesh(ribbon(pts, 7, 1.6), new THREE.MeshBasicMaterial({ color: base, transparent: true, opacity: .35, depthWrite: false }));
+    const doneG = ribbon(pts, 12, 1.8); const done = new THREE.Mesh(doneG, new THREE.MeshBasicMaterial({ color: base, transparent: true, opacity: .95, depthWrite: false }));
+    doneG.setDrawRange(0, 0);
+    const mat = new THREE.MeshLambertMaterial({ color: base });
+    const car = van(mat);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(16, 20, 40), new THREE.MeshBasicMaterial({ color: COL.emerg, transparent: true, opacity: 0, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 2;
+    cg.add(plan, done, car, ring);
+    const stops = c.s.map(i => {
+      const g = new THREE.Group(); const [x, y] = pts[i]; g.position.set(x, 0, -y);
+      const m = new THREE.MeshLambertMaterial({ color: 0xffffff }); const head = new THREE.Mesh(pinHead, m); head.position.y = 44;
+      const stem = new THREE.Mesh(pinStem, new THREE.MeshLambertMaterial({ color: 0x111111 })); stem.rotation.x = Math.PI; stem.position.y = 17;
+      g.add(head, stem); g.scale.setScalar(.001); og.add(g); return { g, m, i, d: cum[i] };
+    });
+    return { pts, cum, len: cum[cum.length - 1], plan, done, doneG, car, mat, ring, stops, base, rove, off: k * 9.5, speed: 34 + (k % 3) * 6 };
+  });
+
+  // HUD
+  const q = s => root.querySelector(s);
+  const hud = { way: q('[data-k=way]'), stop: q('[data-k=stop]'), rove: q('[data-k=rove]'), done: q('[data-k=done]') };
+  let delivered = 37;
+  const layers = { zones: zg, exc: eg, cour: cg, ord: og, bld: blds };
+  root.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); layers[b.dataset.layer].visible = on;
+    if (b.dataset.layer === 'cour') store.visible = true;
+  }));
+  const labels = LABELS.map(([t, x, y]) => { const e = document.createElement('span'); e.className = 'lm-lab'; e.textContent = t; q('.lm-labs').appendChild(e); return { e, v: new THREE.Vector3(x, 2, -y) }; });
+  const zlab = ZONES.map(z => { const e = document.createElement('span'); e.className = 'lm-lab z' + (z.off ? ' off' : ''); e.textContent = z.id + (z.off ? ' · disabled' : ''); q('.lm-labs').appendChild(e);
+    const xs = z.p.map(p => p[0]), ys = z.p.map(p => p[1]); return { e, v: new THREE.Vector3((Math.min(...xs) + Math.max(...xs)) / 2, 2, -(Math.min(...ys) + Math.max(...ys)) / 2) }; });
+
+  // camera and controls
+  const target = new THREE.Vector3(cx - 20, 0, -cy + 40);
+  const controls = new OrbitControls(cam, renderer.domElement);
+  controls.target.copy(target); controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
+  controls.minPolarAngle = .35; controls.maxPolarAngle = 1.05; controls.autoRotate = !still; controls.autoRotateSpeed = .35;
+  if (touch) controls.enabled = false;
+  cam.position.set(target.x - 500, 1900, target.z + 1150);
+  let intro = still ? 1 : 0;
+  const camEnd = cam.position.clone(), camStart = new THREE.Vector3(target.x, 2600, target.z + 60);
+
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < 700 ? 46 : 32; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  const v = new THREE.Vector3();
+  function place(list) {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    for (const l of list) { v.copy(l.v).project(cam); const vis = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
+      l.e.style.opacity = vis ? 1 : 0; l.e.style.transform = `translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h}px) translate(-50%,-50%)`; }
+  }
+
+  let t0 = performance.now(), last = t0, running = false, simT = 0;
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now; simT += still ? 0 : dt;
+    if (intro < 1) { intro = Math.min(1, intro + dt / 3.2); cam.position.lerpVectors(camStart, camEnd, ease(intro)); cam.lookAt(target); }
+    else controls.update();
+    halo.scale.setScalar(1 + .25 * Math.sin(simT * 3));
+    let n = { way: 0, stop: 0, rove: 0 };
+    for (const c of C) {
+      const cycle = c.len / c.speed + c.stops.length * 2.2 + 3;   // driving + stop dwell + rest at store
+      let t = ((simT + c.off) % cycle);
+      // travelled distance with dwell at each stop
+      let d = 0, state = c.rove ? 'rove' : 'way', tt = t;
+      let k = 0;
+      for (; k <= c.stops.length; k++) {
+        const segEnd = k < c.stops.length ? c.stops[k].d : c.len, segStart = k ? c.stops[k - 1].d : 0, dur = (segEnd - segStart) / c.speed;
+        if (tt < dur) { d = segStart + tt * c.speed; break; }
+        tt -= dur;
+        if (k < c.stops.length) { if (tt < 2.2) { d = segEnd; state = 'stop'; break; } tt -= 2.2; }
+        else { d = c.len; state = 'idle'; }
+      }
+      // position
+      let i = 1; while (i < c.cum.length - 1 && c.cum[i] < d) i++;
+      const s0 = c.cum[i - 1], s1 = c.cum[i], kk = s1 > s0 ? (d - s0) / (s1 - s0) : 0;
+      const [x0, y0] = c.pts[i - 1], [x1, y1] = c.pts[i];
+      c.car.position.x = lerp(x0, x1, kk); c.car.position.z = -lerp(y0, y1, kk);
+      const ang = Math.atan2(-(y1 - y0), x1 - x0); c.car.rotation.y = -ang;
+      c.ring.position.x = c.car.position.x; c.ring.position.z = c.car.position.z;
+      c.doneG.setDrawRange(0, (i - 1) * 6 + 6 * (kk > 0 ? 1 : 0));
+      // emergency once a cycle on courier 2
+      const em = C.indexOf(c) === 2 && t > cycle * .42 && t < cycle * .42 + 3.5;
+      const col = em ? COL.emerg : state === 'stop' ? COL.stopped : state === 'idle' ? COL.idle : c.base;
+      c.mat.color.setHex(col); c.ring.material.opacity = em ? .5 + .4 * Math.sin(simT * 10) : 0;
+      if (state === 'idle') c.doneG.setDrawRange(0, 0);
+      if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
+      // orders: appear before the courier reaches them, turn green when delivered
+      c.stops.forEach((s, j) => {
+        const reached = d >= s.d && (state !== 'idle');
+        const appear = Math.min(1, t / .8);
+        const doneNow = state === 'stop' && k === j;
+        if (state === 'idle') { s.g.scale.setScalar(Math.max(.001, 1 - (t - (cycle - 3)) / .6)); return; }
+        s.g.scale.setScalar(Math.max(.001, ease(appear)) * (doneNow ? 1 + .15 * Math.sin(simT * 8) : 1));
+        s.m.color.setHex(reached ? COL.done : (j === k ? COL.onway : 0xffffff));
+        if (doneNow && !s.counted) { s.counted = true; delivered++; }
+        if (!reached) s.counted = false;
+      });
+    }
+    if (hud.way) { hud.way.textContent = n.way; hud.stop.textContent = n.stop; hud.rove.textContent = n.rove; hud.done.textContent = delivered; }
+    renderer.render(scene, cam); place(labels); place(zlab);
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: '100px' }).observe(root);
+  root.classList.add('ready');
+}
+
+document.querySelectorAll('.livemap').forEach(el => initLiveMap(el).catch(e => { el.classList.add('fail'); console.error(e); }));
