@@ -10,6 +10,7 @@ const COL = {
   onway: 0xf5b641, stopped: 0x111111, idle: 0xffffff, rove: 0x22a25c, emerg: 0xe23a4e, done: 0x22a25c
 };
 // zones drawn after the mocks (local metres, x east, y north)
+const PINC = [0xf5b641, 0x22a25c, 0xe23a4e, 0x3d7be0];
 const ZONES = [
   { id: 'Zone #1', c: COL.yellow, a: .34, p: [[-735, 2], [118, 2], [118, 210], [30, 300], [-300, 330], [-735, 330]] },
   { id: 'Zone #2', c: COL.green, a: .24, p: [[-735, -465], [292, -465], [292, 2], [-735, 2]] },
@@ -17,8 +18,7 @@ const ZONES = [
   { id: 'Zone #4', c: COL.gray, a: .2, off: 1, p: [[-735, -820], [292, -820], [292, -465], [-735, -465]] }
 ];
 const EXC = [
-  { id: 'Exception: Student campus', p: [[305, -62], [560, -62], [560, -232], [305, -232]] },
-  { id: 'Exception', p: [[40, -2], [40, -232], [205, -232]] }
+  { id: 'Exception: Student campus', p: [[305, -62], [560, -62], [560, -232], [305, -232]] }
 ];
 const LABELS = [];
 
@@ -139,28 +139,32 @@ export async function initLiveMap(root) {
     const car = van(mat);
     const ring = new THREE.Mesh(new THREE.RingGeometry(16, 20, 40), new THREE.MeshBasicMaterial({ color: COL.emerg, transparent: true, opacity: 0, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 2;
     cg.add(plan, done, car, ring);
-    const stops = c.s.map(i => {
+    let j0 = 0; const stops = c.s.map(i => {
       const g = new THREE.Group(); const [x, y] = pts[i]; g.position.set(x, 0, -y);
       const m = new THREE.MeshLambertMaterial({ color: 0xffffff }); const head = new THREE.Mesh(pinHead, m); head.position.y = 40; m.side = THREE.DoubleSide;
       const stem = new THREE.Mesh(pinStem, m); stem.rotation.x = Math.PI; stem.position.y = 20.6;
-      g.add(head, stem); g.scale.setScalar(.001); og.add(g); return { g, m, i, d: cum[i] };
+      const pc = PINC[(k * 3 + j0++) % 4]; m.color.setHex(pc); g.add(head, stem); g.scale.setScalar(.001); og.add(g); return { g, m, i, d: cum[i], pc };
     });
     return { pts, cum, len: cum[cum.length - 1], plan, done, doneG, car, mat, ring, stops, base, rove, off: k * 9.5, speed: 34 + (k % 3) * 6 };
   });
 
   // status bubbles over couriers (capture only)
   const BUB = !!(window.LM_CAPTURE && window.LM_CAPTURE.bubbles);
-  function bubTex(txt, bgc) {
-    const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '600 40px "Inter Tight", Inter, Arial';
-    const w = Math.ceil(g.measureText(txt).width) + 48; c.width = w; c.height = 76;
-    g.font = '600 40px "Inter Tight", Inter, Arial'; g.fillStyle = bgc; const r = 30;
-    g.beginPath(); g.moveTo(r, 4); g.arcTo(w - 4, 4, w - 4, 72, r); g.arcTo(w - 4, 72, 4, 72, r); g.arcTo(4, 72, 4, 4, r); g.arcTo(4, 4, w - 4, 4, r); g.fill();
-    const dk = new THREE.Color(bgc).multiplyScalar(0.32); g.fillStyle = '#' + dk.getHexString(); g.textBaseline = 'middle'; g.fillText(txt, 24, 40);
-    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return { t, a: w / 76 };
+  const NAMES = ['John Doe', 'Jane Roe', 'Alex Kim', 'Sam Lee', 'Maria Diaz', 'Leo Park', 'Nina Cole'], TRIPS = ['#82382', '#53248', '#61907', '#47215', '#90433', '#38562', '#72014'];
+  function bubTex(top, txt, bgc) {
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    g.font = '500 30px "Inter Tight", Inter, Arial'; const w1 = g.measureText(top).width; g.font = '600 42px "Inter Tight", Inter, Arial'; const w2 = g.measureText(txt).width;
+    const w = Math.ceil(Math.max(w1, w2)) + 52, h = 112; c.width = w; c.height = h; const r = 18;
+    g.fillStyle = bgc; g.beginPath(); g.moveTo(r, 4); g.arcTo(w - 4, 4, w - 4, h - 4, r); g.arcTo(w - 4, h - 4, 4, h - 4, r); g.arcTo(4, h - 4, 4, 4, r); g.arcTo(4, 4, w - 4, 4, r); g.fill();
+    const base = new THREE.Color(bgc), dk = base.clone().multiplyScalar(0.18), mid = base.clone().multiplyScalar(0.36);
+    g.textBaseline = 'alphabetic'; g.font = '500 30px "Inter Tight", Inter, Arial'; g.fillStyle = '#' + mid.getHexString(); g.fillText(top, 26, 42);
+    g.font = '600 42px "Inter Tight", Inter, Arial'; g.fillStyle = '#' + dk.getHexString(); g.fillText(txt, 26, 88);
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return { t, a: w / h };
   }
   if (BUB) C.forEach((c, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, transparent: true })); sp.renderOrder = 10; c.bub = sp; c.bubKey = ''; scene.add(sp); });
   function setBub(c, key, txt, col) {
-    if (c.bubKey === key) return; c.bubKey = key; const b = bubTex(txt, col);
+    const hex = '#' + new THREE.Color(c.col).getHexString(); key += hex; if (c.bubKey === key) return; c.bubKey = key; const ki = C.indexOf(c);
+    const b = bubTex(NAMES[ki % 7] + ' · ' + TRIPS[ki % 7], txt, hex === '#111111' ? '#d9d6cf' : hex);
     if (c.bub.material.map) c.bub.material.map.dispose(); c.bub.material.map = b.t; c.bub.material.needsUpdate = true; c.bubA = b.a;
   }
 
@@ -232,13 +236,16 @@ export async function initLiveMap(root) {
       c.doneG.setDrawRange(0, (i - 1) * 6 + 6 * (kk > 0 ? 1 : 0));
       // emergency once a cycle on courier 2
       const em = C.indexOf(c) === 2 && t > cycle * .42 && t < cycle * .42 + 3.5;
-      const col = em ? COL.emerg : state === 'stop' ? COL.stopped : state === 'idle' ? COL.idle : c.base;
+      let lastPin = -1; c.stops.forEach((st, j) => { if (d >= st.d - 1) lastPin = j; });
+      const col = em ? COL.emerg : state === 'idle' ? COL.idle : (lastPin >= 0 ? c.stops[lastPin].pc : c.base); c.col = col;
       c.mat.color.setHex(col); c.ring.material.opacity = em ? .5 + .4 * Math.sin(simT * 10) : 0;
       if (state === 'idle') c.doneG.setDrawRange(0, 0);
       if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
       if (BUB) {
         c.bub.position.set(c.car.position.x, 48, c.car.position.z);
-        { const ki0 = C.indexOf(c), on = (simT - 9.4 - ki0 * 0.85) / 0.35; c.bub.visible = on > 0; if (c.bub.material.map) { const sc = Math.min(1, Math.max(0, on)); const e = 1 - Math.pow(1 - sc, 3); c.bub.scale.set(26 * c.bubA * e, 26 * e, 1); } }
+        { const ki0 = C.indexOf(c), per = C.length * 1.6, ph = ((simT - 9.4 - ki0 * 1.6) % per + per) % per, live = simT - 9.4 - ki0 * 1.6 > 0;
+          const sc = !live ? 0 : ph < .35 ? ph / .35 : ph < 4.6 ? 1 : ph < 4.95 ? 1 - (ph - 4.6) / .35 : 0; c.bub.visible = sc > 0;
+          if (c.bub.material.map) { const e = 1 - Math.pow(1 - sc, 3); c.bub.scale.set(34 * c.bubA * e, 34 * e, 1); } c.bub.position.y = 56; }
         const ki = C.indexOf(c), left = Math.max(1, Math.round((c.len - d) / c.speed / 6));
         if (em) setBub(c, 'em', 'Emergency', '#e23a4e');
         else if (state === 'stop') setBub(c, 'st' + k, ['Delivering', 'ID check', '$56.21 paid', 'Signed'][(k + ki) % 4], '#d9d6cf');
@@ -253,7 +260,7 @@ export async function initLiveMap(root) {
         const doneNow = state === 'stop' && k === j;
         if (state === 'idle') { s.g.scale.setScalar(Math.max(.001, 1 - (t - (cycle - 3)) / .6)); return; }
         s.g.scale.setScalar(Math.max(.001, ease(appear)) * (doneNow ? 1 + .15 * Math.sin(simT * 8) : 1));
-        s.m.color.setHex(reached ? COL.done : (j === k ? COL.onway : 0xffffff));
+
         if (doneNow && !s.counted) { s.counted = true; delivered++; }
         if (!reached) s.counted = false;
       });
