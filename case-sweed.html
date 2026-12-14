@@ -537,7 +537,7 @@ const set=(t,k)=>{const w=t.w*k;t.i.style.width=w+"%";t.m.style.left="calc("+w+"
 T.forEach(t=>set(t,0));const ease=k=>1-Math.pow(1-k,3);
 new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const s=performance.now();
  (function f(n){let done=true;T.forEach(t=>{const k=Math.max(0,Math.min(1,((n-s)/1000-t.at)/1.5));if(k<1)done=false;set(t,ease(k))});if(!done)requestAnimationFrame(f)})(s)},{threshold:.4}).observe(W);
-})();</script></div>
+})();</script><a class="lbl ul lk" href="https://finance.yahoo.com/technology/ai/articles/sweed-launches-ai-powered-smart-120000915.html" target="_blank" rel="noopener">Launch coverage on Yahoo Finance<svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19L19 5"/><path d="M8.5 5H19v10.5"/></svg></a></div>
   </section>
   <section class="study" id="cs2">
     <p class="lbl gray">Across the platform</p>
@@ -562,10 +562,6 @@ new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disc
   <section class="chap">
     <div class="ct"><p class="lbl gray">09</p><h3>Dashboard / Reports / Money / Inventory</h3></div>
     <div><p class="pull">Rather than designing one-off pages, I worked at the system level.</p><div class="body "><p>These are the core operational modules of the portal that store managers and back-office teams use every day. Dashboard shows at a glance how the store and its campaigns are performing. Reports is where analysts build and save their own views, such as gross sales by day. Money controls cash: shifts, cash drawers and the gap between expected and actual amounts. Inventory covers purchases, counts and transfers between locations.</p><p>When I joined, these areas were already live and growing fast across several product streams. I refined and extended the existing UX and kept the modules consistent as new features arrived. Much of it came down to data hierarchy and edge cases: a report builder with metrics, intervals, filters and grouping side by side, a Shifts list where every difference between expected and actual cash is visible at a glance, and Purchases and Transfers with statuses that are easy to scan.</p><p>Rather than designing one-off pages, I worked at the system level, so each change fit a cohesive logic shared across the portal.</p></div><div class="vshot"><video src="v/sweed-operations.mp4" poster="v/sweed-operations.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: Dashboard, Reports, Money and Inventory"></video></div></div>
-  </section>
-  <section class="study">
-    <p class="lbl gray">Launch</p>
-    <h2>Launched after I left</h2><div class="body "><p>In August 2026, after I finished my work at Sweed, the A/B testing with Sweed AI went into open testing with customers, as part of Sweed&#x27;s AI marketing launch.</p></div><a class="lbl ul lk" href="https://finance.yahoo.com/technology/ai/articles/sweed-launches-ai-powered-smart-120000915.html" target="_blank" rel="noopener">Launch coverage on Yahoo Finance<svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19L19 5"/><path d="M8.5 5H19v10.5"/></svg></a>
   </section>
   <nav class="pn">
     <a class="pv" href="case-profi.html"><span class="lbl gray">Previous</span><span class="n"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span>Profi</span></a>

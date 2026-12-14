@@ -1165,7 +1165,8 @@ AB_AI = (
   chapter("A test is a property of the step", body(ps("Instead of a separate tool, A/B testing became a checkbox on the email step. Turning it on opens the settings right in the side panel: the share of the segment that gets the test, the winning metric such as order placed rate, the test duration, and what the rest of the audience receives.",
       "Variants sit in a table below the settings, and the canvas marks the step as a test, so it reads at a glance even in a long flow.")) + "") +
   chapter("What changed", body(ps("Curaleaf, one of the largest cannabis retailers in the US, ran its email campaigns with A/B testing in November and December 2024. Click-through rate grew by 12%.")) +
-      ab_bars([("Order-placed rate", 9, 26, "9%", "26%"), ("Open rate", 18, 21.5, "~18%", "21.5%"), ("Median revenue per user", 140, 167, "$140", "$167")]))
+      ab_bars([("Order-placed rate", 9, 26, "9%", "26%"), ("Open rate", 18, 21.5, "~18%", "21.5%"), ("Median revenue per user", 140, 167, "$140", "$167")]) +
+      ('<a class="lbl ul lk" href="https://finance.yahoo.com/technology/ai/articles/sweed-launches-ai-powered-smart-120000915.html" target="_blank" rel="noopener">Launch coverage on Yahoo Finance%s</a>' % ICO_OUT))
 )
 
 
@@ -1229,9 +1230,7 @@ def content(slug):
         def ren(m):
             n[0] += 1; return '<p class="lbl gray">%02d</p>' % n[0]
         s = re.sub(r'(?<=<div class="ct">)<p class="lbl gray">\d\d</p>', ren, s)
-        return s + study('<p class="state">Launched after I left</p>' + body(ps(
-            "In August 2026, after I finished my work at Sweed, the A/B testing with Sweed AI went into open testing with customers, as part of Sweed's AI marketing launch.")) +
-            ('<a class="lbl ul lk" href="https://finance.yahoo.com/technology/ai/articles/sweed-launches-ai-powered-smart-120000915.html" target="_blank" rel="noopener">Launch coverage on Yahoo Finance%s</a>' % ICO_OUT), "Launch")
+        return s
     if slug == "microsoft-azure":
         return (
           company(body(ps("Microsoft Azure is one of the world’s largest cloud platforms, used across enterprises and engineering teams globally. At this scale, even internal tools must meet strict reliability, governance and security standards, because small UX decisions impact thousands of users and downstream workflows."))) +
