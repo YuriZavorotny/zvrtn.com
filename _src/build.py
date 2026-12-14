@@ -1179,7 +1179,7 @@ LM_CSS = ('<style>.lmw{margin:calc(64*var(--u)) var(--m) 0}.livemap{position:rel
   '.lm-layers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lm-layers button{font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border:1px solid var(--line);background:transparent;color:#86857f;cursor:pointer}'
   '.lm-layers button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.livemap.fail .lm-stage{background:url(v/sweed-livemap.jpg) center/cover}'
   '@media (max-width:700px){.lmw{margin:40px 0 0}.lm-stage{aspect-ratio:4/5}.lm-hud{left:10px;top:10px;gap:4px 14px}.lm-layers{padding:0 var(--m)}.lmw .cap{padding:0 var(--m)}}</style>')
-LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage"><div class="lm-labs"></div>'
+LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage" role="img" aria-label="Simulated delivery zones and couriers on downtown San Diego streets"><div class="lm-labs"></div>'
   '<div class="lm-hud"><span><i style="background:#f5b641"></i>On the way</span><b data-k="way">0</b><span><i style="background:#111"></i>Stopped</span><b data-k="stop">0</b>'
   '<span><i style="background:#22a25c"></i>Roving</span><b data-k="rove">0</b><span><i style="background:#22a25c;border-radius:50%"></i>Delivered</span><b data-k="done">0</b></div></div>'
   '<div class="lm-layers" role="group" aria-label="Map layers"><button data-layer="zones" aria-pressed="true">Zones</button><button data-layer="exc" aria-pressed="true">Exceptions</button>'
@@ -1214,7 +1214,7 @@ MK_CSS = ('<style>.mkw{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*va
   '.grw{margin-top:calc(48*var(--u));max-width:640px}.grw-r{display:grid;grid-template-columns:52px 1fr;align-items:center;margin-top:14px}.grw-t{position:relative;height:calc(20*var(--u));min-height:20px}.grw-t i{position:absolute;left:0;top:0;bottom:0;background:#000;border-radius:4px}.grw-t em{position:absolute;top:50%;translate:0 -50%;font-style:normal;font-family:var(--mono);font-size:max(13px,calc(10*var(--u)));left:calc(var(--w,0%) + 10px)}'
   '.feat{margin-top:calc(40*var(--u));border-top:1px solid var(--line)}.feat>div{display:grid;grid-template-columns:1fr 1.25fr;gap:calc(30*var(--u));padding:16px 0;border-bottom:1px solid var(--line)}'
   '.feat b{font-weight:500}.feat p{margin:0;color:var(--soft)}@media (max-width:700px){.feat>div{grid-template-columns:1fr;gap:4px}}</style>')
-GROW = ('<div class="grw"><p class="lbl gray">Delivery orders, growth year over year</p>' + "".join(
+GROW = ('<div class="grw"><p class="lbl gray">Delivery orders on the platform, growth year over year</p>' + "".join(
     '<div class="grw-r"><span class="lbl">%s</span><div class="grw-t"><i style="width:%s%%"></i><em style="left:calc(%s%% + 12px)">+%s%%</em></div></div>' % (y, v*5, v*5, v) for y, v in [(2023, 10), (2024, 12), (2025, 15)]) + '</div>')
 def _sched():
     wk = "cccc" + "rrrr" + "g"*9 + "rr" + "ggg" + "r" + "c"
@@ -1241,32 +1241,35 @@ def _cap(t): return '<p class="lbl gray cap">%s</p>' % esc(t)
 def _txt(*p, after=""): return '<div style="margin-top:calc(40*var(--u))">' + body(ps(*p), after) + '</div>'
 
 PULLS.update({
-  "Zones on a map": "A store draws where it delivers, and when.",
-  "Where delivery stops": "A zone is not enough. Some places inside it must stay out.",
+  "Zones and their week": "A store sets where it delivers, and when.",
+  "Where delivery stops": "Some places inside a zone must stay out.",
   "One visual language for the map": "Every state of an order or a courier has its own mark.",
-  "Dispatch on one screen": "Every order and every courier on the same map.",
+  "Dispatch on one screen": "A dispatcher’s whole shift happens on one map.",
   "When a route does not fit": "The system says what went wrong and offers a way out.",
-  "A courier’s day in one app": "The map is the main screen. Everything else is one tap away.",
+  "A courier’s day in one app": "One app from clock-in to signature.",
   "Orders in a zone, no route": "Not every order needs a planned route.",
-  "What Sweed sells today": "Each line of Sweed’s public delivery page is a part of the product I designed.",
+  "What Sweed sells today": "The public feature list, line by line.",
   "Where delivery is legal": "Every state writes its own rules, and the product has to follow them.",
 })
 MAPS = (MK_CSS +
   study('<p class="state">Delivery on a map: zones for stores, dispatch for staff, a route app for couriers</p>' +
         body(ps("Cannabis delivery in the US is regulated. Where a store may deliver, to whom, along which route and with how much cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed: the zone settings in the admin portal, the dispatch map where staff watch and assign orders, and the courier app that runs every order from clock-in to signature.",
-                "I was the only designer on this feature. Couriers had to keep working inside the Sweed app, because the route and the manifest have to stay in the system, so an ordinary navigator was not an option. One map logic runs through all three parts: what the admin draws is what dispatch sees and what the courier is allowed to follow.")) +
+                "I was the only designer on this feature. Couriers had to keep working inside the Sweed app, because the route and the manifest have to stay in the system, so an ordinary navigator was not an option. I worked from scenarios rather than screens: a store deciding where it delivers, a dispatcher running a shift, a courier on the road. One map logic runs through all three: what the admin draws is what dispatch sees and where the courier is allowed to deliver.")) +
         '<div style="margin-top:calc(48*var(--u))">' + nums([("38", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>' +
         _cap("Store and courier counts are estimates from chain sizes and 2 to 3 couriers per store. Not every store delivers.") + GROW, "Case study") +
   LIVEMAP +
-  chapter("Zones on a map", _sched() + _cap("A zone’s weekly schedule, from the design mocks") +
-      _txt("In Settings, Delivery, a store draws its zones on the map. A zone is a set of cities and postcodes with its own delivery fee, minimum order and threshold for free delivery, and a zone can be switched off without deleting it.",
+  chapter("Where delivery is legal", _img("img/us-delivery.jpg", "Map of US states that allow cannabis delivery: recreational and medical, medical only, gifting only, none", "2000/1150") +
+      _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
+      _txt("Delivery rules change from state to state: who may deliver, when, with which documents and how much a customer may buy. That is why so much of the design is settings rather than fixed behavior: zones, windows, documents and limits are set per store, and the courier app follows them.")) +
+  chapter("Zones and their week", _sched() + _cap("A zone’s weekly schedule, from the design mocks") +
+      _txt("In Settings, Delivery, a store builds its zones from cities and ZIP codes and sees them on the map. Each zone has its own delivery fee, minimum order and threshold for free delivery, and a zone can be switched off without deleting it.",
            "Every zone has its own week. Delivery windows and blocked windows sit on one timeline per day, and cut-off rules decide how late an order can still get into a window: by a condition on the time left and a point before the start, after the start or before the end.")) +
   chapter("Where delivery stops", _img("img/sweed-exception.jpg", "An exception zone drawn over the delivery map: a student campus", "2000/1114") + _cap("An exception zone drawn over the map") +
-      _txt("A zone is drawn by postcodes, but the rules are often about single places. So a store can draw an exception zone right on the map, like a student campus, and take it out of delivery.",
-           "Addresses that must never get a delivery, a school for example, live in a blocked list. Stores keep these lists in spreadsheets, so the list imports from xlsx or csv and keeps a note on why each address is there.")) +
+      _txt("Zones follow ZIP codes, but the rules are often about single places. So exceptions are free shapes drawn right on the map, like a student campus, and they take that area out of delivery.",
+           "Addresses that must never get a delivery, a school for example, live in a blocked list. Stores often keep these lists in spreadsheets, so the list imports from xlsx or csv and keeps a note on why each address is there.")) +
   chapter("One visual language for the map", MARKERS +
-      _txt("Dispatch shows dozens of orders and couriers at once, so the map needed a small, strict set of marks before any screen. Orders are pins and couriers are squares, so the two never mix. Fill says the order type, colour says the courier status, and a badge says something needs a person.",
-           "The same set runs through the filters, the legend and the lists next to the map, so a dispatcher reads the map without a key after the first day.")) +
+      _txt("Dispatch shows dozens of orders and couriers at once, so the map needed a small, strict set of marks before any screen: cartography and live data on one surface. Orders are pins and couriers are squares, so the two never mix. Fill and letter say the order type, color says the courier status, and a badge says something needs a person.",
+           "The same set runs through the filters, the legend and the lists next to the map, so the map and the lists read the same way.")) +
   chapter("Dispatch on one screen", _vid("sweed-dispatch", "Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view") + _cap("Dispatch: orders on the map, couriers by status, alerts, the table view") +
       _txt("Dispatch is where a store watches deliveries as they happen. The map shows orders by time window, and a list next to it shows how full each window is. Alt-click selects several pins at once, so a dispatcher can pick a group of orders and assign them in one go.",
            "Couriers are grouped by status, with emergencies at the top. Alerts pull out what needs a person right now, such as a mechanical issue or a late delivery, and a chat with the courier is one click away. The same orders are also there as a table.")) +
@@ -1274,14 +1277,11 @@ MAPS = (MK_CSS +
       _txt("Routes are planned automatically, and a dispatcher can still change the order of stops by hand. The editor checks the trip as it changes: when the cash a courier would carry goes over the limit, it says by how much.",
            "When some orders cannot be delivered in time, the system names them and offers three ways out: cancel the optimization, continue without those orders, or go back and change the settings.")) +
   chapter("A courier’s day in one app", _vid("sweed-courier-app", "The courier app: the route on the map, the order, documents, signature and payment, then the next stop") + _cap("The courier app: route, order, documents, signature, payment, next stop") +
-      _txt("For a courier the map is the main screen. The route leads from the store to the next customer, and Navigate and Info are the only two buttons over it. At the door the app checks the customer’s ID and medical card, takes the signature and the tip, and collects the payment.",
+      _txt("For a courier the map is the main screen. The route is the only saturated color on it, while streets, places and labels stay grey, so the next turn reads at a glance. Navigate and Info are the only two buttons over the map. At the door the courier checks the customer’s ID and medical card in the app, takes the signature and the tip, and collects the payment.",
            "A shift starts with taking a PIN pad terminal, choosing a vehicle and scanning every package against the manifest. Things go wrong on the road, so the exits are designed too: failing an order asks for a reason from a fixed list, an emergency button sounds an alarm, and actions that are hard to undo need a hold instead of a tap.")) +
   chapter("Orders in a zone, no route", _vid("sweed-roving", "Roving: a courier on duty in a zone gets a new order and accepts it") + _cap("Roving: a zone, a new order, accept or skip") +
       _txt("Besides planned trips, I designed roving. The courier goes on duty in a zone and orders reach them one by one. Each new order shows the address on the map, and the courier accepts it or skips it. An accepted order opens like any other stop.")) +
-  chapter("What Sweed sells today", body(ps("Sweed’s public delivery page lists the features below. Each of them is a part of the product I designed, on the right.")) + FEATS) +
-  chapter("Where delivery is legal", _img("img/us-delivery.jpg", "Map of US states that allow cannabis delivery: recreational and medical, medical only, gifting only, none", "2000/1150") +
-      _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
-      _txt("Delivery rules change from state to state: who may deliver, when, with which documents and how much a customer may buy. That is why so much of the design is settings rather than fixed behaviour: zones, windows, documents and limits are set per store, and the courier app follows them."))
+  chapter("What Sweed sells today", body(ps("Sweed’s public delivery page lists the features below. Each of them is a part of the product I designed, on the right.")) + FEATS)
 )
 
 
@@ -1302,7 +1302,7 @@ def content(slug):
  "The Customers module": ["The Customers module is the foundation of the portal’s buyer management and patient verification. Dispensary staff start from the customer queue and open a profile with tabs for Info, Documents, Forms, Purchase history and Logs, to validate identities, maintain medical records, connect caregivers to patients and run compliance checks before a sale.",
    "I extended and matured the existing UX: flows for validation, documents and medical eligibility, clearer states and edge cases, simpler navigation for high-frequency tasks. Because the module affects checkout and compliance risk, it needed clarity and robustness more than visual novelty.",
    "A large part of the work was shaping the system rules behind customer states: when eligibility changes, which validations block, how caregiver relationships cascade. I defined edge scenarios with product and engineering to prevent loopholes that could lead to regulatory violations or checkout failure."],
- "E-commerce in the portal": ["E-commerce runs the online storefront operation: Active orders as a board and as a table, order packing with barcode verification and delivery shifts. Marketing sits right next to it with Events, Discounts, Segments and User Workflows: campaigns, promotions and loyalty mechanics. Together they are the growth layer of the platform.",
+ "E-commerce in the portal": ["E-commerce runs the online storefront operation: Active orders as a board and as a table and order packing with barcode verification. Marketing sits right next to it with Events, Discounts, Segments and User Workflows: campaigns, promotions and loyalty mechanics. Together they are the growth layer of the platform.",
    "I refined the configuration flows, aligned assignment logic with store-level settings and improved tools for non-technical staff, and made marketing and e-commerce feel like one system. A big part of the work was reducing hidden states and clarifying cause and effect. Order packing, for example, shows which items are verified and which are missing before the final Verified or Not verified decision, so staff never have to guess whether an order is ready.",
    "A small UX ambiguity here can mean lost revenue or misaligned offers, so I unified the logic behind these controls and exposed key dependencies, making configuration predictable rather than accidental."],
  "Store Setup is the configuration": ["Store Setup is the configuration layer of the portal: Products, Prices, Attributes, Categories, Brands, Distributors, Locations, Employees, Hardware and more. It defines what the business looks like operationally before any sales happen.",
@@ -1337,15 +1337,17 @@ def content(slug):
                   ("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "four"))
         # роль: акцент на A/B и Sweed AI
         a = "<p>I drove the redesign of core operational workflows"; assert a in s
-        s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the dispatch map and the courier app.</p><p>My main focus was marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
+        s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the dispatch map and the courier app.</p><p>I also led marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
         # старый обзор платформы уходит в конец, перед ним новая история про A/B и AI
         st = s.index('  <section class="study">')
         s = s[:st] + MAPS + AB_AI + s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
-        n = [0]
-        def ren(m):
-            n[0] += 1; return '<p class="lbl gray">%02d</p>' % n[0]
-        s = re.sub(r'(?<=<div class="ct">)<p class="lbl gray">\d\d</p>', ren, s)
-        return s
+        parts = s.split('  <section class="study">')
+        for pi in range(1, len(parts)):
+            n = [0]
+            def ren(m, n=n):
+                n[0] += 1; return '<p class="lbl gray">%02d</p>' % n[0]
+            parts[pi] = re.sub(r'(?<=<div class="ct">)<p class="lbl gray">\d\d</p>', ren, parts[pi])
+        return '  <section class="study">'.join(parts)
     if slug == "microsoft-azure":
         return (
           company(body(ps("Microsoft Azure is one of the world’s largest cloud platforms, used across enterprises and engineering teams globally. At this scale, even internal tools must meet strict reliability, governance and security standards, because small UX decisions impact thousands of users and downstream workflows."))) +

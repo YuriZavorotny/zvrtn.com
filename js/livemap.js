@@ -51,6 +51,7 @@ export async function initLiveMap(root) {
   const scene = new THREE.Scene();
   const bg = new THREE.Color(root.dataset.bg || '#ecebe8');
   scene.fog = new THREE.Fog(bg, 2200, 4200);
+  if (window.LM_CAPTURE && window.LM_CAPTURE.fog) { scene.fog.near = window.LM_CAPTURE.fog[0]; scene.fog.far = window.LM_CAPTURE.fog[1]; }
   const cam = new THREE.PerspectiveCamera(32, 1, 10, 8000);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xcfcac0, 2.2));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, 400); scene.add(sun);
@@ -219,7 +220,7 @@ export async function initLiveMap(root) {
     renderer.render(scene, cam); place(labels); place(zlab);
   }
   if (window.LM_CAPTURE) {
-    window.lmStep = (t, p, q, fov) => { simT = t; cam.position.set(p[0], p[1], p[2]); cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
+    window.lmStep = (t, p, q, fov) => { simT = t; cam.position.set(p[0], p[1], p[2]); { const d = Math.hypot(p[0]-q[0], p[1]-q[1], p[2]-q[2]); scene.fog.near = d*1.05; scene.fog.far = d*1.05+1300; } cam.fov = fov || 32; cam.updateProjectionMatrix(); cam.lookAt(q[0], q[1], q[2]); tick(); return true; };
     window.lmTarget = [target.x, target.y, target.z]; root.classList.add('ready'); return;
   }
   new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }, { rootMargin: '100px' }).observe(root);
