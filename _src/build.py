@@ -1170,6 +1170,45 @@ AB_AI = (
 )
 
 
+PULLS.update({
+  "Zones on a map": "A store draws where it delivers, and when.",
+  "Dispatch on one screen": "Dispatch sees every order and every courier on the same map.",
+  "A courier’s day in one app": "Everything a courier does, from clock-in to signature, happens in one app.",
+  "Orders in a zone, no route": "Not every order needs a planned route.",
+  "Where it runs": "Delivery runs wherever a store runs on Sweed.",
+})
+MAPS = (
+  study('<p class="state">Delivery on a map: zones for admins, a compliant route app for couriers</p>' +
+        body(ps("Cannabis delivery is regulated. Where a store may deliver, to whom, and along which route has to be controlled and provable. I designed all three parts of that: the Delivery settings in the admin portal, where stores draw zones, block addresses and assign vehicles, the dispatch map, where staff watch and assign orders, and the courier app that runs every order from clock-in to signature.",
+                "I was the only designer on this feature. Couriers had to keep working inside the Sweed app, because the route and the manifest have to stay in the system, so an ordinary navigator was not an option. The same map logic runs through all three: what the admin draws is what dispatch sees and what the courier is allowed to follow.")), "Case study") +
+  chapter("Zones on a map",
+      '<div class="vshot" style="margin-top:0"><video src="v/sweed-delivery-admin.mp4" poster="v/sweed-delivery-admin.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: delivery zones on a map, zone schedule and cut-off rules, exception zone, blocked addresses, documents and vehicles"></video></div>'
+      '<p class="lbl gray cap">Delivery settings: zones, schedule, exceptions, addresses, documents, vehicles</p>'
+      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("In Settings, Delivery, a store draws its zones on a map. A zone is a set of cities and postcodes with its own delivery fee, minimum order and a threshold for free delivery. Every zone has a weekly schedule, so one area can be served in the evening and another only at lunch."),
+      ul("Cut-off rules: how late before a time window an order can still be placed, set by conditions on the period and the cut-off point",
+         "Exception zones: a shape drawn over the map, such as a student campus, that takes its area out of delivery",
+         "Blocked addresses: a list uploaded from xlsx or csv, with a note such as a school",
+         "Vehicles and documents: each car is regional or tied to specific stores, and each order type has its own list of checked documents")) + '</div>') +
+  chapter("Dispatch on one screen",
+      '<div class="vshot" style="margin-top:0"><video src="v/sweed-dispatch.mp4" poster="v/sweed-dispatch.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view"></video></div>'
+      '<p class="lbl gray cap">Dispatch: orders on the map, couriers by status, alerts, table view</p>'
+      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("Dispatch is where the store watches deliveries as they happen. Orders are pins on the map, and the filters show them by status: stopped, idle, on the way or roving. A list of time windows shows how full each one is, and the same orders are available as a table.",
+                "Alt-click selects several pins at once, so a dispatcher can pick a group of orders and assign them in one go. Couriers are listed by status, with emergencies at the top. Alerts pull out the cases that need a person right now, such as a mechanical issue or a late delivery, and a chat with the courier is one click away.")) + '</div>') +
+  chapter("A courier’s day in one app",
+      '<div class="vshot" style="margin-top:0"><video src="v/sweed-courier-app.mp4" poster="v/sweed-courier-app.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough of the courier app: clock in, vehicle, trip, manifest, scanning, route, order, signature and payment, failed delivery, emergency, break"></video></div>'
+      '<p class="lbl gray cap">The courier app, from clock-in to a failed delivery and a break</p>'
+      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("A shift starts with taking a PIN pad terminal and choosing a vehicle. Then the courier scans every package and case against the manifest, and follows the trip stop by stop on the map, with a banner when an order is running late. At the door the app checks the customer’s ID, takes the signature and the tip, and collects the payment.",
+                "Things go wrong on the road, so the exits are designed too. Failing an order asks for a reason from a fixed list, an emergency button sounds an alarm, and a lunch break pauses the trip. Actions that are hard to undo, such as failing an order or closing a shift, need a hold instead of a tap.")) + '</div>') +
+  chapter("Orders in a zone, no route",
+      '<div class="vshot" style="margin-top:0"><video src="v/sweed-roving.mp4" poster="v/sweed-roving.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Roving: a courier on duty in a zone gets a new order and accepts it"></video></div>'
+      '<p class="lbl gray cap">Roving: a zone, a new order, accept or skip</p>'
+      + '<div style="margin-top:calc(40*var(--u))">' + body(ps("Besides planned trips, I designed roving. The courier goes on duty in a zone, and orders reach them one by one. Each new order shows the address on the map, and the courier accepts it or skips it. An accepted order opens like any other stop on a trip.")) + '</div>') +
+  chapter("Where it runs", body(ps("Delivery is part of the platform, so it runs wherever a store uses Sweed: more than 30 retail chains, including Curaleaf and Verano.")) +
+      '<div style="margin-top:calc(40*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>' +
+      '<p class="lbl gray cap">Estimates from store counts and 2 to 3 couriers per store. Not every store delivers.</p>')
+)
+
+
 def content(slug):
     _n[0] = 0; _pc[0] = 0
     if slug == "profi":
@@ -1222,10 +1261,10 @@ def content(slug):
                   ("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "four"))
         # роль: акцент на A/B и Sweed AI
         a = "<p>I drove the redesign of core operational workflows"; assert a in s
-        s = s.replace(a, "<p>My main focus was marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
+        s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the dispatch map and the courier app.</p><p>My main focus was marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
         # старый обзор платформы уходит в конец, перед ним новая история про A/B и AI
         st = s.index('  <section class="study">')
-        s = s[:st] + AB_AI + s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
+        s = s[:st] + MAPS + AB_AI + s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
         n = [0]
         def ren(m):
             n[0] += 1; return '<p class="lbl gray">%02d</p>' % n[0]
@@ -1815,7 +1854,7 @@ def premium_study():
 
 CS_SHORT = [("Premium for specialists", "Premium for specialists"), ("Teaching an LLM", "AI tutor matching"),
             ("Self-serve monetization", "Self-serve monetization"), ("Rebuilding the contract editor", "Contract editor redesign"),
-            ("A/B testing with Sweed AI", "A/B testing with Sweed AI"), ("Designing the Admin Portal", "Admin Portal across all streams"),
+            ("A/B testing with Sweed AI", "A/B testing with Sweed AI"), ("Delivery on a map", "Maps and delivery"), ("Designing the Admin Portal", "Admin Portal across all streams"),
             ("Buying crypto", "StreamDesk, P2P crypto exchange"), ("Making a jump", "Freezio, figure skating app")]
 
 def case_nav(s):
