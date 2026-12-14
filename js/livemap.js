@@ -155,13 +155,13 @@ export async function initLiveMap(root) {
     const w = Math.ceil(g.measureText(txt).width) + 48; c.width = w; c.height = 76;
     g.font = '600 40px "Inter Tight", Inter, Arial'; g.fillStyle = bgc; const r = 30;
     g.beginPath(); g.moveTo(r, 4); g.arcTo(w - 4, 4, w - 4, 72, r); g.arcTo(w - 4, 72, 4, 72, r); g.arcTo(4, 72, 4, 4, r); g.arcTo(4, 4, w - 4, 4, r); g.fill();
-    g.fillStyle = bgc === '#ffffff' ? '#111' : '#fff'; g.textBaseline = 'middle'; g.fillText(txt, 24, 40);
+    const dk = new THREE.Color(bgc).multiplyScalar(0.32); g.fillStyle = '#' + dk.getHexString(); g.textBaseline = 'middle'; g.fillText(txt, 24, 40);
     const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return { t, a: w / 76 };
   }
   if (BUB) C.forEach((c, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, transparent: true })); sp.renderOrder = 10; c.bub = sp; c.bubKey = ''; scene.add(sp); });
   function setBub(c, key, txt, col) {
     if (c.bubKey === key) return; c.bubKey = key; const b = bubTex(txt, col);
-    if (c.bub.material.map) c.bub.material.map.dispose(); c.bub.material.map = b.t; c.bub.material.needsUpdate = true; c.bub.scale.set(26 * b.a, 26, 1);
+    if (c.bub.material.map) c.bub.material.map.dispose(); c.bub.material.map = b.t; c.bub.material.needsUpdate = true; c.bubA = b.a;
   }
 
   // HUD
@@ -238,10 +238,11 @@ export async function initLiveMap(root) {
       if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
       if (BUB) {
         c.bub.position.set(c.car.position.x, 48, c.car.position.z);
+        { const ki0 = C.indexOf(c), on = (simT - 9.4 - ki0 * 0.85) / 0.35; c.bub.visible = on > 0; if (c.bub.material.map) { const sc = Math.min(1, Math.max(0, on)); const e = 1 - Math.pow(1 - sc, 3); c.bub.scale.set(26 * c.bubA * e, 26 * e, 1); } }
         const ki = C.indexOf(c), left = Math.max(1, Math.round((c.len - d) / c.speed / 6));
         if (em) setBub(c, 'em', 'Emergency', '#e23a4e');
-        else if (state === 'stop') setBub(c, 'st' + k, ['Delivering', 'ID check', '$56.21 paid', 'Signed'][(k + ki) % 4], '#111111');
-        else if (state === 'idle') setBub(c, 'id', 'At the store', '#ffffff');
+        else if (state === 'stop') setBub(c, 'st' + k, ['Delivering', 'ID check', '$56.21 paid', 'Signed'][(k + ki) % 4], '#d9d6cf');
+        else if (state === 'idle') setBub(c, 'id', 'At the store', '#e8e6e0');
         else if (state === 'rove') setBub(c, 'ro', 'Roving · Downtown', '#22a25c');
         else setBub(c, 'w' + k + (left > 4 ? 'a' : 'b'), left > 4 ? 'On the way · ' + left + ' min' : 'Arriving · ' + left + ' min', '#f5b641');
       }
