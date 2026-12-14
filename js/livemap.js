@@ -181,10 +181,26 @@ export async function initLiveMap(root) {
   const zlab = ZONES.map(z => { const e = document.createElement('span'); e.className = 'lm-lab z' + (z.off ? ' off' : ''); e.textContent = z.id + (z.off ? ' · disabled' : ''); q('.lm-labs').appendChild(e);
     const xs = z.p.map(p => p[0]), ys = z.p.map(p => p[1]); return { e, v: new THREE.Vector3((Math.min(...xs) + Math.max(...xs)) / 2, 2, -(Math.min(...ys) + Math.max(...ys)) / 2) }; });
 
+  // click a van to see who drives it and where it is
+  const tip = document.createElement('div'); tip.className = 'lm-tip'; q('.lm-stage').appendChild(tip); let tipC = null, tipT = 0;
+  const ray = new THREE.Raycaster(), mp = new THREE.Vector2();
+  renderer.domElement.addEventListener('click', e => {
+    const r = renderer.domElement.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mp, cam); let best = null, bd = 1e9;
+    for (const c of C) { const v3 = c.car.position.clone(); v3.y = 12; const pr = v3.clone().project(cam); const dd = Math.hypot(pr.x - mp.x, (pr.y - mp.y) * r.height / r.width); if (dd < bd) { bd = dd; best = c; } }
+    if (best && bd < .06) { tipC = best; tipT = performance.now(); root.dispatchEvent(new Event('lm-used')); } else tipC = null;
+  });
+  function placeTip() {
+    if (!tipC || performance.now() - tipT > 5000) { tip.style.opacity = 0; return; }
+    const ki = C.indexOf(tipC); tip.innerHTML = '<small>' + NAMES[ki % 7] + ' · ' + TRIPS[ki % 7] + '</small>' + tipC.st;
+    const v3 = tipC.car.position.clone(); v3.y = 30; v3.project(cam);
+    tip.style.opacity = 1; tip.style.transform = `translate(${(v3.x + 1) / 2 * stage.clientWidth}px,${(1 - v3.y) / 2 * stage.clientHeight}px) translate(-50%,-115%)`;
+  }
+
   // camera and controls
   const target = new THREE.Vector3(cx - 20, 0, -cy + 40);
   const controls = new OrbitControls(cam, renderer.domElement);
-  controls.target.copy(target); controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
+  controls.target.copy(target); controls.enableDamping = true; controls.addEventListener('start', () => root.dispatchEvent(new Event('lm-used'))); controls.enableZoom = false; controls.enablePan = false;
   controls.minPolarAngle = .35; controls.maxPolarAngle = 1.05; controls.autoRotate = !still; controls.autoRotateSpeed = .35;
   if (touch) controls.enabled = false;
   cam.position.set(target.x - 500, 1900, target.z + 1150);
@@ -241,6 +257,8 @@ export async function initLiveMap(root) {
       c.mat.color.setHex(col); c.ring.material.opacity = em ? .5 + .4 * Math.sin(simT * 10) : 0;
       if (state === 'idle') c.doneG.setDrawRange(0, 0);
       if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
+      { const left0 = Math.max(1, Math.round((c.len - d) / c.speed / 6));
+        c.st = em ? 'Emergency' : state === 'stop' ? 'Delivering' : state === 'idle' ? 'At the store' : state === 'rove' ? 'Roving · Downtown' : (left0 > 4 ? 'On the way · ' + left0 + ' min' : 'Arriving · ' + left0 + ' min'); }
       if (BUB) {
         c.bub.position.set(c.car.position.x, 48, c.car.position.z);
         { const ki0 = C.indexOf(c), per = C.length * 1.6, ph = ((simT - 9.4 - ki0 * 1.6) % per + per) % per, live = simT - 9.4 - ki0 * 1.6 > 0;
@@ -266,7 +284,7 @@ export async function initLiveMap(root) {
       });
     }
     if (hud.way) { hud.way.textContent = n.way; hud.stop.textContent = n.stop; hud.rove.textContent = n.rove; hud.done.textContent = delivered; }
-    renderer.render(scene, cam); place(labels); place(zlab);
+    renderer.render(scene, cam); place(labels); place(zlab); placeTip();
   }
   const LIGHT = { ground: COL.ground, road: COL.road, fwy: COL.fwy, bld: COL.bld, park: COL.park }, DARK = { ground: 0x1c1f1f, road: 0x343838, fwy: 0x3c4040, bld: 0x2a2d2e, park: 0x1f2b23 };
   const ca = new THREE.Color(), cb = new THREE.Color();
