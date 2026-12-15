@@ -78,6 +78,15 @@ img,video{display:block;max-width:100%%}
 .top .me{font-family:var(--mono);font-weight:500;font-size:var(--lbl);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;position:relative}
 .top .me::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .top .me:hover::after{transform:scaleX(1)}
+.top .hr{display:flex;align-items:center;gap:calc(32*var(--u))}
+.cvbtn{display:inline-flex;align-items:center;gap:.6em;flex:none;white-space:nowrap;background:var(--ink);color:#fff;border-radius:0;padding:calc(3*var(--u)) calc(10*var(--u));min-height:0;font-family:var(--mono);font-weight:500;font-size:var(--lbl);letter-spacing:.04em;text-transform:uppercase;line-height:1.3;transition:background-color .3s}
+.cvbtn:hover,.cvbtn:focus-visible{background:#4a4944}
+.cvbtn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.mnav .cvbtn.m{margin-top:auto;background:#ecebe8;color:var(--ink);align-self:flex-start;width:max-content;padding:8px 12px}
+.mnav .cvbtn.m+.mft{margin-top:0;padding-top:16px}
+.mnav .cvbtn.m:hover{background:#fff}
+@media (max-width:700px){.top .cvbtn{display:none}}
+@media (min-width:701px){.mnav .cvbtn{display:none}}
 .top nav{display:flex;align-items:center;gap:calc(32*var(--u))}
 .top nav a,.foot a,.top .ddb{position:relative;line-height:1.3}
 .top nav>a::after,.foot a::after,.top .ddb .t::after,.ul::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
@@ -128,6 +137,14 @@ img,video{display:block;max-width:100%%}
 .stage,.page{position:relative;z-index:1;width:100%%;max-width:1741px;margin:0 auto}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0 var(--m);padding:calc(190*var(--u)) 0 calc(12*var(--u));border-bottom:1px solid var(--line);color:var(--gray)}
 .phead nav{display:flex;gap:2.2em}
+.phead{align-items:flex-start}
+.phead>.lbl{text-align:right;margin:0;line-height:1.5}
+.phead .back{line-height:1.5;margin:0}
+.phead .back{display:inline-flex;align-items:center;gap:.55em;flex:none;color:var(--gray);transition:color .3s}
+.phead .back svg{width:1.3em;height:1.3em;flex:none;align-self:center;transition:transform .5s var(--ease)}
+.phead .back:hover,.phead .back:focus-visible{color:var(--ink)}
+.phead .back:hover svg,.phead .back:focus-visible svg{transform:translateX(-.25em)}
+.phead .back:focus-visible{outline:1px solid currentColor;outline-offset:5px;border-radius:2px}
 .sec{margin:0 var(--m);padding:calc(26*var(--u)) 0 calc(96*var(--u));border-top:1px solid var(--line);display:grid;grid-template-columns:calc(236*var(--u)) 1fr;column-gap:calc(20*var(--u))}
 .sec.first{border-top:0;padding-top:calc(40*var(--u))}
 
@@ -835,7 +852,7 @@ def mnav(cur):
     def a(h, t, k): return '<a class="big2%s" href="%s">%s</a>' % (" on" if k == cur else "", h, t)
     return ('<div class="mnav" id="mnav" aria-hidden="true">%s<div class="mcs lbl">%s</div>'
             '<div class="mlk">%s%s</div>'
-            '<div class="mft"><span>© 2026</span><nav><a href="https://www.linkedin.com/in/zvrtn" target="_blank" rel="noopener">LinkedIn</a>'
+            '<a class="cvbtn m" href="cv/Yuri-Zavorotny-CV.pdf" download="Yuri Zavorotny CV Senior Product Designer.pdf">Download CV</a><div class="mft"><span>© 2026</span><nav><a href="https://www.linkedin.com/in/zvrtn" target="_blank" rel="noopener">LinkedIn</a>'
             '<a href="https://t.me/zavorotny_yuri" target="_blank" rel="noopener">Telegram</a><a href="mailto:zavorotny.yuri@gmail.com">Email</a></nav></div></div>') % (a(HOME, "Works", "index"), cs, a("about.html", "About", "about"), a("contact.html", "Contact", "contact"))
 
 FOOT = '''  <footer class="foot">
@@ -881,7 +898,7 @@ def shell(cur, title, main, scripts="", pre="", main_cls="page", body_cls=""):
 {pre}<header class="top">
   <a class="me" href="{HOME}">Yuri Zavorotny</a>
   <button class="snd" type="button" aria-pressed="false" title="Interface sounds"><span>Sound</span><i class="sw" aria-hidden="true"></i></button>
-  <nav>{nav(cur)}</nav>
+  <div class="hr"><nav>{nav(cur)}</nav><a class="cvbtn" href="cv/Yuri-Zavorotny-CV.pdf" download="Yuri Zavorotny CV Senior Product Designer.pdf">Download CV</a></div>
   <button class="burg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
 {mnav(cur)}
@@ -895,8 +912,15 @@ def shell(cur, title, main, scripts="", pre="", main_cls="page", body_cls=""):
 </html>
 '''
 
+CRUMB = {"profi": "Profi · Premium, AI matching", "sweed": "Sweed · AI marketing platform", "juro": "Juro · Legal tech SaaS",
+         "microsoft-azure": "Microsoft Azure · Feedback", "real-time-tech": "Real Time Tech · Webka",
+         "it-test": "IT Test · StreamDesk, Freezio", "inter-rao": "Inter RAO · Mobile documents"}
+
+BACK = ('<a class="back lbl" href="%s" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" '
+        'stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M23 12H2"/><path d="M9 5l-7 7 7 7"/></svg>Back</a>') % HOME
+
 def phead(left, right=""):
-    return '  <div class="phead"><p class="lbl gray" data-scr>%s</p>%s</div>\n' % (left, right)
+    return '  <div class="phead">%s<p class="lbl gray" data-scr>%s</p>%s</div>\n' % (BACK, left, right)
 
 def nums(items, cls=""):
     return '<div class="nums %s">%s</div>' % (cls, "".join('<div><b>%s</b><p class="lbl">%s</p>%s</div>' % (n, esc(a).replace("&lt;br&gt;", "<br>").replace("&lt;mbr&gt;", '<br class="mbr"> '), ('<p class="lbl gray">%s</p>' % esc(c)) if c else "") for n, a, c in items))
@@ -1975,7 +1999,7 @@ def case(i):
     links = []
     if c.get("link"): links.append('<a class="lbl ul" href="%s" target="_blank" rel="noopener">%s%s</a>' % (c["link"][1], c["link"][0], ICO_OUT))
     for n, u in c.get("stores", []): links.append('<a class="lbl ul" href="%s" target="_blank" rel="noopener">%s%s</a>' % (u, n, ICO_OUT))
-    main = phead("%s · %s" % (esc(c["title"]), esc(c["product"]))) + f'''  <header class="chead">
+    main = phead(esc(CRUMB[c["slug"]])) + f'''  <header class="chead">
     <div>
       <h1>{esc(c["title"])}</h1>
       {('<div class="links">%s</div>' % "".join(links)) if links else ""}
