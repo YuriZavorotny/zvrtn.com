@@ -286,6 +286,7 @@ img,video{display:block;max-width:100%%}
 .edu .lbl{max-width:none;white-space:nowrap}
 .nums p{white-space:nowrap}
 .nums b{white-space:nowrap}
+.nums.cs b{font-size:max(30px,calc(35*var(--u)));margin-bottom:calc(10*var(--u))}
 .xp .co{font-family:var(--grot);font-weight:700;font-size:max(15px,calc(11.5*var(--u)));letter-spacing:-.01em;line-height:1.1}
 .xp .yr{text-align:right}
 .xp a.xr .co{transition:transform .5s var(--ease)}
@@ -320,7 +321,7 @@ img,video{display:block;max-width:100%%}
 .csnav a{display:flex;flex-direction:column;gap:calc(12*var(--u));padding:calc(24*var(--u)) calc(30*var(--u)) calc(28*var(--u));border:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
 .csnav a:hover,.csnav a:focus-visible{background:var(--panel);border-color:transparent}
 .csnav.n3{grid-template-columns:repeat(3,1fr)}.csnav .lbl{margin:0}
-.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1.2;padding-bottom:.08em;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .csnav a:hover .ar,.csnav a:focus-visible .ar{width:.84em}.csnav a:hover .ar svg,.csnav a:focus-visible .ar svg{transform:none}
 html{scroll-behavior:smooth}
 .study[id]{scroll-margin-top:calc(var(--hh) + 24px)}
@@ -474,7 +475,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .abt{grid-template-columns:1fr;row-gap:30px}.abt .tx{max-width:none}.mbr{display:inline}
   .ph{width:46%%;aspect-ratio:1013/1299}
   .edu{grid-template-columns:1fr;row-gap:28px}
-  .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}
+  .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}.nums.cs b{font-size:32px}
   .xr{grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;padding:14px 0}.xp .co{grid-column:1;grid-row:1}.xp .yr{grid-column:2;grid-row:1;text-align:right}.xr>.lbl:not(.yr){grid-column:1/-1;grid-row:2}
   .case .chead{grid-template-columns:1fr;row-gap:30px;padding-top:22px}
   .chead h1{font-size:14vw}
@@ -1031,7 +1032,7 @@ def nda():
             '<p class="lbl">Research, process and internal data stay private.<br>Happy to walk through them in a call.</p></section>\n')
 def company(inner): return '  <section class="cintro">\n    <div><p class="lbl gray">Company</p>%s</div>\n' % inner.replace('class="body ', 'class="body soft ', 1)
 def role(inner, label="Role"): return '    <div><p class="lbl gray">%s</p>%s</div>\n  </section>\n' % (label, inner)
-def results(inner): return '  <section class="panel">\n    <p class="lbl gray">Results</p>\n    %s\n  </section>\n' % inner
+def results(inner, label="Results"): return '  <section class="panel">\n    <p class="lbl gray">%s</p>\n    %s\n  </section>\n' % (label, inner)
 def study(inner, label="Case study"):
     return '  <section class="study">\n    <p class="lbl gray">%s</p>' % label + '\n    %s\n  </section>\n' % inner.replace('<p class="state">', '<h2>', 1).replace('</p><div class="body', '</h2><div class="body', 1)
 def chapter(label, inner, cls=None):
@@ -1370,9 +1371,9 @@ def content(slug):
              '</div><figcaption class="lbl gray cap">Delivery orders on the platform, growth year over year</figcaption>'
              '<table class="vh"><caption>Delivery orders, growth year over year</caption><tr><th>Year</th><th>Growth</th></tr>' +
              "".join('<tr><td>%s</td><td>%s</td></tr>' % (k, t) for k, n, v, t, cls in bars) + '</table></figure>' + CH_JS)
-        ab = AB_AI.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("2.8x", "Order-placed rate", ""), ("+$27", "Revenue per user", "")], "three") + '</div>\n  </section>\n', 1)
+        ab = AB_AI.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("2.8x", "Order-placed rate", ""), ("+19%", "Open rate", ""), ("+12%", "Click-through rate", ""), ("+$27", "Revenue per user", "")], "four cs") + '</div>\n  </section>\n', 1)
         rest = s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
-        rest = rest.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three") + '</div>\n  </section>\n', 1)
+        rest = rest.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three cs") + '</div>\n  </section>\n', 1)
         s = s[:st] + LIVEMAP + MAPS.replace('<p class="pull">10%, then 12%, then 15% a year.</p>', '<p class="pull">10%, then 12%, then 15% a year.</p>').replace("%%GROWCH%%", growch) + ab + rest
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
@@ -1423,7 +1424,7 @@ def content(slug):
           company(body(ps("Real Time Technologies was developing a live-streaming platform Webka that combined Twitch-style interactivity with the structured format of MasterClass, built for teaching and professional sessions rather than entertainment. The product launched on desktop and mobile."))) +
           role(body(ps("I designed Webka end to end: the stream, the chat, viewers on camera, personal broadcasts, the wallet, profiles and the map, in the iOS and Android apps and on the web. My role covered both product definition and UX: translating live workflows into an interaction model, designing controls that work in real time, and keeping engagement low-friction for viewers and hosts.",
                        "I ran research with streamers and early adopters, and managed the design direction for the wider product team: aligning interaction patterns across desktop and mobile, mentoring designers, and working with engineering on performance in live conditions."))) +
-          results(nums([("34–8%", "Retention,<mbr>day 1 to day 30", ""), ("34 min", "Average time<mbr>in a stream", ""),
+          results(nums([("34/12/8%", "Retention,<mbr>day 1 / 7 / 30", ""), ("34 min", "Average time<mbr>in a stream", ""),
                         ("3.5", "Chat messages<mbr>per viewer", ""), ("2.6%", "Viewers who<mbr>bought coins", "")], "four")) +
           WK_CSS + study('<p class="state">From watching a stream to paying for a one-on-one session</p>' +
                 body(ps("Webka made money along one path. A viewer comes to a free group broadcast, talks in the chat or joins on camera, and the most engaged move into a personal broadcast with the host, paid by the minute in coins. Every screen on that path had one job: make the next step obvious without pushing.",
@@ -1794,12 +1795,13 @@ def profi_content():
                       "Tutoring is one of its biggest verticals. That’s where I worked, in the growth team."))) +
       role(body(ps("Senior Product Designer in the tutoring vertical. I owned two areas end to end, together with a product manager, analysts and engineers: Premium, the subscription for specialists, in the app and on web, and the AI matching experience on web, mobile web, and iOS.",
                    "The work went from interviews and usability tests to A/B tests on the internal experiment platform, and prototypes I built in code with Claude and Claude Code."))) +
-      results(nums([("94%", "Premium subscribers<br>on auto-renewal", ""), ("2.9%", "Premium churn<br>a month", ""),
-                    ("+23.5%", "Client-to-contact<br>conversion, AI matching", ""), ("4", "Matching iterations,<br>each A/B tested", "")], "four")) +
+      results(nums([("~2.8M", "Monthly users<br>(estimate)", ""), ("~1M", "Orders<br>a month", ""),
+                    ("~$58M", "Revenue<br>in 2026", ""), ("17→22%", "Client retention,<br>Jan to Dec 2026", "")], "four"), "Scale") +
       premium_study() + _reset() +
       study('<p class="state">Teaching an LLM to pick a tutor, and earning the client’s trust in that pick</p>' +
             body(ps("A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. The gap between interest in a specialist and the first message was the biggest drop in the funnel.",
-                    "The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.")), "Case study 2") +
+                    "The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.")) +
+            '<div style="margin-top:calc(48*var(--u))">' + nums([("+23.5%", "Client-to-contact<br>conversion", ""), ("4", "Iterations, each<br>A/B tested", ""), ("5+", "A/B tests<br>in 6 months", "")], "three cs") + '</div>', "Case study 2") +
       SR_CSS +
       chapter("Synthetic respondents", body(ps("Before the first iteration we ran in-depth interviews with parents and students who had looked for a tutor on Profi, and turned two of them into synthetic respondents: AI personas on Claude, each with a system prompt built from interview quotes, habits and contradictions.",
                  "There were always more hypotheses than A/B slots. The personas let us cut weak ideas in a chat window before they took a test, in three modes: interview, prototype test and hypothesis check. I later packaged the approach as a reusable Claude skill.")) + pipe + syn) +
@@ -1866,7 +1868,8 @@ def mon_content():
       AB_CSS +
       study('<p class="state">Self-serve monetization: a pricing page, paywalls and a free trial instead of a sales call</p>' +
             body(ps("Juro had a generous Free plan and three paid plans, Lite, Team and Enterprise. To move to any of them, a team had to book a demo with sales. It took time, and most teams never did it: almost everything they needed was already free.",
-                    "I designed the self-serve path end to end: the research, the flows, the pricing page, paywalls on the free limits and a 14-day free trial of Lite. It shipped in two stages.")), "Case study 1") +
+                    "I designed the self-serve path end to end: the research, the flows, the pricing page, paywalls on the free limits and a 14-day free trial of Lite. It shipped in two stages.")) +
+            '<div style="margin-top:calc(48*var(--u))">' + nums([("23%", "Trial to paid,<br>no card required", ""), ("26%", "New payments<br>without a demo", ""), ("13%", "Teams at the limit<br>who upgraded", "")], "three cs") + '</div>', "Case study 1") +
       chapter("Paying meant a sales call", body(ps("Before any screens I collected hypotheses from colleagues and turned them into questions. Why do teams stay on Free and never book a demo? Small companies had no budget for a sales process, others wanted to try the paid features before committing, and almost nobody hit a wall that made paying necessary.",
                  "So the task had two halves. Give teams a reason to pay at the moment they need more, and let them pay without talking to anyone."))) +
       chapter("Two kinds of users, one path to money", body(ps("Research gave two groups with different jobs. New free users come to paying through a limit: more documents, more members, an integration. Paid users need the opposite door as well: to upgrade further, or to downgrade and cancel without asking sales.",
@@ -1912,12 +1915,13 @@ def juro_content():
                       "The core of the product is the contract editor. That’s where my main project was."))) +
       role(body(ps("I joined Juro as a Product Designer and grew to Senior and then Lead Product Designer. As a lead I owned two areas, together with product and engineering: self-serve monetization and the redesign of the contract editor. The product’s users are lawyers and contract managers, sales teams and VPs.",
                    "I led a design team and a UX researcher, hired designers, mentored and planned work across several design streams, and for a while stepped in for the Design Director. Earlier, as a Senior, I built Juro’s design system, which kept Figma and code consistent as the product grew."))) +
-      results(nums([("23%", "Trial to paid,<br>no card required", ""), ("26%", "New payments<br>without a demo", ""),
-                    ("13%", "Teams at the limit<br>who upgraded", ""), ("+29.5%", "Document imports,<br>new editor", "")], "four")) +
+      results(nums([("3M", "Contracts powered<br>on the platform", ""), ("85+", "Countries<br>with customers", ""),
+                    ("6,000+", "Companies<br>on Juro", "")], "three"), "Scale") +
       JURO_CSS + mon_content() + _reset() +
       study('<p class="state">Rebuilding the contract editor so contracts stop leaving Juro</p>' +
             body(ps("Juro is built around one path: draft a contract, agree on it, sign it, all in one place. The editor broke that path. It did less than Word and Google Docs, so people finished part of the work in other tools and exported contracts to get there.",
-                    "The goal was an editor good enough that a contract could go from the first draft to the signature without leaving Juro. We started from what users told us.")), "Case study 2") +
+                    "The goal was an editor good enough that a contract could go from the first draft to the signature without leaving Juro. We started from what users told us.")) +
+            '<div style="margin-top:calc(48*var(--u))">' + nums([("+29.5%", "Document imports,<br>new editor", ""), ("+19%", "Key feature<br>adoption", ""), ("−2.5%", "Exports to<br>Word and PDF", ""), ("+6.6%", "Documents from<br>templates", "")], "four cs") + '</div>', "Case study 2") +
       chapter("The old editor", body(ps("Basic formatting worked differently from Word. Comments, signatures and attachments were hidden in menus. A bulky header took space from the text, and the status and the parties of a contract were a few screens away.",
                  "Each of these pushed people out of the product for a part of the job. Drag the handle to compare the old editor with the new one.")) + compare("juro-13w", "juro-14w", "Old editor", "New editor")) +
       chapter("Five groups of feedback", body(ps("We sorted user feedback into five groups, and each one became a requirement for the new editor: familiar formatting, visible actions, a compact header, quick access to contract functions, and key contract data on open.",
@@ -1948,7 +1952,8 @@ def premium_study():
     return (
       study('<p class="state">Premium for specialists: turning a one-off purchase into a subscription people keep on purpose</p>' +
             body(ps("On Profi specialists pay to reply to orders, and can buy Premium on top: more orders in the feed, boosted replies and a few protections for their profile. Premium used to be a pass for a fixed term. When it ran out, it simply stopped, and each renewal was a new decision.",
-                    "The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So Premium 2.0 with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. I designed it in the app and on web, tutors first, and the job was to make that promise clear at every step while keeping cancelling as easy as subscribing.")), "Case study 1") +
+                    "The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So Premium 2.0 with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. I designed it in the app and on web, tutors first, and the job was to make that promise clear at every step while keeping cancelling as easy as subscribing.")) +
+            '<div style="margin-top:calc(48*var(--u))">' + nums([("94%", "Subscribers on<br>auto-renewal", ""), ("2.9%", "Churn<br>a month", "")], "cs") + '</div>', "Case study 1") +
       chapter("Joining Premium", body(ps("Premium lives where specialists already look at money and work: the balance screen and the order feed. The card on the balance shows status in one line, and when the price drops it says so. The first open is a short onboarding in the specialist’s own terms: twice as many orders, a reply that goes first, a badge that survives one low rating.",
                  "Checkout starts from the specialty and the term, 1, 2 or 4 weeks, with the total next to the saved card. Auto-renewal is a switch on the confirmation sheet, on by default, with “Cancel any time” right under it, not in the terms. If someone turns it off and pays, the success screen offers it once more, framed as keeping the price.")) +
               pvid("prem-join", "Walkthrough: from the balance screen to a paid Premium with auto-renewal") + '<p class="lbl gray cap">From the balance screen to Premium in five steps</p>') +

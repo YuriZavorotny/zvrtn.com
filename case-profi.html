@@ -268,6 +268,7 @@ img,video{display:block;max-width:100%}
 .edu .lbl{max-width:none;white-space:nowrap}
 .nums p{white-space:nowrap}
 .nums b{white-space:nowrap}
+.nums.cs b{font-size:max(30px,calc(35*var(--u)));margin-bottom:calc(10*var(--u))}
 .xp .co{font-family:var(--grot);font-weight:700;font-size:max(15px,calc(11.5*var(--u)));letter-spacing:-.01em;line-height:1.1}
 .xp .yr{text-align:right}
 .xp a.xr .co{transition:transform .5s var(--ease)}
@@ -302,7 +303,7 @@ img,video{display:block;max-width:100%}
 .csnav a{display:flex;flex-direction:column;gap:calc(12*var(--u));padding:calc(24*var(--u)) calc(30*var(--u)) calc(28*var(--u));border:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
 .csnav a:hover,.csnav a:focus-visible{background:var(--panel);border-color:transparent}
 .csnav.n3{grid-template-columns:repeat(3,1fr)}.csnav .lbl{margin:0}
-.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1.2;padding-bottom:.08em;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .csnav a:hover .ar,.csnav a:focus-visible .ar{width:.84em}.csnav a:hover .ar svg,.csnav a:focus-visible .ar svg{transform:none}
 html{scroll-behavior:smooth}
 .study[id]{scroll-margin-top:calc(var(--hh) + 24px)}
@@ -456,7 +457,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .abt{grid-template-columns:1fr;row-gap:30px}.abt .tx{max-width:none}.mbr{display:inline}
   .ph{width:46%;aspect-ratio:1013/1299}
   .edu{grid-template-columns:1fr;row-gap:28px}
-  .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}
+  .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}.nums.cs b{font-size:32px}
   .xr{grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;padding:14px 0}.xp .co{grid-column:1;grid-row:1}.xp .yr{grid-column:2;grid-row:1;text-align:right}.xr>.lbl:not(.yr){grid-column:1/-1;grid-row:2}
   .case .chead{grid-template-columns:1fr;row-gap:30px;padding-top:22px}
   .chead h1{font-size:14vw}
@@ -505,12 +506,12 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   </section>
   <nav class="csnav" aria-label="Case studies on this page"><a href="#cs1"><span class="lbl gray">Case study 1</span><span class="t">Premium for specialists<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span></span></a><a href="#cs2"><span class="lbl gray">Case study 2</span><span class="t">AI tutor matching<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 12H22"/><path d="M15 5l7 7-7 7"/></svg></span></span></a></nav>
   <section class="panel">
-    <p class="lbl gray">Results</p>
-    <div class="nums four"><div><b>94%</b><p class="lbl">Premium subscribers<br>on auto-renewal</p></div><div><b>2.9%</b><p class="lbl">Premium churn<br>a month</p></div><div><b>+23.5%</b><p class="lbl">Client-to-contact<br>conversion, AI matching</p></div><div><b>4</b><p class="lbl">Matching iterations,<br>each A/B tested</p></div></div>
+    <p class="lbl gray">Scale</p>
+    <div class="nums four"><div><b>~2.8M</b><p class="lbl">Monthly users<br>(estimate)</p></div><div><b>~1M</b><p class="lbl">Orders<br>a month</p></div><div><b>~$58M</b><p class="lbl">Revenue<br>in 2026</p></div><div><b>17→22%</b><p class="lbl">Client retention,<br>Jan to Dec 2026</p></div></div>
   </section>
   <section class="study" id="cs1">
     <p class="lbl gray">Case study 1</p>
-    <h2>Premium for specialists: turning a one-off purchase into a subscription people keep on purpose</h2><div class="body "><p>On Profi specialists pay to reply to orders, and can buy Premium on top: more orders in the feed, boosted replies and a few protections for their profile. Premium used to be a pass for a fixed term. When it ran out, it simply stopped, and each renewal was a new decision.</p><p>The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So Premium 2.0 with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. I designed it in the app and on web, tutors first, and the job was to make that promise clear at every step while keeping cancelling as easy as subscribing.</p></div>
+    <h2>Premium for specialists: turning a one-off purchase into a subscription people keep on purpose</h2><div class="body "><p>On Profi specialists pay to reply to orders, and can buy Premium on top: more orders in the feed, boosted replies and a few protections for their profile. Premium used to be a pass for a fixed term. When it ran out, it simply stopped, and each renewal was a new decision.</p><p>The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So Premium 2.0 with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. I designed it in the app and on web, tutors first, and the job was to make that promise clear at every step while keeping cancelling as easy as subscribing.</p></div><div style="margin-top:calc(48*var(--u))"><div class="nums cs"><div><b>94%</b><p class="lbl">Subscribers on<br>auto-renewal</p></div><div><b>2.9%</b><p class="lbl">Churn<br>a month</p></div></div></div>
   </section>
   <section class="chap">
     <div class="ct"><p class="lbl gray">01</p><h3>Joining Premium</h3></div>
@@ -537,7 +538,7 @@ new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disc
   </section>
   <section class="study" id="cs2">
     <p class="lbl gray">Case study 2</p>
-    <h2>Teaching an LLM to pick a tutor, and earning the client’s trust in that pick</h2><div class="body "><p>A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. The gap between interest in a specialist and the first message was the biggest drop in the funnel.</p><p>The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.</p></div>
+    <h2>Teaching an LLM to pick a tutor, and earning the client’s trust in that pick</h2><div class="body "><p>A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. The gap between interest in a specialist and the first message was the biggest drop in the funnel.</p><p>The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.</p></div><div style="margin-top:calc(48*var(--u))"><div class="nums three cs"><div><b>+23.5%</b><p class="lbl">Client-to-contact<br>conversion</p></div><div><b>4</b><p class="lbl">Iterations, each<br>A/B tested</p></div><div><b>5+</b><p class="lbl">A/B tests<br>in 6 months</p></div></div></div>
   </section>
 <style>
 /* research diagrams, light */

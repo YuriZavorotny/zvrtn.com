@@ -201,7 +201,7 @@ export async function initLiveMap(root) {
   const target = new THREE.Vector3(cx - 20, 0, -cy + 40);
   const controls = new OrbitControls(cam, renderer.domElement);
   controls.target.copy(target); controls.enableDamping = true; controls.addEventListener('start', () => root.dispatchEvent(new Event('lm-used'))); controls.enableZoom = false; controls.enablePan = false;
-  controls.minPolarAngle = .35; controls.maxPolarAngle = 1.05; controls.autoRotate = !still; controls.autoRotateSpeed = .35;
+  controls.minPolarAngle = .35; controls.maxPolarAngle = 1.05; controls.autoRotate = false;
   if (touch) controls.enabled = false;
   cam.position.set(target.x - 500, 1900, target.z + 1150);
   let intro = still ? 1 : 0;

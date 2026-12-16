@@ -268,6 +268,7 @@ img,video{display:block;max-width:100%}
 .edu .lbl{max-width:none;white-space:nowrap}
 .nums p{white-space:nowrap}
 .nums b{white-space:nowrap}
+.nums.cs b{font-size:max(30px,calc(35*var(--u)));margin-bottom:calc(10*var(--u))}
 .xp .co{font-family:var(--grot);font-weight:700;font-size:max(15px,calc(11.5*var(--u)));letter-spacing:-.01em;line-height:1.1}
 .xp .yr{text-align:right}
 .xp a.xr .co{transition:transform .5s var(--ease)}
@@ -302,7 +303,7 @@ img,video{display:block;max-width:100%}
 .csnav a{display:flex;flex-direction:column;gap:calc(12*var(--u));padding:calc(24*var(--u)) calc(30*var(--u)) calc(28*var(--u));border:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
 .csnav a:hover,.csnav a:focus-visible{background:var(--panel);border-color:transparent}
 .csnav.n3{grid-template-columns:repeat(3,1fr)}.csnav .lbl{margin:0}
-.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csnav .t{font-family:var(--serif);font-size:max(22px,calc(28*var(--u)));line-height:1.2;padding-bottom:.08em;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .csnav a:hover .ar,.csnav a:focus-visible .ar{width:.84em}.csnav a:hover .ar svg,.csnav a:focus-visible .ar svg{transform:none}
 html{scroll-behavior:smooth}
 .study[id]{scroll-margin-top:calc(var(--hh) + 24px)}
@@ -456,7 +457,7 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .abt{grid-template-columns:1fr;row-gap:30px}.abt .tx{max-width:none}.mbr{display:inline}
   .ph{width:46%;aspect-ratio:1013/1299}
   .edu{grid-template-columns:1fr;row-gap:28px}
-  .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}
+  .nums,.nums.four,.nums.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;column-gap:20px}.nums b{font-size:40px}.nums p{white-space:normal}.nums.cs b{font-size:32px}
   .xr{grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;padding:14px 0}.xp .co{grid-column:1;grid-row:1}.xp .yr{grid-column:2;grid-row:1;text-align:right}.xr>.lbl:not(.yr){grid-column:1/-1;grid-row:2}
   .case .chead{grid-template-columns:1fr;row-gap:30px;padding-top:22px}
   .chead h1{font-size:14vw}
