@@ -1,0 +1,11 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {Dash, DASH_SEC} from './Dash';
+import {Rep, REP_SEC} from './Rep';
+import {FPS} from './ui';
+export const Root: React.FC = () => (
+  <>
+    <Composition id="SweedDash" component={Dash} durationInFrames={Math.round(DASH_SEC * FPS)} fps={FPS} width={2000} height={1196} />
+    <Composition id="SweedRep" component={Rep} durationInFrames={Math.round(REP_SEC * FPS)} fps={FPS} width={2000} height={1196} />
+  </>
+);

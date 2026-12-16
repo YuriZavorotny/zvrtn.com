@@ -68,3 +68,17 @@ npx remotion render ProfiRepick out/repick.mp4    # v/profi-repick.mp4
 Ролики: `cd juromon_remotion && npm i && npx remotion render src/index.ts Limit|Trial|TrialEnd out/X.mp4 --browser-executable=<chrome> --jpeg-quality=95`, затем ffmpeg crf 20 preset slow faststart в v/juro-limit|trial|trial-end.mp4 и постер из первого кадра. Таймлайны в src/Root.tsx.
 
 Правила оформления кейсов: CASE_RULES.md.
+
+## Sweed: дашборд и отчёты (proto/sweedrep_remotion)
+
+Оба экрана собраны React-компонентами по макетам из Figma (раздел Reports и Dashboard), без скриншотов: графики, плитки и таблицы живые, поэтому анимируются при загрузке и смене данных.
+`src/ui.tsx` — сайдбар, топбар, иконки, меню, курсор, камера; `src/Dash.tsx` — дашборд кампаний (фильтр Any → Email, подсказка над столбцом, сортировка контактов); `src/Rep.tsx` — Advanced (второй период пунктиром, вторая метрика, вкладка, столбцы).
+Данные в `src/data.ts`: выдуманная, но связная модель. Дашборд: неделя 19–25 декабря 2026, отправки по дням и каналам (email, SMS, MMS, push) с типовыми ставками доставки, открытий, кликов и отписок; все плитки, столбцы, кольцо и проценты считаются из неё. Отчёт: вечерняя выручка и штуки за ноябрь 2026 и ноябрь 2025 с недельной сезонностью, днями зарплаты, Green Wednesday, Днём благодарения и Black Friday.
+Вёрстка в 1440, кадр 2000x1196, 60 fps. Имя пользователя в топбаре плейсхолдер. Шрифт грузится через delayRender: без этого часть кадров снималась запасным шрифтом и ролик мигал. Рендер штатным chrome-headless-shell (`npx remotion browser ensure`), не системным Chrome: с ним часть кадров снималась недорисованной.
+
+```
+cd _src/proto/sweedrep_remotion && npm i
+npx remotion render src/index.ts SweedDash out/SweedDash.mp4 --codec=h264 --crf=12
+npx remotion render src/index.ts SweedRep out/SweedRep.mp4 --codec=h264 --crf=12
+```
+Потом ffmpeg crf 20, preset slow, faststart в v/sweed-dashboard.mp4 и v/sweed-reports.mp4. Постер дашборда с 1.6 с (на первом кадре графики ещё пустые).
