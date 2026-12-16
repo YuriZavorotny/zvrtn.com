@@ -1373,8 +1373,30 @@ def content(slug):
              "".join('<tr><td>%s</td><td>%s</td></tr>' % (k, t) for k, n, v, t, cls in bars) + '</table></figure>' + CH_JS)
         ab = AB_AI.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("2.8x", "Order-placed rate", ""), ("+19%", "Open rate", ""), ("+12%", "Click-through rate", ""), ("+$27", "Revenue per user", "")], "four cs") + '</div>\n  </section>\n', 1)
         rest = s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
-        rest = rest.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three cs") + '</div>\n  </section>\n', 1)
-        s = s[:st] + LIVEMAP + MAPS.replace('<p class="pull">10%, then 12%, then 15% a year.</p>', '<p class="pull">10%, then 12%, then 15% a year.</p>').replace("%%GROWCH%%", growch) + ab + rest
+        rest = rest.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three") + '</div>\n  </section>\n', 1)
+        def rimg(n, alt):
+            return '<div class="vshot"><img src="big/sweed-%02d.jpg" alt="%s" style="display:block;width:100%%;height:auto" loading="lazy" decoding="async"></div>' % (n, alt)
+        PULLS.update({
+          "Build any report": "Metrics, intervals, filters and grouping sit side by side, so a report reads left to right.",
+          "Two periods on one chart": "The previous period is a dotted line behind the current one.",
+          "Saved reports and mailing": "A saved report can arrive in the inbox on a schedule.",
+          "Dashboards for campaigns and the store": "Every tile leads with the number, and colour follows meaning, not direction.",
+        })
+        rep = (study('<p class="state">Reports and dashboards for the people who run a store</p>' +
+                     body(ps("The Sweed portal has a set of standard reports for the questions a store asks every day: sales, gross margin, average ticket, visitors, best sellers, inventory turnover, cash reconciliation, busiest times, tax and demographics. Everything outside that list needs a report of its own.",
+                             "I designed that custom side of reporting: the Advanced report builder, comparing two periods, saved reports that arrive by email on a schedule, and the dashboard with campaign results. They share one set of controls and one chart language, so a manager who has learned one report can read the rest.")), "Case study") +
+          chapter("Build any report", body(ps("Advanced starts from a report type, such as Sales, and four columns: Metrics, Intervals, Filters and Grouping. Add gross sales and products sold, pick last month, group by day, and the chart follows. The same data can be switched between four chart types, including line, bar and pie.",
+                  "When a saved report is open and someone edits it, the page flags it with a “Saved report changed” notice next to the report name.")) + rimg(32, "Advanced report builder: metrics, intervals, filters and grouping above a chart")) +
+          chapter("Two periods on one chart", body(ps("Comparing needs no separate report. The Any report puts this month and last month on one chart: the current period is a solid line, the previous one dotted, and a button between the two date fields swaps them.",
+                  "A fast filter above the chart narrows the data without rebuilding the report, and an active filter stays visible as a chip that can be removed.")) + rimg(31, "Any report: this month and last month on one chart, with a fast filter")) +
+          chapter("Saved reports and mailing", body(ps("Any report can be saved and reopened from Saved Reports, which has two tabs: Data with the chart, and Settings. Settings holds the name and description, and a schedule: recipients, file format, repeat, time, a starting date and the days of the month, down to the last days, with an optional date to stop repeating.",
+                  "A monthly sales report can reach the people who need it without anyone downloading it by hand.")) + rimg(33, "A saved report with its Data tab") + rimg(34, "Saved report settings: recipients, format and schedule")) +
+          chapter("Dashboards for campaigns and the store", body(ps("The dashboard for marketing campaigns holds the numbers a campaign is judged by: sent, open rate, click-through rate, click rate, delivered rate, opt-outs, unsubscribes, hard bounces and spam reports. The sent count is a line over days, open and click-through are donuts, and the SMS, MMS and push rates are compared as bars.",
+                  "Each tile shows the change against the previous period. The arrow can point up in red: a rising opt-out rate is bad news, so colour carries the meaning and the arrow only the direction.",
+                  "The e-commerce dashboard uses the same tiles for the storefront: website visits, banner and carousel engagement, product page views, a five-step conversion funnel and cart abandonment as paid against abandoned.")) + rimg(35, "Campaign dashboard: sent, open rate, click-through rate, click rate, delivered rate and opt-out") + rimg(36, "E-commerce dashboard: website visits, conversion funnel, banner engagement, cart abandonment, product detail page and carousel engagement")) +
+          chapter("After the redesign", body(ps("Reports and dashboards were part of the redesign of the portal’s core operational workflows. After it, support load fell by about 15% and engagement with the new admin workflows grew by about 25%.")) +
+              '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three cs") + '</div>'))
+        s = s[:st] + LIVEMAP + MAPS.replace('<p class="pull">10%, then 12%, then 15% a year.</p>', '<p class="pull">10%, then 12%, then 15% a year.</p>').replace("%%GROWCH%%", growch) + ab + rep
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
             n = [0]
@@ -1968,7 +1990,7 @@ def premium_study():
               AB_CSS + tick_bars([("Subscribers on auto-renewal", 94, "94%", 92, "92%", 100), ("Monthly churn, lower is better", 2.9, "2.9%", 5, "5.0%", 6)], ("Profi Premium", "Edge of the industry range"), 100))
     )
 
-CS_SHORT = [("Premium for specialists", "Premium for specialists"), ("Teaching an LLM", "AI tutor matching"),
+CS_SHORT = [("Reports and dashboards", "Reports and dashboards"), ("Premium for specialists", "Premium for specialists"), ("Teaching an LLM", "AI tutor matching"),
             ("Self-serve monetization", "Self-serve monetization"), ("Rebuilding the contract editor", "Contract editor redesign"),
             ("A/B testing with Sweed AI", "A/B testing with Sweed AI"), ("Delivery on a map", "Maps and delivery"), ("Designing the Admin Portal", "Admin Portal"),
             ("Buying crypto", "StreamDesk, P2P crypto exchange"), ("Making a jump", "Freezio, figure skating app")]
