@@ -852,7 +852,7 @@ def mnav(cur):
     def a(h, t, k): return '<a class="big2%s" href="%s">%s</a>' % (" on" if k == cur else "", h, t)
     return ('<div class="mnav" id="mnav" aria-hidden="true">%s<div class="mcs lbl">%s</div>'
             '<div class="mlk">%s%s</div>'
-            '<a class="cvbtn m" href="cv/Yuri-Zavorotny-CV.pdf" download="Yuri Zavorotny CV Senior Product Designer.pdf">Download CV</a><div class="mft"><span>© 2026</span><nav><a href="https://www.linkedin.com/in/zvrtn" target="_blank" rel="noopener">LinkedIn</a>'
+            '<div class="mft"><span>© 2026</span><nav><a href="https://www.linkedin.com/in/zvrtn" target="_blank" rel="noopener">LinkedIn</a>'
             '<a href="https://t.me/zavorotny_yuri" target="_blank" rel="noopener">Telegram</a><a href="mailto:zavorotny.yuri@gmail.com">Email</a></nav></div></div>') % (a(HOME, "Works", "index"), cs, a("about.html", "About", "about"), a("contact.html", "Contact", "contact"))
 
 FOOT = '''  <footer class="foot">
@@ -898,7 +898,7 @@ def shell(cur, title, main, scripts="", pre="", main_cls="page", body_cls=""):
 {pre}<header class="top">
   <a class="me" href="{HOME}">Yuri Zavorotny</a>
   <button class="snd" type="button" aria-pressed="false" title="Interface sounds"><span>Sound</span><i class="sw" aria-hidden="true"></i></button>
-  <div class="hr"><nav>{nav(cur)}</nav><a class="cvbtn" href="cv/Yuri-Zavorotny-CV.pdf" download="Yuri Zavorotny CV Senior Product Designer.pdf">Download CV</a></div>
+  <div class="hr"><nav>{nav(cur)}</nav></div>
   <button class="burg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
 {mnav(cur)}
