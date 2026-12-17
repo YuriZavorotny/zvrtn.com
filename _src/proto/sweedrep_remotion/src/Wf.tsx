@@ -302,11 +302,11 @@ export const Wf: React.FC = () => {
     }
     if (stage === 3) {
       return [<Btn key="a" x={626} y={808} w={200} label="Duplicate test" kind="g" icon={(ix) => <I.refresh x={ix} y={828} s={16} w={2} />} />,
-        <Btn key="b" x={834} y={808} w={200} label="Open report" kind="p" icon={(ix) => <I.arrow x={ix} y={828} s={16} w={2.2} />} />];
+        <Btn key="b" x={834} y={808} w={200} label="Open report" kind="p" icon={(ix) => <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" style={{position: 'absolute', left: ix - 8, top: 820}}><path d="M4 12h16M14 6l6 6-6 6" /></svg>} />];
     }
     return [<Btn key="a" x={522} y={808} w={200} label="Cancel" kind="g" icon={(ix) => <I.x x={ix} y={828} s={16} w={2.2} />} />,
       <Btn key="b" x={730} y={808} w={200} label="Save" kind="p" icon={(ix) => <I.check x={ix} y={828} s={14} c="#fff" w={2.6} />} />,
-      <Btn key="c" x={938} y={808} w={200} label="Start test" kind="p" icon={(ix) => <I.arrow x={ix} y={828} s={16} w={2.2} />} />];
+      <Btn key="c" x={938} y={808} w={200} label="Start test" kind="p" icon={(ix) => <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" style={{position: 'absolute', left: ix - 8, top: 820}}><path d="M4 12h16M14 6l6 6-6 6" /></svg>} />];
   };
 
   const NY = 446;

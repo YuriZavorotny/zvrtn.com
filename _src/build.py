@@ -913,7 +913,7 @@ def shell(cur, title, main, scripts="", pre="", main_cls="page", body_cls=""):
 </html>
 '''
 
-CRUMB = {"profi": "Profi · Premium, AI matching", "sweed": "Sweed · AI marketing platform", "juro": "Juro · Legal tech SaaS",
+CRUMB = {"profi": "Profi · Premium, AI matching", "sweed": "Sweed · Dashboards, workflows, maps", "juro": "Juro · Legal tech SaaS",
          "microsoft-azure": "Microsoft Azure · Feedback", "real-time-tech": "Real Time Tech · Webka",
          "it-test": "IT Test · StreamDesk, Freezio", "inter-rao": "Inter RAO · Mobile documents"}
 
@@ -1397,7 +1397,8 @@ def content(slug):
                    "When someone edits a saved report, the page flags it with a “Saved report changed” notice next to the report name.")) +
           chapter("Saved reports and mailing", _txt("Any report can be saved and reopened from Saved Reports, which has two tabs: Data with the chart, and Settings. Settings holds the name and description, and a schedule: recipients, file format, repeat, time, a starting date and the days of the month, down to the last days, with an optional date to stop repeating.",
                   "A monthly sales report can reach the people who need it without anyone downloading it by hand, and every saved report uses the same builder, so changing what it shows takes one edit.")))
-        s = s[:st] + LIVEMAP + MAPS.replace("%%GROWCH%%", growch) + rep + ab
+        INTRO = '<div class="lmw" style="margin-bottom:0"><div class="vshot" style="margin-top:0"><video src="v/sweed-intro.mp4" poster="v/sweed-intro.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Charts from the Sweed dashboards: sales by day, sales by channel, average ticket by weekday and sales by category" style="aspect-ratio:2000/1196"></video></div></div>'
+        s = s[:st] + INTRO + LIVEMAP + MAPS.replace("%%GROWCH%%", growch) + rep + ab
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
             n = [0]
