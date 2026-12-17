@@ -80,12 +80,14 @@ const TOP = [['DASHBOARD', I.grid], ['REPORTS', I.bars, 1], ['MONEY', I.dollar, 
 export const REPORT_SUB = ['Advanced', 'Saved Reports', 'Sales', 'Gross Margin', 'Average Ticket Value', 'Visitors', 'Best Selling Products', 'Sales Associate',
   'Inventory Valuation', 'Inventory Turnover', 'Cash Reconciliation', 'Busiest Times', 'Reorder', 'Tax', 'Demographics', 'Downloaded Reports'];
 
-export const Sidebar: React.FC<{mode: 'dash' | 'rep'}> = ({mode}) => {
+export const MKT_SUB = ['Events', 'Discounts', 'Segments', 'User Workflows'];
+export const Sidebar: React.FC<{mode: 'dash' | 'rep' | 'mkt'}> = ({mode}) => {
+  const SUB = mode === 'mkt' ? MKT_SUB : REPORT_SUB, SUBACT = mode === 'mkt' ? 3 : 0;
   const rows: React.ReactNode[] = [];
   let y = 91;
   TOP.forEach(([name, Icon, chev, badge], i) => {
     const active = mode === 'dash' && i === 0;
-    const open = mode === 'rep' && i === 1;
+    const open = (mode === 'rep' && i === 1) || (mode === 'mkt' && i === 6);
     const fg = active ? C.ink : '#fff';
     if (active) rows.push(<Abs key={'a' + i} x={0} y={y - 20} w={220} h={40} style={{background: C.yel}} />);
     if (open) rows.push(<Abs key={'o' + i} x={0} y={y - 20} w={220} h={40} style={{background: 'rgba(0,0,0,.08)'}} />);
@@ -97,11 +99,11 @@ export const Sidebar: React.FC<{mode: 'dash' | 'rep'}> = ({mode}) => {
     </React.Fragment>);
     y += 40;
     if (open) {
-      rows.push(<Abs key="sub" x={0} y={y - 20} w={220} h={REPORT_SUB.length * 32 + 8} style={{background: 'rgba(0,0,0,.12)'}} />);
+      rows.push(<Abs key="sub" x={0} y={y - 20} w={220} h={SUB.length * 32 + 8} style={{background: 'rgba(0,0,0,.12)'}} />);
       y -= 4;
-      REPORT_SUB.forEach((n, j) => {
-        if (j === 0) rows.push(<Abs key={'sa'} x={0} y={y - 16} w={220} h={32} style={{background: C.yel}} />);
-        rows.push(<T key={'s' + j} x={48} y={y} s={13} b={500} c={j === 0 ? C.ink : '#fff'}>{n}</T>);
+      SUB.forEach((n, j) => {
+        if (j === SUBACT) rows.push(<Abs key={'sa'} x={0} y={y - 16} w={220} h={32} style={{background: C.yel}} />);
+        rows.push(<T key={'s' + j} x={48} y={y} s={13} b={500} c={j === SUBACT ? C.ink : '#fff'}>{n}</T>);
         y += 32;
       });
       y += 12;

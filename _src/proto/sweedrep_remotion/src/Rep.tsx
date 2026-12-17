@@ -23,13 +23,10 @@ const TL = {
 const PATH: [number, number, number][] = [
   [0, 900, 700], [0.8, 900, 700], [1.6, 644, 207], [2.0, 644, 207], [2.6, 720, 347], [3.2, 720, 347], [4.0, 980, 680],
   [6.6, 980, 680], [7.3, 342, 207], [7.7, 342, 207], [8.2, 420, 313], [8.7, 420, 313], [9.4, 450, 820],
-  [10.9, 450, 820], [11.6, 318, 340], [12.2, 318, 340], [12.9, X(TIP_D) + 5, 640], [14.8, X(TIP_D) + 5, 640], [15.8, 900, 700], [16.4, 900, 700],
+  [10.9, 450, 820], [11.6, 295, 340], [12.2, 295, 340], [12.9, X(TIP_D) + 5, 640], [14.8, X(TIP_D) + 5, 640], [15.8, 900, 700], [16.4, 900, 700],
 ];
 const CLICKS = [TL.intClick, TL.marchClick, TL.metClick, TL.qtyClick, TL.tabClick, TL.barClick];
-const CAM: [number, number, number, number][] = [
-  [0, 1, 720, 430], [3.0, 1, 720, 430], [4.2, 1.4, 860, 570], [5.6, 1.4, 860, 570], [6.4, 1, 720, 430],
-  [12.1, 1, 720, 430], [13.2, 1.4, 1060, 570], [14.6, 1.4, 1060, 570], [15.4, 1, 720, 430],
-];
+const CAM: [number, number, number, number][] = [[0, 1, 720, 430]]; // без зумов
 
 const Chip: React.FC<{x: number; y: number; w: number; label: string; cal?: boolean}> = ({x, y, w, label, cal}) => (
   <>
@@ -112,10 +109,10 @@ export const Rep: React.FC = () => {
           ))}
           <Abs x={260} y={308} w={1140} h={3} style={{background: C.gray}} />
           {/* панель графика */}
-          <Abs x={260} y={328} w={93} h={24} style={{background: C.gray, borderRadius: 6}} />
-          <Abs x={bars ? 307 : 261} y={329} w={23} h={22} style={{background: C.yel, borderRadius: 5}} />
-          {!bars && hBar > 0 ? <Abs x={307} y={329} w={23} h={22} style={{background: `rgba(18,19,15,${0.08 * hBar})`, borderRadius: 5}} /> : null}
-          <I.line x={272} y={340} s={15} w={2} /><I.area x={295} y={340} s={15} w={2} /><I.colbars x={318} y={340} s={15} w={2} /><I.pie x={341} y={340} s={15} w={2} />
+          <Abs x={260} y={328} w={70} h={24} style={{background: C.gray, borderRadius: 6}} />
+          <Abs x={bars ? 284 : 261} y={329} w={23} h={22} style={{background: C.yel, borderRadius: 5}} />
+          {!bars && hBar > 0 ? <Abs x={284} y={329} w={23} h={22} style={{background: `rgba(18,19,15,${0.08 * hBar})`, borderRadius: 5}} /> : null}
+          <I.line x={272} y={340} s={15} w={2} /><I.colbars x={295} y={340} s={15} w={2} /><I.pie x={318} y={340} s={15} w={2} />
           <Abs x={1284} y={329} w={116} h={23} style={{background: C.gray, borderRadius: 5}} />
           <T x={1292} y={340.5} s={13}>Group: by day</T><I.chev x={1388} y={340.5} s={14} c="#8b8b88" />
           {/* оси */}

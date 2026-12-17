@@ -6,18 +6,18 @@ import {DAY_GROSS, DAY_GROSS_PREV, DAY_CH, CHANNEL_NAMES, CATS, CAT_TOTAL, AVG_T
 
 // Витрина: все типы графиков отчётов и дашбордов на данных одного магазина за ноябрь 2026.
 // Камера по очереди наезжает на карточку, график в ней прорисовывается, в конце общий план.
-const N = 8, STEP = 2.05, FIRST = 0.7;
-export const CHARTS_SEC = FIRST + N * STEP + 2.6;
+const N = 8, STEP = 3.0, FIRST = 1.5, MOVE = 1.2;
+export const CHARTS_SEC = FIRST + N * STEP - MOVE + 1.4 + 1.8;
 const CW = 322, CH = 378, GX = 40, GY = 40, GAP = 24;
 const pos = (i: number) => ({x: GX + (i % 4) * (CW + GAP), y: GY + Math.floor(i / 4) * (CH + GAP)});
-const CAM: [number, number, number, number][] = [[0, 1, 720, 430]];
+const CAM: [number, number, number, number][] = [[0, 1, 720, 430], [FIRST - MOVE, 1, 720, 430]];
 for (let i = 0; i < N; i++) {
   const {x, y} = pos(i), t = FIRST + i * STEP;
-  CAM.push([t, 2.05, x + CW / 2, y + CH / 2], [t + STEP - 0.55, 2.05, x + CW / 2, y + CH / 2]);
+  CAM.push([t, 2.05, x + CW / 2, y + CH / 2], [t + STEP - MOVE, 2.05, x + CW / 2, y + CH / 2]);
 }
-CAM.push([FIRST + N * STEP + 0.4, 1, 720, 430]);
+CAM.push([FIRST + N * STEP - MOVE + 1.4, 1, 720, 430]);
 // прорисовка карточки i: начинается при подлёте камеры
-const draw = (t: number, i: number) => prog(t, FIRST + i * STEP - 0.2, FIRST + i * STEP + 1.15, out);
+const draw = (t: number, i: number) => prog(t, FIRST + i * STEP - 0.2, FIRST + i * STEP + 1.7, out);
 
 const PAL = [C.grn, C.yel, C.blue, C.teal, '#9bd3aa', '#c9c9c6'];
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
@@ -65,9 +65,13 @@ export const Charts: React.FC = () => {
   // 1. Линия: выручка по дням, ноябрь 2026 и ноябрь 2025
   const gMax = step4(Math.max(...DAY_GROSS, ...DAY_GROSS_PREV));
   const gy = (v: number) => PY0 - v / gMax * (PY0 - PY1);
-  const p0 = draw(t, 0);
+  const p0 = prog(t, FIRST + 0.1, FIRST + 2.5, ease); // линия: медленно и ровно
   const line = (a: number[]) => a.map((v, i) => `${dx(i)},${gy(v)}`).join(' ');
   const yoy = sum(DAY_GROSS) / sum(DAY_GROSS_PREV) - 1;
+  // кончик линии: точка идёт по значению, а не скачет по краю обрезки
+  const tipF = Math.min(days - 1, Math.max(0, (PX0 + (PX1 - PX0 + 10) * p0 - dx(0)) / (dx(1) - dx(0))));
+  const tipI = Math.min(days - 2, Math.floor(tipF));
+  const tipV = DAY_GROSS[tipI] + (DAY_GROSS[tipI + 1] - DAY_GROSS[tipI]) * (tipF - tipI);
 
   // 2. Площади с накоплением: выручка по каналам
   const chMax = step4(Math.max(...DAY_CH.map((c) => sum(c))));
@@ -117,6 +121,7 @@ export const Charts: React.FC = () => {
                 <polyline points={line(DAY_GROSS_PREV)} fill="none" stroke={C.grn} strokeWidth={1.8} strokeDasharray="0.1 4" strokeLinecap="round" />
                 <polyline points={line(DAY_GROSS)} fill="none" stroke={C.grn} strokeWidth={2} strokeLinejoin="round" />
               </g>
+              {p0 > 0.01 && p0 < 0.995 ? <circle cx={dx(tipF)} cy={gy(tipV)} r={3.6} fill={C.grn} stroke="#fff" strokeWidth={1.5} /> : null}
             </svg>
             {[1, 8, 15, 22, 29].map((d) => <T key={d} x={dx(d - 1)} y={PY0 + 16} s={10.5} al="center" w={30} c={WEEKEND_NOV26.has(d) ? C.red : C.sub}>{d}</T>)}
             <Legend y={352} items={[['Nov 2026', C.grn], ['Nov 2025', C.grn, true]]} />

@@ -1177,7 +1177,7 @@ AB_AI = (
                 "Sweed AI is the AI layer of the whole platform: product recommendations at the register, dynamic customer segments, on-screen help for budtenders, and in marketing it drafts banners, emails and survey insights. In Workflows I designed how Sweed AI works inside an A/B test.",
                 "The idea is simple. AI is good at producing options and has no way of knowing which one will sell. So Sweed AI drafts, tunes and checks the variants, and the test decides.")), "Case study") +
   chapter("Sweed AI drafts, the test decides",
-      '<div class="vshot" style="margin-top:0"><video src="v/sweed-ai.mp4" poster="v/sweed-ai.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: generating variants with Sweed AI, starting the test and reading the result" style="aspect-ratio:2000/1248"></video></div>'
+      '<div class="vshot" style="margin-top:0"><video src="v/sweed-ai.mp4" poster="v/sweed-ai.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Walkthrough: generating variants with Sweed AI, starting the test and reading the result" style="aspect-ratio:2000/1196"></video></div>'
       + '<div style="margin-top:calc(40*var(--u))">' + body(ps("Sweed AI sits inside the test, not in front of it. Every suggestion is labeled and reversible, and nothing goes out until the marketer starts the test."),
       ul("Tunes the setup: suggests test share, metric and duration from the segment size and the campaign goal, and says why",
          "Drafts variants: the marketer describes the goal, AI writes subject lines and content from the store catalog, active promos and each customer\'s past purchases",
@@ -1195,7 +1195,7 @@ AB_AI = (
 )
 
 
-LM_CSS = ('<style>.lmw{margin:calc(14*var(--u)) var(--m) 0}.livemap{position:relative}.lm-stage{position:relative;aspect-ratio:2000/1100;overflow:hidden;cursor:grab;background:var(--bg)}'
+LM_CSS = ('<style>.lmw{margin:calc(28*var(--u)) var(--m) 0}.livemap{position:relative}.lm-stage{position:relative;aspect-ratio:2000/1100;overflow:hidden;cursor:grab;background:var(--bg)}'
   '.lm-stage:active{cursor:grabbing}.lm-stage canvas{display:block;width:100%;height:100%}.lm-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
   '.lm-lab{position:absolute;left:0;top:0;font-family:var(--mono);font-size:max(10px,calc(8*var(--u)));letter-spacing:.04em;text-transform:uppercase;color:#55544f;white-space:nowrap;transition:opacity .3s;text-shadow:0 0 3px #fbfaf7,0 0 3px #fbfaf7}'
   '.lm-lab.z{color:#000;background:#fff;padding:3px 7px;text-shadow:none;border-radius:2px}.lm-lab.z.off{color:#86857f}'
@@ -1289,7 +1289,7 @@ US_MAP = (US_CSS + '<div class="usw"><p class="lbl ush" aria-live="polite">Hover
   '<span><i style="background:#22a25c"></i>Recreational and medical · 11</span><span><i style="background:#f5b641"></i>Medical only · 12</span>'
   '<span><i style="background:#bdbab2"></i>Gifting only · 2</span><span><i style="background:#dad8d2"></i>No dispensary delivery</span></div></div>'
   '<script>(function(){var m=document.querySelector(".usm"),h=document.querySelector(".ush");if(!m)return;m.addEventListener("mouseover",function(e){var p=e.target.closest("path");if(p)h.textContent=p.dataset.n+": "+p.dataset.v});m.addEventListener("mouseleave",function(){h.textContent="Hover a state"})})()</script>')
-PULLS.update({"Delivery orders grew every year": "10%, then 12%, then 15% a year."})
+PULLS.update({"Delivery orders grew every year": "Each year grew faster than the last: 10%, then 12%, then 15%."})
 MAPS = (MK_CSS +
   study('<p class="state">Delivery on a map: zones for stores, dispatch for staff, a route app for couriers</p>' +
         body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom and with how much cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed: the zone settings in the admin portal, the dispatch map and the courier app.',
@@ -1364,13 +1364,12 @@ def content(slug):
         s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the dispatch map and the courier app.</p><p>I also led marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
         # старый обзор платформы уходит в конец, перед ним новая история про A/B и AI
         st = s.index('  <section class="study">')
-        bars = [("2023", "Delivery orders", 10, "+10%", ""), ("2024", "Delivery orders", 12, "+12%", ""), ("2025", "Delivery orders", 15, "+15%", "fin")]
-        growch = (JURO_CSS + '<figure class="ch" aria-label="Delivery orders on the platform, growth year over year"><div class="cb j3">' +
-             "".join('<div class="%s" tabindex="0"><span class="bw"><span class="vw"><span class="v" data-v="%s">%s</span><span class="tt">%s: delivery orders %s year over year</span></span><i style="--h:calc(%s * var(--u))"></i></span><b>%s</b><span class="n">%s</span></div>'
-                     % (cls, v, t, k, t, round(v / 15 * 230, 1), k, esc(n)) for k, n, v, t, cls in bars) +
-             '</div><figcaption class="lbl gray cap">Delivery orders on the platform, growth year over year</figcaption>'
+        hb = [("2023", 10), ("2024", 12), ("2025", 15)]
+        growch = (HB_CSS + '<figure class="hb" aria-label="Delivery orders on the platform, growth year over year">' +
+             "".join('<div class="hb-r"><b>%s</b><span class="hb-t"><i style="--w:%s%%;--d:%sms"></i></span><span class="v" data-v="%d">+%d%%</span></div>' % (y, round(v / 15 * 100, 1), k * 140, v, v) for k, (y, v) in enumerate(hb)) +
+             '<figcaption class="lbl gray cap">Delivery orders on the platform, growth year over year</figcaption>'
              '<table class="vh"><caption>Delivery orders, growth year over year</caption><tr><th>Year</th><th>Growth</th></tr>' +
-             "".join('<tr><td>%s</td><td>%s</td></tr>' % (k, t) for k, n, v, t, cls in bars) + '</table></figure>' + CH_JS)
+             "".join('<tr><td>%s</td><td>+%d%%</td></tr>' % (y, v) for y, v in hb) + '</table></figure>' + HB_JS)
         ab = AB_AI.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("2.8x", "Order-placed rate", ""), ("+19%", "Open rate", ""), ("+12%", "Click-through rate", ""), ("+$27", "Revenue per user", "")], "four cs") + '</div>\n  </section>\n', 1)
         rest = s[st:].replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">Across the platform</p>', 1)
         rest = rest.replace('\n  </section>\n', '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three") + '</div>\n  </section>\n', 1)
@@ -1384,6 +1383,10 @@ def content(slug):
                      body(ps("Sweed sells its analytics as two products: custom dashboards that show how a store and its campaigns are doing at a glance, and advanced reports on sales, inventory, customers and staff, some of which arrive on a schedule. Both live in the admin portal, next to the daily work of a store.",
                              "I designed the dashboard and the custom side of reporting: the Advanced report builder, two periods on one chart and saved reports with mailing. They share one set of controls and one chart language, so a manager who has learned one screen can read the rest. Both were part of the redesign of the portal’s core operational workflows, and the numbers below are for that redesign.")) +
                      '<div style="margin-top:calc(48*var(--u))">' + nums([("−15%", "Support load", ""), ("+25%", "Admin engagement", "")], "three cs") + '</div>', "Case study") +
+          chapter("One chart language", _vid("sweed-charts", "Walkthrough: eight chart types from reports and dashboards draw one after another: line, stacked area, columns, pie, stacked columns, ring, funnel and heatmap") +
+              _cap("Eight chart types on one store’s month") +
+              _txt("Reports and dashboards share one set of charts: a line for trends with the previous period dotted, stacked areas and columns for parts of a whole over time, columns for comparisons, a pie and a ring for shares, a funnel for the storefront and a heatmap for the busiest hours. They use the same grid, axis labels and legend, a 2 px gap between parts and one colour order, so a manager does not have to learn each new chart.",
+                   "The videos run on an invented store and its November. The numbers are not real, but they come from one model, so these charts, the dashboards and the reports below agree: the Black Friday campaign in the dashboard is the spike on the 27th in the report.")) +
           chapter("Dashboards for campaigns and the store", _vid("sweed-dashboard", "Walkthrough: the campaign dashboard loads, the fast filter switches it to email, a bar shows its numbers on hover and the contacts table is sorted by clicks") +
               _cap("The campaign dashboard: fast filter, hover, sorting") +
               _txt("The campaign dashboard holds the rates a campaign is judged by: delivery, bounce, opt-out and spam, then sent against delivered by day, open rates, click-through and the top links and contacts. A fast filter at the top narrows the whole page to one channel without leaving it. Hovering a day shows the numbers behind its bar, and the tables sort by any column.",
@@ -1392,13 +1395,9 @@ def content(slug):
               _cap("Advanced: a second period, a second metric, another chart type") +
               _txt("Advanced starts from a report type, such as Sales, and four columns: Metrics, Intervals, Filters and Grouping. Add an interval and the previous period appears as a dotted line behind the current one. Add a metric and it gets its own tab, colour and scale. The same data switches between four chart types, including line, bar and pie.",
                    "When someone edits a saved report, the page flags it with a “Saved report changed” notice next to the report name.")) +
-          chapter("One chart language", _vid("sweed-charts", "Walkthrough: eight chart types from reports and dashboards draw one after another: line, stacked area, columns, pie, stacked columns, ring, funnel and heatmap") +
-              _cap("Eight chart types on one store’s month") +
-              _txt("Reports and dashboards share one set of charts: a line for trends with the previous period dotted, stacked areas and columns for parts of a whole over time, columns for comparisons, a pie and a ring for shares, a funnel for the storefront and a heatmap for the busiest hours. They use the same grid, axis labels and legend, a 2 px gap between parts and one colour order, so a manager does not have to learn each new chart.",
-                   "The videos run on an invented store and its November. The numbers are not real, but they come from one model, so the dashboard, the report and these charts agree: the Black Friday campaign in the dashboard is the spike on the 27th in the report.")) +
           chapter("Saved reports and mailing", _txt("Any report can be saved and reopened from Saved Reports, which has two tabs: Data with the chart, and Settings. Settings holds the name and description, and a schedule: recipients, file format, repeat, time, a starting date and the days of the month, down to the last days, with an optional date to stop repeating.",
                   "A monthly sales report can reach the people who need it without anyone downloading it by hand, and every saved report uses the same builder, so changing what it shows takes one edit.")))
-        s = s[:st] + LIVEMAP + MAPS.replace('<p class="pull">10%, then 12%, then 15% a year.</p>', '<p class="pull">10%, then 12%, then 15% a year.</p>').replace("%%GROWCH%%", growch) + ab + rep
+        s = s[:st] + LIVEMAP + MAPS.replace("%%GROWCH%%", growch) + rep + ab
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
             n = [0]
@@ -1739,6 +1738,18 @@ P.forEach(function(p,i){var im=el('img');im.src='img/'+p.img+'.jpg';im.alt='Port
 pv.appendChild(pn);
 show()})();</script>"""
 
+HB_CSS = ('<style>.hb{margin-top:calc(40*var(--u));max-width:calc(460*var(--u))}.hb-r{display:grid;grid-template-columns:3.4em 1fr 3.4em;align-items:center;column-gap:calc(18*var(--u));margin-top:calc(16*var(--u))}'
+  '.hb-r b{font-family:var(--grot);font-weight:500;font-size:max(14px,calc(11*var(--u)))}.hb-t{display:block;height:calc(28*var(--u));min-height:22px}'
+  '.hb-t i{display:block;height:100%;width:var(--w);background:#000;border-radius:0 5px 5px 0;transform-origin:left center;transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}'
+  '.hb.anim .hb-t i{transform:scaleX(0)}.hb.go .hb-t i{transform:none}.hb .v{font-family:var(--mono);font-weight:500;font-size:max(13px,calc(10*var(--u)));font-variant-numeric:tabular-nums}'
+  '.hb .cap{margin-top:calc(22*var(--u))}.hb .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>')
+HB_JS = """<script>(function(){var f=document.querySelector('figure.hb');if(!f)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+f.classList.add('anim');var vs=[].slice.call(f.querySelectorAll('.v'));vs.forEach(function(e){e.textContent='+0%'});
+function run(){f.classList.add('go');vs.forEach(function(e,i){var to=parseFloat(e.dataset.v),t0=null,D=1100,del=i*140;
+ function step(ts){if(t0===null)t0=ts;var p=Math.min(1,Math.max(0,(ts-t0-del)/D)),k=1-Math.pow(1-p,3);e.textContent='+'+Math.round(to*k)+'%';if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step)})}
+var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});io.observe(f)})();</script>"""
 CH_JS = """<script>(function(){var f=document.querySelector('figure.ch');if(!f)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 f.classList.add('anim');var vs=[].slice.call(f.querySelectorAll('.v'));

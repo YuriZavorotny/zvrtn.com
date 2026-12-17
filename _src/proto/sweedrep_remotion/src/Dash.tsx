@@ -12,10 +12,7 @@ const PATH: [number, number, number][] = [
   [5.6, 560, 520], [6.3, 509, 452], [8.6, 509, 452], [10.6, 1356, 611], [12.6, 1356, 611], [14.4, 900, 700], [15, 900, 700],
 ];
 const CLICKS = [TL.ffClick, TL.emailClick, TL.sortClick];
-const CAM: [number, number, number, number][] = [
-  [0, 1, 720, 430], [5.3, 1, 720, 430], [6.5, 1.55, 480, 450], [8.6, 1.55, 480, 450], [9.4, 1, 720, 430],
-  [10.0, 1, 720, 430], [11.1, 1.5, 1215, 700], [12.9, 1.5, 1215, 700], [13.7, 1, 720, 430],
-];
+const CAM: [number, number, number, number][] = [[0, 1, 720, 430]]; // без зумов
 // изменение к прошлой неделе в п.п.: [Any, Email]; цвет по смыслу (рост отписок плохо)
 const DELTA: Record<string, [[number, boolean], [number, boolean]]> = {
   del: [[0.4, true], [0.2, true]], bounce: [[-0.3, true], [-0.1, true]], opt: [[0.12, false], [-0.04, true]], spam: [[-0.01, true], [-0.01, true]],
