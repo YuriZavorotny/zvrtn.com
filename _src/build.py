@@ -1366,7 +1366,7 @@ def content(slug):
         st = s.index('  <section class="study">')
         hb = [("2023", 10), ("2024", 12), ("2025", 15)]
         growch = (HB_CSS + '<figure class="hb" aria-label="Delivery orders on the platform, growth year over year">' +
-             "".join('<div class="hb-r"><b>%s</b><span class="hb-t"><i style="--w:%s%%;--d:%sms"></i></span><span class="v" data-v="%d">+%d%%</span></div>' % (y, round(v / 15 * 100, 1), k * 140, v, v) for k, (y, v) in enumerate(hb)) +
+             "".join('<div class="hb-r" style="--w:%s%%;--d:%sms;--c:%s"><b>%s</b><span class="hb-t"><i></i><em class="v" data-v="%d">+%d%%</em></span></div>' % (round(v / 15 * 84, 1), k * 140, ["#cfcecb", "#8d8c88", "#000"][k], y, v, v) for k, (y, v) in enumerate(hb)) +
              '<figcaption class="lbl gray cap">Delivery orders on the platform, growth year over year</figcaption>'
              '<table class="vh"><caption>Delivery orders, growth year over year</caption><tr><th>Year</th><th>Growth</th></tr>' +
              "".join('<tr><td>%s</td><td>+%d%%</td></tr>' % (y, v) for y, v in hb) + '</table></figure>' + HB_JS)
@@ -1397,8 +1397,7 @@ def content(slug):
                    "When someone edits a saved report, the page flags it with a “Saved report changed” notice next to the report name.")) +
           chapter("Saved reports and mailing", _txt("Any report can be saved and reopened from Saved Reports, which has two tabs: Data with the chart, and Settings. Settings holds the name and description, and a schedule: recipients, file format, repeat, time, a starting date and the days of the month, down to the last days, with an optional date to stop repeating.",
                   "A monthly sales report can reach the people who need it without anyone downloading it by hand, and every saved report uses the same builder, so changing what it shows takes one edit.")))
-        INTRO = '<div class="lmw" style="margin-bottom:0"><div class="vshot" style="margin-top:0"><video src="v/sweed-intro.mp4" poster="v/sweed-intro.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Charts from the Sweed dashboards: sales by day, sales by channel, average ticket by weekday and sales by category" style="aspect-ratio:2000/1196"></video></div></div>'
-        s = s[:st] + INTRO + LIVEMAP + MAPS.replace("%%GROWCH%%", growch) + rep + ab
+        s = s[:st] + LIVEMAP + MAPS.replace("%%GROWCH%%", growch) + rep + ab
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
             n = [0]
@@ -1739,10 +1738,12 @@ P.forEach(function(p,i){var im=el('img');im.src='img/'+p.img+'.jpg';im.alt='Port
 pv.appendChild(pn);
 show()})();</script>"""
 
-HB_CSS = ('<style>.hb{margin-top:calc(40*var(--u));max-width:calc(460*var(--u))}.hb-r{display:grid;grid-template-columns:3.4em 1fr 3.4em;align-items:center;column-gap:calc(18*var(--u));margin-top:calc(16*var(--u))}'
-  '.hb-r b{font-family:var(--grot);font-weight:500;font-size:max(14px,calc(11*var(--u)))}.hb-t{display:block;height:calc(28*var(--u));min-height:22px}'
-  '.hb-t i{display:block;height:100%;width:var(--w);background:#000;border-radius:0 5px 5px 0;transform-origin:left center;transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}'
-  '.hb.anim .hb-t i{transform:scaleX(0)}.hb.go .hb-t i{transform:none}.hb .v{font-family:var(--mono);font-weight:500;font-size:max(13px,calc(10*var(--u)));font-variant-numeric:tabular-nums}'
+HB_CSS = ('<style>.hb{margin-top:calc(40*var(--u))}.hb-r{display:block;margin-top:calc(22*var(--u))}.hb-r:first-of-type{margin-top:0}'
+  '.hb-r b{display:block;font-family:var(--grot);font-weight:500;font-size:max(15px,calc(12*var(--u)));margin-bottom:max(8px,calc(8*var(--u)))}'
+  '.hb-t{position:relative;display:block;height:max(40px,calc(34*var(--u)));background:rgba(0,0,0,.06);border-radius:6px}'
+  '.hb-t i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:6px;transform-origin:left center;transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}'
+  '.hb.anim .hb-t i{transform:scaleX(0)}.hb.go .hb-t i{transform:none}'
+  '.hb .v{position:absolute;left:calc(var(--w) + 12px);top:50%;translate:0 -50%;font-family:var(--mono);font-weight:500;font-size:max(15px,calc(12*var(--u)));font-variant-numeric:tabular-nums;font-style:normal}'
   '.hb .cap{margin-top:calc(22*var(--u))}.hb .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>')
 HB_JS = """<script>(function(){var f=document.querySelector('figure.hb');if(!f)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
