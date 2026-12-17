@@ -1,15 +1,17 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, interpolateColors} from 'remotion';
 import {Abs, T, I, C, W, H, FPS, Sidebar, Topbar, Menu, Cursor, camera, hov, prog, lerp, out, fmt} from './ui';
-import {GROSS, GROSS_PREV, QTY, QTY_PREV, WEEKEND_NOV26, EVENTS} from './data';
+import {GROSS, GROSS_PREV, QTY, QTY_PREV, WEEKEND_NOV26, EVENTS, DOW_NOV26, step4, kfmt} from './data';
 
 // Advanced: сохранённый отчёт; добавляем второй период (пунктир), вторую метрику, переключаем вкладку и тип графика.
-// шкала: четыре шага «красивой» величины, верх графика y=391, ноль y=583
-const step4 = (v: number) => { const p = Math.pow(10, Math.floor(Math.log10(v / 4))); for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p * 4 >= v) return m * p * 4; return 40 * p; };
+// шкала: четыре шага «красивой» величины; график занимает экран до вкладок: верх y=391, ноль y=740
+const TOP = 391, Y0 = 740, PH = Y0 - TOP;
+// штуки — отдельная сущность, свой цвет
+const QC = '#e8384f', QC_L = '#f6aab5';
 const GMAX = step4(Math.max(...GROSS, ...GROSS_PREV));
 const QMAX = step4(Math.max(...QTY, ...QTY_PREV));
 const X = (d: number) => 344 + (d - 1) * 36;
-const Y = (v: number, max: number) => 583 - v / max * 192;
+const Y = (v: number, max: number) => Y0 - v / max * PH;
 const G_CUR = GROSS.map((v) => Y(v, GMAX)), G_PRE = GROSS_PREV.map((v) => Y(v, GMAX));
 const Q_CUR = QTY.map((v) => Y(v, QMAX)), Q_PRE = QTY_PREV.map((v) => Y(v, QMAX));
 const TIP_D = 28; // суббота после Black Friday
@@ -19,14 +21,14 @@ const TL = {
   metClick: 7.6, qtyClick: 8.5, tabClick: 9.7, morph: [9.75, 10.45], barClick: 11.9, grow: [11.95, 12.6],
 };
 const PATH: [number, number, number][] = [
-  [0, 900, 700], [0.8, 900, 700], [1.6, 644, 207], [2.0, 644, 207], [2.6, 720, 347], [3.2, 720, 347], [4.0, 980, 640],
-  [6.6, 980, 640], [7.3, 342, 207], [7.7, 342, 207], [8.2, 420, 313], [8.7, 420, 313], [9.4, 450, 663],
-  [10.9, 450, 663], [11.6, 318, 340], [12.2, 318, 340], [12.9, X(TIP_D) + 5, 520], [14.8, X(TIP_D) + 5, 520], [15.8, 900, 700], [16.4, 900, 700],
+  [0, 900, 700], [0.8, 900, 700], [1.6, 644, 207], [2.0, 644, 207], [2.6, 720, 347], [3.2, 720, 347], [4.0, 980, 680],
+  [6.6, 980, 680], [7.3, 342, 207], [7.7, 342, 207], [8.2, 420, 313], [8.7, 420, 313], [9.4, 450, 820],
+  [10.9, 450, 820], [11.6, 318, 340], [12.2, 318, 340], [12.9, X(TIP_D) + 5, 640], [14.8, X(TIP_D) + 5, 640], [15.8, 900, 700], [16.4, 900, 700],
 ];
 const CLICKS = [TL.intClick, TL.marchClick, TL.metClick, TL.qtyClick, TL.tabClick, TL.barClick];
 const CAM: [number, number, number, number][] = [
-  [0, 1, 720, 430], [3.0, 1, 720, 430], [4.2, 1.4, 860, 480], [5.6, 1.4, 860, 480], [6.4, 1, 720, 430],
-  [12.1, 1, 720, 430], [13.2, 1.4, 1060, 480], [14.6, 1.4, 1060, 480], [15.4, 1, 720, 430],
+  [0, 1, 720, 430], [3.0, 1, 720, 430], [4.2, 1.4, 860, 570], [5.6, 1.4, 860, 570], [6.4, 1, 720, 430],
+  [12.1, 1, 720, 430], [13.2, 1.4, 1060, 570], [14.6, 1.4, 1060, 570], [15.4, 1, 720, 430],
 ];
 
 const Chip: React.FC<{x: number; y: number; w: number; label: string; cal?: boolean}> = ({x, y, w, label, cal}) => (
@@ -51,6 +53,7 @@ export const Rep: React.FC = () => {
   const grow = prog(t, TL.grow[0], TL.grow[1], out);
   const cur = G_CUR.map((y, i) => lerp(y, Q_CUR[i], km));
   const pre = G_PRE.map((y, i) => lerp(y, Q_PRE[i], km));
+  const lc = interpolateColors(km, [0, 1], [C.grn, QC]);
   const pts = (ys: number[]) => ys.map((y, i) => `${X(i + 1)},${y}`).join(' ');
   const hInt = hov(t, 1.55, TL.intClick), hMet = hov(t, 7.25, TL.metClick), hTab = hov(t, 9.35, TL.tabClick), hBar = hov(t, 11.55, TL.barClick);
 
@@ -116,38 +119,38 @@ export const Rep: React.FC = () => {
           <Abs x={1284} y={329} w={116} h={23} style={{background: C.gray, borderRadius: 5}} />
           <T x={1292} y={340.5} s={13}>Group: by day</T><I.chev x={1388} y={340.5} s={14} c="#8b8b88" />
           {/* оси */}
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <Abs key={i} x={260} y={391 + i * 24} w={1140} h={1} style={{background: i === 8 ? '#e4e4e2' : '#f1f1ef'}} />)}
-          {[4, 3, 2, 1, 0].map((k, i) => <T key={i} x={260} y={379 + i * 48} s={13}>{tab2 ? fmt(QMAX * k / 4) : '$' + fmt(GMAX * k / 4)}</T>)}
-          <T x={260} y={611} s={13} c={C.mute}>Day</T>
-          {Array.from({length: 30}, (_, i) => <T key={i} x={X(i + 1)} y={611} s={13} al="center" w={30} c={WEEKEND_NOV26.has(i + 1) ? C.red : C.ink}>{i + 1}</T>)}
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <Abs key={i} x={260} y={TOP + i * PH / 8} w={1140} h={1} style={{background: i === 8 ? '#e4e4e2' : '#f1f1ef'}} />)}
+          {[4, 3, 2, 1, 0].map((k, i) => <T key={i} x={260} y={TOP - 12 + i * PH / 4} s={13}>{tab2 ? fmt(QMAX * k / 4) : '$' + kfmt(GMAX * k / 4)}</T>)}
+          <T x={260} y={Y0 + 28} s={13} c={C.mute}>Day</T>
+          {Array.from({length: 30}, (_, i) => <T key={i} x={X(i + 1)} y={Y0 + 28} s={13} al="center" w={30} c={WEEKEND_NOV26.has(i + 1) ? C.red : C.ink}>{i + 1}</T>)}
           {EVENTS.map(([d, k]) => (
             <React.Fragment key={d}>
-              <Abs x={X(d) - 11} y={572} w={22} h={22} style={{borderRadius: 11, background: '#ededeb'}} />
-              {k === 'mail' ? <I.mail x={X(d)} y={583} s={12} c="#9a9a97" /> : k === 'note' ? <I.note x={X(d)} y={583} s={12} c="#9a9a97" /> : <T x={X(d)} y={583} s={11} al="center" w={22} c="#9a9a97">{k}</T>}
+              <Abs x={X(d) - 11} y={Y0 - 11} w={22} h={22} style={{borderRadius: 11, background: '#ededeb'}} />
+              {k === 'mail' ? <I.mail x={X(d)} y={Y0} s={12} c="#9a9a97" /> : k === 'note' ? <I.note x={X(d)} y={Y0} s={12} c="#9a9a97" /> : <T x={X(d)} y={Y0} s={11} al="center" w={22} c="#9a9a97">{k}</T>}
             </React.Fragment>
           ))}
           {/* график */}
           <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-            <defs><clipPath id="rv"><rect x={330} y={300} width={20 + 1060 * reveal} height={320} /></clipPath></defs>
+            <defs><clipPath id="rv"><rect x={330} y={300} width={20 + 1060 * reveal} height={480} /></clipPath></defs>
             {!bars ? (
               <>
                 {march ? (
                   <g clipPath="url(#rv)">
-                    <polyline points={pts(pre)} fill="none" stroke={C.grn} strokeWidth={2} strokeDasharray="0.1 4.4" strokeLinecap="round" />
-                    {pre.map((y, i) => <circle key={i} cx={X(i + 1)} cy={y} r={3} fill="#fff" stroke={C.grn} strokeWidth={1.6} />)}
+                    <polyline points={pts(pre)} fill="none" stroke={lc} strokeWidth={2} strokeDasharray="0.1 4.4" strokeLinecap="round" />
+                    {pre.map((y, i) => <circle key={i} cx={X(i + 1)} cy={y} r={3} fill="#fff" stroke={lc} strokeWidth={1.6} />)}
                   </g>
                 ) : null}
-                <polyline points={pts(cur)} fill="none" stroke={C.grn} strokeWidth={2} strokeLinejoin="round" />
-                {cur.map((y, i) => <circle key={i} cx={X(i + 1)} cy={y} r={3} fill="#fff" stroke={C.grn} strokeWidth={1.6} />)}
+                <polyline points={pts(cur)} fill="none" stroke={lc} strokeWidth={2} strokeLinejoin="round" />
+                {cur.map((y, i) => <circle key={i} cx={X(i + 1)} cy={y} r={3} fill="#fff" stroke={lc} strokeWidth={1.6} />)}
               </>
             ) : (
               <>
                 {cur.map((y, i) => {
-                  const h1 = (583 - pre[i]) * grow, h2 = (583 - y) * grow;
+                  const h1 = (Y0 - pre[i]) * grow, h2 = (Y0 - y) * grow;
                   return (
                     <React.Fragment key={i}>
-                      <rect x={X(i + 1) - 9} y={583 - h1} width={8} height={h1} rx={2} fill={C.lgrn} />
-                      <rect x={X(i + 1) + 1} y={583 - h2} width={8} height={h2} rx={2} fill={C.grn} />
+                      <rect x={X(i + 1) - 9} y={Y0 - h1} width={8} height={h1} rx={2} fill={tab2 ? QC_L : C.lgrn} />
+                      <rect x={X(i + 1) + 1} y={Y0 - h2} width={8} height={h2} rx={2} fill={tab2 ? QC : C.grn} />
                     </React.Fragment>
                   );
                 })}
@@ -155,20 +158,20 @@ export const Rep: React.FC = () => {
             )}
           </svg>
           {/* вкладки метрик */}
-          <Abs x={260} y={647} w={tab2 ? 0 : 86} h={2.5} style={{background: C.grn}} />
-          <T x={260} y={663} s={13} b={500} c={tab2 ? C.mute : C.ink}>GROSS SALES</T>
+          <Abs x={260} y={Y0 + 64} w={tab2 ? 0 : 86} h={2.5} style={{background: C.grn}} />
+          <T x={260} y={Y0 + 80} s={13} b={500} c={tab2 ? C.mute : C.ink}>GROSS SALES</T>
           {qty ? (
             <>
-              <Abs x={390} y={647} w={tab2 ? 128 : 0} h={2.5} style={{background: C.grn}} />
-              {!tab2 ? <Abs x={390} y={647} w={128} h={2.5} style={{background: '#e4e4e2'}} /> : null}
-              <T x={390} y={663} s={13} b={500} c={tab2 ? C.ink : hTab > 0.5 ? C.sub : C.mute} style={{textDecoration: !tab2 && hTab > 0.5 ? 'underline' : undefined}}>PRODUCTS SOLD QTY</T>
+              <Abs x={390} y={Y0 + 64} w={tab2 ? 128 : 0} h={2.5} style={{background: QC}} />
+              {!tab2 ? <Abs x={390} y={Y0 + 64} w={128} h={2.5} style={{background: '#f3cfd5'}} /> : null}
+              <T x={390} y={Y0 + 80} s={13} b={500} c={tab2 ? C.ink : hTab > 0.5 ? C.sub : C.mute} style={{textDecoration: !tab2 && hTab > 0.5 ? 'underline' : undefined}}>PRODUCTS SOLD QTY</T>
             </>
           ) : null}
           {bars && hov(t, 13.0, 14.7) > 0 ? (
-            <Abs x={X(TIP_D) - 196} y={Q_CUR[TIP_D - 1] - 40} w={176} h={66} style={{background: C.ink, borderRadius: 8, opacity: hov(t, 13.0, 14.7)}}>
-              <T x={12} y={17} s={12} b={600} c="#fff">Sat, Nov 28 · Evening</T>
-              <T x={12} y={35} s={11.5} c="#fff"><span style={{display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.grn, marginRight: 6}} />2026: {QTY[TIP_D - 1]} items</T>
-              <T x={12} y={52} s={11.5} c="#fff"><span style={{display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.lgrn, marginRight: 6}} />2025: {QTY_PREV[TIP_D - 1]} items</T>
+            <Abs x={X(TIP_D) - 206} y={Q_CUR[TIP_D - 1] - 40} w={190} h={66} style={{background: C.ink, borderRadius: 8, opacity: hov(t, 13.0, 14.7)}}>
+              <T x={12} y={17} s={12} b={600} c="#fff">{DOW_NOV26[TIP_D - 1]}, Nov {TIP_D} · Evening</T>
+              <T x={12} y={35} s={11.5} c="#fff"><span style={{display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: QC, marginRight: 6}} />Nov 2026: {QTY[TIP_D - 1]} items</T>
+              <T x={12} y={52} s={11.5} c="#fff"><span style={{display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: QC_L, marginRight: 6}} />Nov 2025: {QTY_PREV[TIP_D - 1]} items</T>
             </Abs>
           ) : null}
           {intOpen ? <Menu x={630} y={222} w={220} items={['This month', 'Last month', 'Last week', 'Same month last year', 'Custom range']} checked={1} hover={t > 2.5 ? 3 : -1} /> : null}

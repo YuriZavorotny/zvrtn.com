@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Abs, T, I, C, W, H, FPS, Sidebar, Topbar, Menu, Cursor, camera, hov, prog, lerp, fmt, out} from './ui';
-import {ANY, EMAIL, CHANNELS, CH_COLOR, DAYS, LINKS, CONTACTS, niceMax, View} from './data';
+import {ANY, EMAIL, CHANNELS, CH_COLOR, DAYS, DASH_DOW, LINKS, CONTACTS, ENGAGED, niceMax, kfmt, View} from './data';
 
 // Дашборд кампаний за неделю 19–25 декабря 2026: загрузка, фильтр Any → Email, подсказка над столбцом,
 // сортировка контактов по кликам. Все числа выводятся из src/data.ts.
@@ -9,21 +9,19 @@ export const DASH_SEC = 15;
 const TL = {ffClick: 3.2, emailClick: 4.3, morph: [4.35, 5.05], tip: [6.45, 8.55], sortClick: 11.3};
 const PATH: [number, number, number][] = [
   [0, 900, 700], [1.9, 900, 700], [2.9, 1312, 145], [3.35, 1312, 145], [3.95, 1252, 231], [4.6, 1252, 231],
-  [5.6, 470, 520], [6.3, 391, 452], [8.6, 391, 452], [10.6, 1356, 611], [12.6, 1356, 611], [14.4, 900, 700], [15, 900, 700],
+  [5.6, 560, 520], [6.3, 509, 452], [8.6, 509, 452], [10.6, 1356, 611], [12.6, 1356, 611], [14.4, 900, 700], [15, 900, 700],
 ];
 const CLICKS = [TL.ffClick, TL.emailClick, TL.sortClick];
 const CAM: [number, number, number, number][] = [
-  [0, 1, 720, 430], [5.3, 1, 720, 430], [6.5, 1.55, 445, 450], [8.6, 1.55, 445, 450], [9.4, 1, 720, 430],
+  [0, 1, 720, 430], [5.3, 1, 720, 430], [6.5, 1.55, 480, 450], [8.6, 1.55, 480, 450], [9.4, 1, 720, 430],
   [10.0, 1, 720, 430], [11.1, 1.5, 1215, 700], [12.9, 1.5, 1215, 700], [13.7, 1, 720, 430],
 ];
 // изменение к прошлой неделе в п.п.: [Any, Email]; цвет по смыслу (рост отписок плохо)
 const DELTA: Record<string, [[number, boolean], [number, boolean]]> = {
   del: [[0.4, true], [0.2, true]], bounce: [[-0.3, true], [-0.1, true]], opt: [[0.12, false], [-0.04, true]], spam: [[-0.01, true], [-0.01, true]],
 };
-const DOW = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']; // 19 декабря 2026 — суббота
 
 const pct = (v: number, d = 1) => `${fmt(v * 100, d)}%`;
-const kfmt = (v: number) => v >= 1000 ? `${fmt(v / 1000)}K` : fmt(v);
 const mix = (k: number, f: (v: View) => number) => lerp(f(ANY), f(EMAIL), k);
 
 const Card: React.FC<{x: number; y: number; w: number; h: number; label: string; value: string; children?: React.ReactNode}> = ({x, y, w, h, label, value, children}) => (
@@ -73,13 +71,12 @@ export const Dash: React.FC = () => {
   const hFF = hov(t, 2.85, TL.ffClick);
   const sentMax = mix(km, (v) => niceMax(Math.max(...v.days.map((d) => d.sent))));
   const openMax = mix(km, (v) => niceMax(Math.max(...v.days.map((d) => d.open))));
-  const dayAxis = DAYS.map((d, i) => <T key={d} x={131 + i * 29.5} y={219} s={12.5} al="center" w={30} c={i < 2 ? C.red : C.ink}>{d}</T>);
+  const dayAxis = DAYS.map((d, i) => <T key={d} x={131 + i * 29.5} y={219} s={12.5} al="center" w={30} c={i >= 5 ? C.red : C.ink}>{d}</T>);
   const R = 66, CIRC = 2 * Math.PI * R;
   const ctr = mix(km, (v) => v.rate.ctr);
-  const sortIdx = sorted ? [1, 3, 4, 0, 2] : [0, 1, 2, 3, 4];
+  const sortIdx = sorted ? [1, 0, 3, 4, 2] : [0, 1, 2, 3, 4];
   const di = email ? 1 : 0;
-  const tipDay = EMAIL.days[0];
-  const linkK = lerp(1, 0.94, km); // почти все клики по ссылкам дают письма
+  const tipDay = EMAIL.days[4];
 
   return (
     <AbsoluteFill style={{background: '#fff', overflow: 'hidden', fontFamily: 'M'}}>
@@ -90,7 +87,7 @@ export const Dash: React.FC = () => {
           <T x={260} y={76} s={12} c={C.mute}>Reports</T>
           <T x={260} y={100} s={26} b={700}>Dashboard</T>
           <Abs x={260} y={128} w={239} h={31} style={{background: C.gray, borderRadius: 6}} />
-          <T x={272} y={143.5} s={14.5}>This week: Dec 19 – 25</T>
+          <T x={272} y={143.5} s={14.5}>Last week: Nov 23 – 29</T>
           <I.x x={458} y={143.5} s={17} c="#8b8b88" /><I.cal x={484} y={143.5} s={17} c="#8b8b88" />
           <Abs x={508} y={128} w={32} h={31} style={{background: C.gray, borderRadius: 6}} /><I.swap x={524} y={143.5} s={17} />
           <Abs x={549} y={128} w={151} h={31} style={{background: C.gray, borderRadius: 6}} />
@@ -131,10 +128,10 @@ export const Dash: React.FC = () => {
             {DAYS.map((_, i) => {
               const L = load(1 + i * 0.4);
               const sent = mix(km, (v) => v.days[i].sent), del = mix(km, (v) => v.days[i].del);
-              return <Stack key={i} x={131 + i * 29.5} y0={191} hpx={sent * L / sentMax * 95} lowFrac={del / sent} dim={i === 0 ? tipO : 0} />;
+              return <Stack key={i} x={131 + i * 29.5} y0={191} hpx={sent * L / sentMax * 95} lowFrac={del / sent} dim={i === 4 ? tipO : 0} />;
             })}
             {dayAxis}
-            <T x={16} y={219} s={12.5} c={C.sub}>December</T>
+            <T x={16} y={219} s={12.5} c={C.sub}>November</T>
           </Card>
           <Card x={648} y={309} w={363} h={243} label="Open / Unique open rates" value={`${pct(mix(km, (v) => v.rate.open))} / ${pct(mix(km, (v) => v.rate.uopen))}`}>
             <Axis y0={191} top={96} max={openMax} f={kfmt} />
@@ -144,7 +141,7 @@ export const Dash: React.FC = () => {
               return <Stack key={i} x={131 + i * 29.5} y0={191} hpx={op * L / openMax * 95} lowFrac={uo / op} />;
             })}
             {dayAxis}
-            <T x={16} y={219} s={12.5} c={C.sub}>December</T>
+            <T x={16} y={219} s={12.5} c={C.sub}>November</T>
           </Card>
           <Card x={1036} y={309} w={364} h={243} label="Click-through rate" value={pct(ctr, 2)}>
             <T x={16} y={88} s={12.5}>Not clicked</T><T x={16} y={104} s={12.5}>{pct(1 - ctr, 2)}</T>
@@ -214,14 +211,14 @@ export const Dash: React.FC = () => {
                   const y = 64 + r * 32;
                   const stripe = r % 2 ? <Abs x={0} y={y - 16} w={364} h={32} style={{background: C.gray}} /> : null;
                   if (!k) {
-                    const [p, cl, u] = LINKS[r];
+                    const [p, cl, u, em] = LINKS[r];
                     return (
                       <React.Fragment key={r}>
                         {stripe}
                         <T x={20} y={y} s={13}>{r + 1}</T>
                         <T x={42} y={y} s={13} c="#3f9a55" w={190} style={{overflow: 'hidden', textOverflow: 'ellipsis'}}>{'shop.example.com' + p}</T>
-                        <T x={268} y={y} s={13} al="right" w={60}>{fmt(Math.round(cl * linkK))}</T>
-                        <T x={347} y={y} s={13} al="right" w={60}>{fmt(Math.round(u * linkK))}</T>
+                        <T x={268} y={y} s={13} al="right" w={60}>{fmt(Math.round(lerp(cl, em, km)))}</T>
+                        <T x={347} y={y} s={13} al="right" w={60}>{fmt(Math.round(lerp(u, em * 0.74, km)))}</T>
                       </React.Fragment>
                     );
                   }
@@ -236,15 +233,15 @@ export const Dash: React.FC = () => {
                     </React.Fragment>
                   );
                 })}
-                <T x={182} y={222} s={12.5} al="center" w={140}>{k ? '1 - 5 / 2,418' : '1 - 5 / 64'}</T>
+                <T x={182} y={222} s={12.5} al="center" w={140}>{k ? `1 - 5 / ${fmt(ENGAGED)}` : '1 - 5 / 38'}</T>
                 <I.chevR x={250} y={222} s={16} c={C.ink} w={2.2} />
                 <I.chevL x={114} y={222} s={16} c="#cfcfcc" w={2.2} />
               </Abs>
             );
           })}
           {tipO > 0 ? (
-            <Abs x={405} y={330} w={184} h={66} style={{background: C.ink, borderRadius: 8, opacity: tipO}}>
-              <T x={12} y={17} s={12} b={600} c="#fff">{DOW[0]}, Dec 19 · Email</T>
+            <Abs x={523} y={330} w={184} h={66} style={{background: C.ink, borderRadius: 8, opacity: tipO}}>
+              <T x={12} y={17} s={12} b={600} c="#fff">{DASH_DOW[4]}, Nov 27 · Email</T>
               <T x={12} y={35} s={11.5} c="#fff"><span style={{display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.yel, marginRight: 6}} />Sent {fmt(tipDay.sent)}</T>
               <T x={12} y={52} s={11.5} c="#fff"><span style={{display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.grn, marginRight: 6}} />Delivered {fmt(tipDay.del)}</T>
             </Abs>

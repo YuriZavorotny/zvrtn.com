@@ -1378,6 +1378,7 @@ def content(slug):
           "Dashboards for campaigns and the store": "Every tile leads with the number, and one filter changes the whole page.",
           "Build any report": "Metrics, intervals, filters and grouping sit side by side, so a report reads left to right.",
           "Saved reports and mailing": "A saved report can arrive in the inbox on a schedule.",
+          "One chart language": "Every chart in reports and dashboards follows the same rules.",
         })
         rep = (study('<p class="state">Reports and dashboards for the people who run a store</p>' +
                      body(ps("Sweed sells its analytics as two products: custom dashboards that show how a store and its campaigns are doing at a glance, and advanced reports on sales, inventory, customers and staff, some of which arrive on a schedule. Both live in the admin portal, next to the daily work of a store.",
@@ -1387,10 +1388,14 @@ def content(slug):
               _cap("The campaign dashboard: fast filter, hover, sorting") +
               _txt("The campaign dashboard holds the rates a campaign is judged by: delivery, bounce, opt-out and spam, then sent against delivered by day, open rates, click-through and the top links and contacts. A fast filter at the top narrows the whole page to one channel without leaving it. Hovering a day shows the numbers behind its bar, and the tables sort by any column.",
                    "The e-commerce dashboard uses the same tiles for the storefront: website visits, banner and carousel engagement, product page views, a five-step conversion funnel and cart abandonment.")) +
-          chapter("Build any report", _vid("sweed-reports", "Walkthrough: a saved report gets a second period as a dotted line, a second metric with its own axis and tab, and switches to a bar chart") +
+          chapter("Build any report", _vid("sweed-reports", "Walkthrough: a saved report gets a second period as a dotted line, a second metric with its own colour and tab, and switches to a bar chart") +
               _cap("Advanced: a second period, a second metric, another chart type") +
-              _txt("Advanced starts from a report type, such as Sales, and four columns: Metrics, Intervals, Filters and Grouping. Add an interval and the previous period appears as a dotted line behind the current one. Add a metric and it gets its own tab and its own axis. The same data switches between four chart types, including line, bar and pie.",
+              _txt("Advanced starts from a report type, such as Sales, and four columns: Metrics, Intervals, Filters and Grouping. Add an interval and the previous period appears as a dotted line behind the current one. Add a metric and it gets its own tab, colour and scale. The same data switches between four chart types, including line, bar and pie.",
                    "When someone edits a saved report, the page flags it with a “Saved report changed” notice next to the report name.")) +
+          chapter("One chart language", _vid("sweed-charts", "Walkthrough: eight chart types from reports and dashboards draw one after another: line, stacked area, columns, pie, stacked columns, ring, funnel and heatmap") +
+              _cap("Eight chart types on one store’s month") +
+              _txt("Reports and dashboards share one set of charts: a line for trends with the previous period dotted, stacked areas and columns for parts of a whole over time, columns for comparisons, a pie and a ring for shares, a funnel for the storefront and a heatmap for the busiest hours. They use the same grid, axis labels and legend, a 2 px gap between parts and one colour order, so a manager does not have to learn each new chart.",
+                   "The videos run on an invented store and its November. The numbers are not real, but they come from one model, so the dashboard, the report and these charts agree: the Black Friday campaign in the dashboard is the spike on the 27th in the report.")) +
           chapter("Saved reports and mailing", _txt("Any report can be saved and reopened from Saved Reports, which has two tabs: Data with the chart, and Settings. Settings holds the name and description, and a schedule: recipients, file format, repeat, time, a starting date and the days of the month, down to the last days, with an optional date to stop repeating.",
                   "A monthly sales report can reach the people who need it without anyone downloading it by hand, and every saved report uses the same builder, so changing what it shows takes one edit.")))
         s = s[:st] + LIVEMAP + MAPS.replace('<p class="pull">10%, then 12%, then 15% a year.</p>', '<p class="pull">10%, then 12%, then 15% a year.</p>').replace("%%GROWCH%%", growch) + ab + rep
