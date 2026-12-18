@@ -5,6 +5,7 @@ import {Rep, REP_SEC} from './Rep';
 import {Charts, CHARTS_SEC} from './Charts';
 import {Wf, WF_SEC} from './Wf';
 import {Intro, INTRO_SEC} from './Intro';
+import {Hero, HERO_SEC} from './Hero';
 import {FPS} from './ui';
 export const Root: React.FC = () => (
   <>
@@ -13,5 +14,6 @@ export const Root: React.FC = () => (
     <Composition id="SweedCharts" component={Charts} durationInFrames={Math.round(CHARTS_SEC * FPS)} fps={FPS} width={2000} height={1196} />
     <Composition id="SweedWf" component={Wf} durationInFrames={Math.round(WF_SEC * FPS)} fps={FPS} width={2000} height={1196} />
     <Composition id="SweedIntro" component={Intro} durationInFrames={Math.round(INTRO_SEC * FPS)} fps={FPS} width={2000} height={1196} />
+    <Composition id="SweedHero" component={Hero} durationInFrames={Math.round(HERO_SEC * FPS)} fps={FPS} width={2000} height={1196} />
   </>
 );

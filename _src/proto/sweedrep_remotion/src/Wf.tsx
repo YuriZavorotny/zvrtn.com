@@ -19,6 +19,7 @@ const PATH: [number, number, number][] = [
   [0, 1150, 800], [1.0, 1150, 800], [2.1, 1183, 528], [3.0, 1183, 528], [3.7, 1180, 316], [7.1, 1180, 316], [7.9, 934, 828],
   [10.8, 934, 828], [11.6, 934, 828], [12.7, 934, 828], [13.8, 934, 828], [15.3, 1038, 828], [16.4, 1038, 828], [17.4, 1100, 520], [19.6, 1100, 520], [20.9, 1150, 800], [21, 1150, 800],
 ];
+export const WF_PATH = PATH;
 const CLICKS = [TL.genClick, TL.taClick, TL.draftClick, TL.addClick, TL.startClick];
 
 const Ico: React.FC<{n: 'audience' | 'delay' | 'action' | 'split'; x: number; y: number}> = ({n, x, y}) => (
@@ -268,9 +269,9 @@ const PanelC: React.FC<{rise: number}> = ({rise}) => {
   );
 };
 
-export const Wf: React.FC = () => {
+export const Wf: React.FC<{tt?: number; path?: [number, number, number][]}> = ({tt, path}) => {
   const f = useCurrentFrame();
-  const t = f / FPS;
+  const t = tt ?? f / FPS;
   const sl = (at: number, d = 0.55) => (1 - prog(t, at, at + d, out)) * PW;
   // какая панель сверху: A1 (0), B (genClick), A3 (addClick), C (startClick), снова A1 (loop)
   const stage = t >= TL.loop ? 4 : t >= TL.startClick + 0.15 ? 3 : t >= TL.addClick + 0.15 ? 2 : t >= TL.genClick + 0.1 ? 1 : 0;
@@ -354,7 +355,7 @@ export const Wf: React.FC = () => {
         {stage >= 4 && wrap(sl(TL.loop), <PanelA v={1} flash={0} genH={0} />)}
 
         {bb()}
-        <Cursor t={t} path={PATH} clicks={CLICKS} />
+        <Cursor t={t} path={path ?? PATH} clicks={CLICKS} />
       </div>
     </AbsoluteFill>
   );

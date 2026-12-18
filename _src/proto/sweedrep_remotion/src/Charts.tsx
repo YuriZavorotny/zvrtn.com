@@ -6,19 +6,37 @@ import {DAY_GROSS, DAY_GROSS_PREV, DAY_CH, CHANNEL_NAMES, CATS, CAT_TOTAL, AVG_T
 
 // Витрина: все типы графиков отчётов и дашбордов на данных одного магазина за ноябрь 2026.
 // Камера по очереди наезжает на карточку, график в ней прорисовывается, в конце общий план.
-const N = 8, STEP = 3.0, FIRST = 1.5, MOVE = 1.2;
-export const CHARTS_SEC = FIRST + N * STEP - MOVE + 1.4 + 1.8;
+const N = 8, STEP = 2.7, FIRST = 1.35, MOVE = 1.08;
+export const CHARTS_SEC = FIRST + N * STEP - MOVE + 1.26 + 1.62;
+// порядок показа: 1, 2, 3, 4, затем 8, 7, 6, 5
+const ORDER = [0, 1, 2, 3, 7, 6, 5, 4];
+const slot = (i: number) => ORDER.indexOf(i);
 const CW = 322, CH = 378, GX = 40, GY = 40, GAP = 24;
 const pos = (i: number) => ({x: GX + (i % 4) * (CW + GAP), y: GY + Math.floor(i / 4) * (CH + GAP)});
 const CAM: [number, number, number, number][] = [[0, 1, 720, 430], [FIRST - MOVE, 1, 720, 430]];
-for (let i = 0; i < N; i++) {
-  const {x, y} = pos(i), t = FIRST + i * STEP;
+for (let k = 0; k < N; k++) {
+  const {x, y} = pos(ORDER[k]), t = FIRST + k * STEP;
   CAM.push([t, 2.05, x + CW / 2, y + CH / 2], [t + STEP - MOVE, 2.05, x + CW / 2, y + CH / 2]);
 }
-CAM.push([FIRST + N * STEP - MOVE + 1.4, 1, 720, 430]);
+CAM.push([FIRST + N * STEP - MOVE + 1.26, 1, 720, 430]);
 // прорисовка карточки i: начинается при подлёте камеры
-const draw = (t: number, i: number) => prog(t, FIRST + i * STEP - 0.2, FIRST + i * STEP + 1.7, out);
+const draw = (t: number, i: number) => prog(t, FIRST + slot(i) * STEP - 0.18, FIRST + slot(i) * STEP + 1.53, out);
 
+// монотонная кубическая интерполяция (Fritsch–Carlson): линия плавнее, без выбросов выше и ниже данных
+const mono = (ys: number[]) => {
+  const n = ys.length, d = ys.slice(1).map((v, i) => v - ys[i]), m = new Array(n).fill(0);
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], h = Math.hypot(a, b);
+    if (h > 3) { m[i] = 3 * a / h * d[i]; m[i + 1] = 3 * b / h * d[i]; }
+  }
+  return (u: number) => {
+    const i = Math.min(n - 2, Math.max(0, Math.floor(u))), x = u - i, x2 = x * x, x3 = x2 * x;
+    return (2 * x3 - 3 * x2 + 1) * ys[i] + (x3 - 2 * x2 + x) * m[i] + (-2 * x3 + 3 * x2) * ys[i + 1] + (x3 - x2) * m[i + 1];
+  };
+};
 const PAL = [C.grn, C.yel, C.blue, C.teal, '#9bd3aa', '#c9c9c6'];
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
 
@@ -65,13 +83,13 @@ export const Charts: React.FC = () => {
   // 1. Линия: выручка по дням, ноябрь 2026 и ноябрь 2025
   const gMax = step4(Math.max(...DAY_GROSS, ...DAY_GROSS_PREV));
   const gy = (v: number) => PY0 - v / gMax * (PY0 - PY1);
-  const p0 = prog(t, FIRST + 0.1, FIRST + 2.5, ease); // линия: медленно и ровно
-  const line = (a: number[]) => a.map((v, i) => `${dx(i)},${gy(v)}`).join(' ');
+  const p0 = prog(t, FIRST + 0.09, FIRST + 2.25, ease); // линия: медленно и ровно
+  const line = (a: number[]) => { const f = mono(a), pts: string[] = []; for (let u = 0; u <= days - 1 + 1e-9; u += 0.125) pts.push(`${dx(0) + u * (dx(1) - dx(0))},${gy(f(u))}`); return pts.join(' '); };
   const yoy = sum(DAY_GROSS) / sum(DAY_GROSS_PREV) - 1;
   // кончик линии: точка идёт по значению, а не скачет по краю обрезки
   const tipF = Math.min(days - 1, Math.max(0, (PX0 + (PX1 - PX0 + 10) * p0 - dx(0)) / (dx(1) - dx(0))));
   const tipI = Math.min(days - 2, Math.floor(tipF));
-  const tipV = DAY_GROSS[tipI] + (DAY_GROSS[tipI + 1] - DAY_GROSS[tipI]) * (tipF - tipI);
+  const tipV = mono(DAY_GROSS)(tipF);
 
   // 2. Площади с накоплением: выручка по каналам
   const chMax = step4(Math.max(...DAY_CH.map((c) => sum(c))));

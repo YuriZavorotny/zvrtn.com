@@ -56,9 +56,10 @@ const Stack: React.FC<{x: number; y0: number; hpx: number; lowFrac: number; dim?
   );
 };
 
-export const Dash: React.FC = () => {
+type CurP = {tt?: number; ct?: number; path?: [number, number, number][]; clicks?: number[]};
+export const Dash: React.FC<CurP> = ({tt, ct, path, clicks}) => {
   const f = useCurrentFrame();
-  const t = f / FPS;
+  const t = tt ?? f / FPS;
   const km = prog(t, TL.morph[0], TL.morph[1]);
   const load = (i: number) => prog(t, 0.05 + i * 0.07, 0.95 + i * 0.07, out);
   const email = t >= TL.emailClick;
@@ -244,7 +245,7 @@ export const Dash: React.FC = () => {
             </Abs>
           ) : null}
           {ffOpen ? <Menu x={1201} y={164} w={199} items={['Any', 'Email', 'SMS', 'MMS', 'Push']} checked={0} hover={t > 3.85 ? 1 : -1} /> : null}
-          <Cursor t={t} path={PATH} clicks={CLICKS} />
+          <Cursor t={ct ?? t} path={path ?? PATH} clicks={clicks ?? CLICKS} />
         </div>
       </div>
     </AbsoluteFill>
