@@ -112,9 +112,9 @@ const Trash: React.FC<{x: number; y: number}> = ({x, y}) => (
   </>
 );
 
-const PX = 961, PY = 197, PW = 439, PH = 593; // правая панель
+const PX = 961, PY = 197, PW = 438, PH = 592; // внутри рамки рабочей области (260..1400, 196..790) // правая панель
 const wrap = (x: number, children: React.ReactNode) => (
-  <div style={{position: 'absolute', left: PX, top: PY, width: PW + 1, height: PH, overflow: 'hidden'}}>
+  <div style={{position: 'absolute', left: PX, top: PY, width: PW, height: PH, overflow: 'hidden', borderRadius: '0 7px 7px 0'}}>
     <div style={{position: 'absolute', left: x, top: 0, width: PW, height: PH, background: '#fff', borderLeft: '1px solid #e8e8e7', boxSizing: 'border-box'}}>
       <div style={{position: 'absolute', left: -PX - 1, top: -PY}}>{children}</div>
     </div>
