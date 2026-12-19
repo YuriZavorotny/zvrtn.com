@@ -1294,7 +1294,7 @@ MAPS = (MK_CSS +
   study('<p class="state">Delivery on a map: zones for stores, dispatch for staff, a route app for couriers</p>' +
         body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom and with how much cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed: the zone settings in the admin portal, the dispatch map and the courier app.',
                 'I was the only designer on this feature. Couriers had to stay inside the Sweed app, because the route and the manifest must stay in the system. What the admin draws is what dispatch sees and where the courier may deliver.')) +
-        '<div style="margin-top:calc(48*var(--u))">' + nums([("38", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>', "Case study") +
+        '<div style="margin-top:calc(48*var(--u))">' + nums([("38", "Retail chains on the platform", ""), ("~2,600", "Stores (estimate)", ""), ("7,000+", "Couriers (estimate)", "")], "three") + '</div>', "Case study") + LIVEMAP +
   chapter("Where delivery is legal", US_MAP + _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
       _txt('Every state sets its own rules: who may deliver, at what hours, with which documents and how much a customer may buy in one order. That is why zones, windows, documents and limits are settings per store rather than fixed behavior, and the courier app follows whatever the store has set.')) +
   chapter("Dispatch on one screen", _vid("sweed-dispatch", "Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view") + _cap("Dispatch: orders on the map, couriers by status, alerts, the table view") +
@@ -1397,7 +1397,6 @@ def content(slug):
                    "When someone edits a saved report, the page flags it with a “Saved report changed” notice next to the report name.")) +
           chapter("Saved reports and mailing", _txt("Any report can be saved and reopened from Saved Reports, which has two tabs: Data with the chart, and Settings. Settings holds the name and description, and a schedule: recipients, file format, repeat, time, a starting date and the days of the month, down to the last days, with an optional date to stop repeating.",
                   "A monthly sales report can reach the people who need it without anyone downloading it by hand, and every saved report uses the same builder, so changing what it shows takes one edit.")))
-        rep = rep.replace('  <section class="chap">', LIVEMAP + '  <section class="chap">', 1)
         s = s[:st] + rep + ab + MAPS.replace("%%GROWCH%%", growch)
         parts = s.split('  <section class="study">')
         for pi in range(1, len(parts)):
