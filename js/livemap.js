@@ -7,10 +7,11 @@ import { mergeGeometries } from './BufferGeometryUtils.js';
 const COL = {
   ground: 0xe3e1dc, road: 0xfbfaf7, fwy: 0xffffff, bld: 0xdedbd4, park: 0xd3e0cc,
   yellow: 0xf5b641, green: 0x22a25c, gray: 0x8d8f99, red: 0xe23a4e, teal: 0x1b7073,
-  onway: 0xf5b641, stopped: 0x111111, idle: 0xffffff, rove: 0x22a25c, emerg: 0xe23a4e, done: 0x22a25c
+  onway: 0xf5b641, stopped: 0x111111, idle: 0xffffff, rove: 0x2ba9d8, ret: 0x22a25c, emerg: 0xe23a4e, done: 0x22a25c, active: 0xf5b641, express: 0x2ba9d8
 };
 // zones drawn after the mocks (local metres, x east, y north)
-const PINC = [0xf5b641, 0x22a25c, 0xe23a4e, 0x3d7be0];
+// order pins follow the Sweed dispatch legend: active yellow, express blue, delivered green
+const PINC = [COL.active, COL.active, COL.express, COL.active];
 const ZONES = [
   { id: 'Zone #1', c: COL.yellow, a: .34, p: [[-735, 2], [118, 2], [118, 210], [30, 300], [-300, 330], [-735, 330]] },
   { id: 'Zone #2', c: COL.green, a: .24, p: [[-735, -465], [292, -465], [292, 2], [-735, 2]] },
@@ -253,12 +254,13 @@ export async function initLiveMap(root) {
       // emergency once a cycle on courier 2
       const em = C.indexOf(c) === 2 && t > cycle * .42 && t < cycle * .42 + 3.5;
       let lastPin = -1; c.stops.forEach((st, j) => { if (d >= st.d - 1) lastPin = j; });
-      const col = em ? COL.emerg : state === 'idle' ? COL.idle : (lastPin >= 0 ? c.stops[lastPin].pc : c.base); c.col = col;
+      const back = state === 'way' && lastPin === c.stops.length - 1 && !c.rove;
+      const col = em ? COL.emerg : state === 'idle' ? COL.idle : c.rove ? COL.rove : back ? COL.ret : COL.onway; c.col = col;
       c.mat.color.setHex(col); c.ring.material.opacity = em ? .5 + .4 * Math.sin(simT * 10) : 0;
       if (state === 'idle') c.doneG.setDrawRange(0, 0);
       if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
       { const left0 = Math.max(1, Math.round((c.len - d) / c.speed / 6));
-        c.st = em ? 'Emergency' : state === 'stop' ? 'Delivering' : state === 'idle' ? 'At the store' : state === 'rove' ? 'Roving · Downtown' : (left0 > 4 ? 'On the way · ' + left0 + ' min' : 'Arriving · ' + left0 + ' min'); }
+        c.st = em ? 'Emergency' : state === 'stop' ? 'Delivering' : state === 'idle' ? 'At the store' : state === 'rove' ? 'Roving · Downtown' : back ? 'Returning · ' + left0 + ' min' : (left0 > 4 ? 'On the way · ' + left0 + ' min' : 'Arriving · ' + left0 + ' min'); }
       if (BUB) {
         c.bub.position.set(c.car.position.x, 48, c.car.position.z);
         { const ki0 = C.indexOf(c), per = C.length * 1.6, ph = ((simT - 9.4 - ki0 * 1.6) % per + per) % per, live = simT - 9.4 - ki0 * 1.6 > 0;
@@ -268,7 +270,8 @@ export async function initLiveMap(root) {
         if (em) setBub(c, 'em', 'Emergency', '#e23a4e');
         else if (state === 'stop') setBub(c, 'st' + k, ['Delivering', 'ID check', '$56.21 paid', 'Signed'][(k + ki) % 4], '#d9d6cf');
         else if (state === 'idle') setBub(c, 'id', 'At the store', '#e8e6e0');
-        else if (state === 'rove') setBub(c, 'ro', 'Roving · Downtown', '#22a25c');
+        else if (state === 'rove') setBub(c, 'ro', 'Roving · Downtown', '#2ba9d8');
+        else if (back) setBub(c, 'rt' + (left > 4 ? 'a' : 'b'), 'Returning · ' + left + ' min', '#22a25c');
         else setBub(c, 'w' + k + (left > 4 ? 'a' : 'b'), left > 4 ? 'On the way · ' + left + ' min' : 'Arriving · ' + left + ' min', '#f5b641');
       }
       // orders: appear before the courier reaches them, turn green when delivered
@@ -279,6 +282,7 @@ export async function initLiveMap(root) {
         if (state === 'idle') { s.g.scale.setScalar(Math.max(.001, 1 - (t - (cycle - 3)) / .6)); return; }
         s.g.scale.setScalar(Math.max(.001, ease(appear)) * (doneNow ? 1 + .15 * Math.sin(simT * 8) : 1));
 
+        s.m.color.setHex(reached && !doneNow ? COL.done : s.pc);
         if (doneNow && !s.counted) { s.counted = true; delivered++; }
         if (!reached) s.counted = false;
       });
