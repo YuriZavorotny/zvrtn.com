@@ -22,8 +22,8 @@ CASES = [
       product="Premium and AI tutor matching, service marketplace", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
       metric=["Client-to-contact conversion +23.5%", "94% of Premium subscribers on auto-renewal", "5+ A/B tests in 6 months"]),
  dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Mar 2026", video="v/sweed.mp4", big=True,
-      product="AI marketing and admin platform for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
-      metric=["Orders placed 2.8x", "Open rate +19%", "CTR +12%", "Revenue per user +$27"]),
+      product="Delivery maps, dispatch and a courier app for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
+      metric=["Delivery orders +15% in 2025", "30+ retail chains", "~800 stores (estimate)"]),
  dict(slug="juro", title="Juro", role="Lead Product Designer", period="Sep 2020 – Dec 2023", video="v/juro.mp4", big=True,
       product="Self-serve monetization and contract editor, legal tech SaaS", link=("juro.com", "https://juro.com"),
       metric=["Trial to paid 23%", "Payments without a demo 26%", "Document import +29.5%"]),
@@ -913,7 +913,7 @@ def shell(cur, title, main, scripts="", pre="", main_cls="page", body_cls=""):
 </html>
 '''
 
-CRUMB = {"profi": "Profi · Premium, AI matching", "sweed": "Sweed · Dashboards, workflows, maps", "juro": "Juro · Legal tech SaaS",
+CRUMB = {"profi": "Profi · Premium, AI matching", "sweed": "Sweed · Delivery maps, courier app", "juro": "Juro · Legal tech SaaS",
          "microsoft-azure": "Microsoft Azure · Feedback", "real-time-tech": "Real Time Tech · Webka",
          "it-test": "IT Test · StreamDesk, Freezio", "inter-rao": "Inter RAO · Mobile documents"}
 
@@ -1200,7 +1200,7 @@ LM_CSS = ('<style>.lmw{margin:calc(28*var(--u)) var(--m) 0}.livemap{position:rel
   '.lm-lab{position:absolute;left:0;top:0;font-family:var(--mono);font-size:max(10px,calc(8*var(--u)));letter-spacing:.04em;text-transform:uppercase;color:#55544f;white-space:nowrap;transition:opacity .3s;text-shadow:0 0 3px #fbfaf7,0 0 3px #fbfaf7}'
   '.lm-lab.z{color:#000;background:#fff;padding:3px 7px;text-shadow:none;border-radius:2px}.lm-lab.z.off{color:#86857f}'
   '.lm-hud{position:absolute;left:calc(18*var(--u));top:calc(18*var(--u));background:#fff;padding:calc(14*var(--u)) calc(16*var(--u));display:grid;grid-template-columns:auto auto;gap:7px 18px;font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em}'
-  '.lm-hud span{display:flex;align-items:center;gap:8px}.lm-hud .sep{height:1px;background:var(--line);margin:4px 0;grid-column:1/-1}.lm-hud .cnt{grid-column:1/-1}.lm-hud b{font-weight:500;margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}.lm-hud i{display:inline-block;width:.75em;height:.75em;margin-right:.6em;vertical-align:-.05em;border:1px solid #111}'
+  '.lm-hud span{display:flex;align-items:center;gap:8px}.lm-hud .sep{height:1px;background:var(--line);margin:4px 0;grid-column:1/-1}.lm-hud .cnt{grid-column:1/-1}.lm-hud .dm{color:#000;font-weight:500}.lm-hud .dm:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#22a25c;margin-right:9px;vertical-align:.08em;animation:dmp 1.6s ease-in-out infinite}@keyframes dmp{50%{opacity:.25}}.lm-hud b{font-weight:500;margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}.lm-hud i{display:inline-block;width:.75em;height:.75em;margin-right:.6em;vertical-align:-.05em;border:1px solid #111}'
   '.lm-layers{position:absolute;left:calc(18*var(--u));right:calc(18*var(--u) + 60px);bottom:calc(18*var(--u));display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}.lm-layers button{pointer-events:auto;font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border:1px solid var(--line);background:#fff;color:#86857f;cursor:pointer}'
   '.lm-layers button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.livemap.fail .lm-stage{background:url(v/sweed-livemap.jpg) center/cover}'
 '.lm-hint{position:absolute;right:calc(18*var(--u));bottom:calc(18*var(--u));z-index:3;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}.lm-hint.on{opacity:1;transform:none}.lm-hb{position:relative;width:44px;height:44px;border-radius:50%;background:#75746e;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;flex:none;transition:background .2s}.lm-hb:hover{background:#000}.lm-hb svg{width:18px;height:18px;overflow:visible;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.lm-hint.on:not(.quiet) .lm-hb{animation:lmh 1.8s ease-in-out infinite}@keyframes lmh{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}.lm-hp{background:#fff;padding:14px 16px 15px;width:max-content;max-width:min(300px,calc(100vw - 2*var(--m)));font-family:var(--mono);font-size:max(11px,calc(8.6*var(--u)));letter-spacing:.04em;text-transform:uppercase;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none}.lm-hp b{display:block;font-weight:500;color:#000;margin-bottom:8px}.lm-hp ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;color:#55544f}.lm-hb:hover+.lm-hp,.lm-hb:focus-visible+.lm-hp,.lm-hint.open .lm-hp{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.lm-hb{animation:none!important}}.lm-tip{position:absolute;left:0;top:0;background:#fff;padding:8px 12px 9px;font-family:var(--grot);font-size:max(13px,calc(10*var(--u)));font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 6px 20px rgba(0,0,0,.12)}.lm-tip small{display:block;font-family:var(--mono);font-size:.78em;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:#86857f;margin-bottom:3px}'
@@ -1208,10 +1208,10 @@ LM_CSS = ('<style>.lmw{margin:calc(28*var(--u)) var(--m) 0}.livemap{position:rel
 LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage" role="img" aria-label="Simulated delivery zones and couriers on downtown San Diego streets"><div class="lm-labs"></div>'
   '<div class="lm-hint"><button class="lm-hb" type="button" aria-label="How to use the map"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g class=\"hd\"><path d=\"M22 14a8 8 0 0 1-8 8\"/><path d=\"M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1\"/><path d=\"M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></g></svg></button>'
   '<div class="lm-hp"><b>Try it, this map is live</b><ul class="lm-hd"><li>Drag to turn the city</li><li>Click a van to see its order</li><li>Toggle the layers below</li></ul><ul class="lm-ht"><li>Tap a van to see its order</li><li>Toggle the layers below</li></ul></div></div>'
-  '<div class="lm-hud"><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#f5b641" stroke="#111" stroke-width="1.5"/></svg>Active</span><span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" fill="#f5b641" stroke="#111" stroke-width="1.8"/></svg>On the way</span><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#2ba9d8" stroke="#111" stroke-width="1.5"/></svg>Express</span><span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" fill="#22a25c" stroke="#111" stroke-width="1.8"/></svg>Returning</span><span><svg viewBox="0 0 20 26" width="12" height="16" aria-hidden="true"><path d="M10 25C10 25 2 15 2 9.5A8 8 0 1 1 18 9.5C18 15 10 25 10 25Z" fill="#22a25c" stroke="#111" stroke-width="1.5"/></svg>Delivered</span><span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" fill="#2ba9d8" stroke="#111" stroke-width="1.8"/></svg>Roving</span><span></span><span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" fill="#e23a4e" stroke="#111" stroke-width="1.8"/></svg>Emergency</span><span class="sep"></span><span class="cnt">Orders delivered <b data-k="done">0</b></span><b data-k="way" hidden></b><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div>'
+  '<div class="lm-hud"><span class="cnt dm">Interactive demo</span><span class="sep"></span><span class="cnt">Orders delivered <b data-k="done">0</b></span><b data-k="way" hidden></b><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div>'
   '<div class="lm-layers" role="group" aria-label="Map layers"><button data-layer="zones" aria-pressed="true">Zones</button><button data-layer="exc" aria-pressed="true">Exceptions</button>'
   '<button data-layer="cour" aria-pressed="true">Vans</button><button data-layer="ord" aria-pressed="true">Orders</button><button data-layer="bld" aria-pressed="true">Buildings</button></div></div></div>'
-  '<p class="lbl gray cap">Live simulation on San Diego streets, following the delivery designs. Map data © OpenStreetMap contributors</p></div>'
+  '<p class="lbl gray cap">An interactive demo made for this portfolio. Zones, statuses and colors come from my Sweed designs, vans and orders are simulated on real San Diego streets. The product map itself is flat, see Dispatch below. Map data © OpenStreetMap contributors</p></div>'
   '<script type="module" src="js/livemap.js"></script>'
   '<script>(function(){var r=document.querySelector(".livemap"),h=r&&r.querySelector(".lm-hint");if(!h)return;var t=matchMedia("(hover: none)").matches;h.querySelector(t?".lm-hd":".lm-ht").remove();'
   'var seen=false;try{seen=sessionStorage.getItem("lmh")}catch(e){}var tm;h.querySelector(".lm-hb").addEventListener("click",function(){clearTimeout(tm);h.classList.toggle("open")});'
@@ -1230,11 +1230,32 @@ _CLU = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circ
 _HOME = '<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circle cx="22" cy="28" r="18" fill="#1b7073"/><path d="M14 29 22 21 30 29M17 27V36H27V27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>'
 def _mk(rows):
     return '<div class="mk">' + "".join('<div class="mk-i">%s<span class="lbl">%s</span></div>' % (svg, esc(t)) for svg, t in rows) + '</div>'
-MARKERS = ('<div class="mkw"><div>' + _mk([(_pin("#111"), "Ready for dispatch"), (_pin(), "Scheduled"), (_pin("#111", txt="A"), "ASAP"), (_pin("#2ba9d8", txt="E"), "Express"),
+def _van(fill, badge=False):
+    dark = fill in ("#111", "#e23a4e", "#2ba9d8", "#22a25c"); g = "#fff" if dark else "#111"
+    s = ('<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><circle cx="22" cy="28" r="17" fill="%s" stroke="#111" stroke-width="2"/>'
+         '<rect x="11" y="21" width="15" height="10" rx="1.5" fill="%s"/><path d="M27 24h4.2l3.3 3.6V31H27z" fill="%s"/>'
+         '<circle cx="16" cy="32.5" r="2.8" fill="%s" stroke="%s" stroke-width="1.4"/><circle cx="30" cy="32.5" r="2.8" fill="%s" stroke="%s" stroke-width="1.4"/>') % (fill, g, g, g, fill, g, fill)
+    if badge: s += '<circle cx="36" cy="12" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="36" y="16.5" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="700" font-size="12" fill="#111">!</text>'
+    return s + '</svg>'
+def _zone(fill, a, stroke=None):
+    return ('<svg viewBox="0 0 44 56" width="44" height="56" aria-hidden="true"><rect x="6" y="13" width="32" height="30" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="3"/></svg>' % (fill, a, stroke or fill))
+LMK_CSS = ('<style>.lmk{display:grid;grid-template-columns:1.15fr 1.15fr 1fr;gap:calc(40*var(--u));margin-top:calc(28*var(--u))}.lmk>div>.lbl{margin:0 0 14px}'
+  '.lmk .mk{grid-template-columns:1fr 1fr;gap:10px 14px}.lmk .mk-i svg{width:26px;height:34px}'
+  '@media (max-width:700px){.lmk{grid-template-columns:1fr;gap:26px;padding:0 var(--m)}}</style>')
+def _grp(t, rows): return '<div><p class="lbl gray">%s</p>%s</div>' % (esc(t), _mk(rows))
+LM_LEG = (LMK_CSS + '<div class="lmk">' +
+  _grp("Orders", [(_pin("#111"), "Ready for dispatch"), (_pin(), "Scheduled"), (_pin("#f5b641"), "Active"), (_pin("#2ba9d8"), "Express"), (_pin("#22a25c"), "Delivered"), (_pin("#e23a4e"), "Failed")]) +
+  _grp("Vans", [(_van("#f5b641"), "On the way"), (_van("#f5b641", True), "Late"), (_van("#22a25c"), "Returning"), (_van("#2ba9d8"), "Roving"), (_van("#111"), "Stopped"), (_van("#e23a4e"), "Emergency"), (_van("#fff"), "At the store")]) +
+  _grp("Zones", [(_zone("#f5b641", .34), "Zone #1"), (_zone("#22a25c", .24), "Zones #2, #3"), (_zone("#8d8f99", .2), "Disabled zone"), (_zone("#e23a4e", .3), "Exception"), (_HOME, "Store")]) + '</div>')
+LIVEMAP = LIVEMAP.replace('<p class="lbl gray cap">Live simulation', LM_LEG + '<p class="lbl gray cap">Live simulation', 1)
+def _blk(t, rows): return '<div><p class="lbl gray" style="margin:0 0 18px">%s</p>%s</div>' % (esc(t), _mk(rows))
+MARKERS = ('<style>.mkw{grid-template-columns:1fr!important;gap:calc(36*var(--u))!important}</style><div class="mkw">' +
+  _blk("Orders: pins", [(_pin("#111"), "Ready for dispatch"), (_pin(), "Scheduled"), (_pin("#111", txt="A"), "ASAP"), (_pin("#2ba9d8", txt="E"), "Express"),
            (_pin("#f5b641"), "Active"), (_pin("#22a25c"), "Delivered"), (_pin("#e23a4e"), "Failed"), (_pin("#111", txt="?"), "No time window"),
-           (_pin(badge=True), "Needs attention"), (_CLU, "A group of orders"), (_HOME, "Store")]) + '<p class="lbl gray cap">Orders and the store: pins</p></div>'
-           '<div>' + _mk([(_sq("#f5b641"), "On the way"), (_sq("#111"), "Stopped"), (_sq("#fff"), "Idle"), (_sq("#22a25c"), "Returning"), (_sq("#2ba9d8"), "Roving"),
-           (_sq("#e23a4e"), "Emergency"), (_sq("#fff", badge=True), "Late or delayed")]) + '<p class="lbl gray cap">Couriers: squares</p></div></div>')
+           (_pin(badge=True), "Needs attention"), (_CLU, "A group of orders")]) +
+  _blk("Couriers: squares", [(_sq("#f5b641"), "On the way"), (_sq("#111"), "Stopped"), (_sq("#fff"), "Idle"), (_sq("#22a25c"), "Returning"), (_sq("#2ba9d8"), "Roving"),
+           (_sq("#e23a4e"), "Emergency"), (_sq("#fff", badge=True), "Late or delayed")]) +
+  _blk("Zones and the store: shapes", [(_zone("#f5b641", .34), "Selected zone"), (_zone("#22a25c", .24), "Delivery zone"), (_zone("#e23a4e", .3), "Exception"), (_zone("#8d8f99", .2), "Disabled zone"), (_HOME, "Store")]) + '</div>')
 MK_CSS = ('<style>.mkw{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));margin-top:calc(40*var(--u))}'
   '.mkw>div{display:flex;flex-direction:column}.mkw>div>.cap{margin-top:auto;padding-top:22px}.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-bottom:6px}.mk-i{display:flex;align-items:center;gap:10px}.mk-i svg{flex:none;width:34px;height:44px}'
   '@media (max-width:700px){.mkw{grid-template-columns:1fr}.mk{grid-template-columns:1fr 1fr}}'
@@ -1292,23 +1313,92 @@ US_MAP = (US_CSS + '<div class="usw"><p class="lbl ush" aria-live="polite">Hover
   '<script>(function(){var m=document.querySelector(".usm"),h=document.querySelector(".ush");if(!m)return;m.addEventListener("mouseover",function(e){var p=e.target.closest("path");if(p)h.textContent=p.dataset.n+": "+p.dataset.v});m.addEventListener("mouseleave",function(){h.textContent="Hover a state"})})()</script>')
 PULLS.update({"Delivery orders grew every year": "Each year grew faster than the last: 10%, then 12%, then 15%."})
 PULLS.update({"Roving in a zone": "Not every order needs a planned route.", "At the door": "Every rule of the state is a step at the door, not a form."})
-MAPS = (MK_CSS +
+SC_CSS = ('<style>.phs{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:calc(24*var(--u))}.phs figure{margin:0}'
+  '.phs img{display:block;width:100%;height:auto;aspect-ratio:560/1213;border-radius:calc(22*var(--u));box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08);background:#fff}'
+  '.phs figcaption{margin-top:14px}.dsk{display:grid;grid-template-columns:1fr 26%;gap:calc(24*var(--u));align-items:start}.dsk img{display:block;width:100%;height:auto}'
+  '.dsk .big img{aspect-ratio:1800/987;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}.wide img{display:block;width:100%;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}'
+  '.pnl{padding:calc(56*var(--u)) calc(52*var(--u));background-size:cover;background-position:center}.pnl figcaption{color:rgba(255,255,255,.62)}.pnl.green{background-color:#0f3a2b;background-image:url(img/sweed-streets.jpg)}.pnl.teal{background-color:#124e52;background-image:url(img/sweed-streets-teal.jpg)}.pnl.navy{background:linear-gradient(160deg,#1d2350,#0d1030)}.pnl.white{background:#fff}.pnl img{box-shadow:0 2px 6px rgba(0,0,0,.18),0 24px 50px rgba(0,0,0,.28)}.pnl.white img{box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}'
+  '.phs.stag figure:nth-child(even){margin-top:calc(56*var(--u))}.pcs{display:flex;justify-content:center;align-items:flex-start;gap:calc(40*var(--u))}.pcs img{display:block;height:auto}.pcs .col{width:30%;border-radius:8px}.pcs .pop{width:36%;margin-top:calc(60*var(--u));box-shadow:none!important;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}'
+  '.ovl{position:relative}.ovl .big img{display:block;width:100%;height:auto}.ovl .card{position:absolute;right:calc(-24*var(--u));bottom:calc(-40*var(--u));width:30%}.ovl .card img{display:block;width:100%;height:auto;box-shadow:none!important;filter:drop-shadow(0 18px 36px rgba(0,0,0,.25))}'
+  '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.phs img{border-radius:14px}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
+def _phones(items, n=4, cls=""):
+    return ('<div class="phs %s" style="--n:%d">' % (cls, n)) + "".join('<figure><img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async"><figcaption class="lbl gray">%s</figcaption></figure>' % (f, esc(a), esc(c)) for f, a, c in items) + '</div>'
+def _desk(big, alt, pop, palt, ar="640/888"):
+    return ('<div class="dsk"><div class="big"><img src="img/sweed-%s.jpg" alt="%s" loading="lazy" decoding="async"></div>'
+            '<div class="pop"><img src="img/sweed-%s.jpg" alt="%s" loading="lazy" decoding="async" style="aspect-ratio:%s"></div></div>') % (big, esc(alt), pop, esc(palt), ar)
+def _wide(src, alt, ar):
+    return '<div class="wide"><img src="img/sweed-%s.jpg" alt="%s" loading="lazy" decoding="async" style="aspect-ratio:%s"></div>' % (src, esc(alt), ar)
+
+def _pnl(cls, inner): return '<div class="pnl %s">%s</div>' % (cls, inner)
+
+DFLOW = ('<style>.abflow.df .fx.ai{stroke:#000}.abflow.df .v.ai rect{fill:#000}.abflow.df .abkey b{background:#000}.abflow.df .rest rect{fill:#22a25c}.abflow.df .rest .nt{fill:#fff}'
+  '.abflow.df .bk{fill:none;stroke:#22a25c;stroke-width:1.6;stroke-dasharray:4 5}.abflow.df .ns.g{fill:#22a25c}'
+  '.abflow.df g,.abflow.df path,.abflow.df text{transition:opacity .6s ease}.abflow.df .p1,.abflow.df .p2,.abflow.df .p3{opacity:.22}.abflow.df.s1 .p1,.abflow.df.s2 .p2,.abflow.df.s3 .p3{opacity:1}'
+  '.abflow.df.s0 .p1,.abflow.df.s0 .p2,.abflow.df.s0 .p3{opacity:1}</style>'
+  '<div class="abflow jf df s0" id="dflow"><div class="abhd"><p class="lbl gray abcap"><span class="n">01</span><span class="t">A store sets the rules once: zones from ZIP codes, delivery windows by the hour</span></p></div>'
+  '<div class="abst"><svg viewBox="0 28 760 266" role="img" aria-label="A zone and a delivery window decide which orders a store may take. An approved, packed order goes out from the dispatch map as a planned trip, roving or express, and the courier app sends every status back to the map.">'
+  '<path class="bs p1" d="M118 150H150"/><path class="fx p1" d="M118 150H150" pathLength="100"/>'
+  '<path class="bs p2" d="M268 150H300"/><path class="fx p2" d="M268 150H300" pathLength="100"/>'
+  '<path class="bs p2 ai" d="M418 150C444 150 444 70 470 70"/><path class="fx p2 ai" d="M418 150C444 150 444 70 470 70" pathLength="100"/>'
+  '<path class="bs p2 ai" d="M418 150H470"/><path class="fx p2 ai" d="M418 150H470" pathLength="100"/>'
+  '<path class="bs p2" d="M418 150C444 150 444 230 470 230"/><path class="fx p2" d="M418 150C444 150 444 230 470 230" pathLength="100"/>'
+  '<path class="bs p3" d="M580 70C603 70 603 150 626 150"/><path class="fx p3" d="M580 70C603 70 603 150 626 150" pathLength="100"/>'
+  '<path class="bs p3" d="M580 150H626"/><path class="fx p3" d="M580 150H626" pathLength="100"/>'
+  '<path class="bs p3" d="M580 230C603 230 603 150 626 150"/><path class="fx p3" d="M580 230C603 230 603 150 626 150" pathLength="100"/>'
+  '<path class="bk p3" d="M693 170C693 280 359 286 359 176"/><text class="ns g p3" x="470" y="288">LIVE STATUS BACK TO THE MAP</text>'
+  '<g class="nodes p1"><g transform="translate(0,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Zone</text><text class="ns" x="14" y="40">ZIPS, EXCEPTIONS</text></g>'
+  '<g transform="translate(150,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Window</text><text class="ns" x="14" y="40">HOURS, ORDER CAP</text></g></g>'
+  '<g class="nodes p2"><g transform="translate(300,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Order</text><text class="ns" x="14" y="40">APPROVED, PACKED</text></g></g>'
+  '<text class="ns p2" x="470" y="44">DISPATCH MAP</text>'
+  '<g class="v ai p2" transform="translate(470,52)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Planned trip</text></g>'
+  '<g class="v ai p2" transform="translate(470,132)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Roving</text></g>'
+  '<g class="v p2" transform="translate(470,212)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Express</text></g>'
+  '<text class="ns p3" x="626" y="122">COURIER APP</text>'
+  '<g class="rest p3" transform="translate(626,130)"><rect width="134" height="40" rx="20"/><text class="nt" x="18" y="25">Delivered</text></g>'
+  '</svg></div><p class="lbl gray abkey"><b></b>Decided on the dispatch map</p></div>'
+  '<script>(()=>{const W=document.getElementById("dflow");if(!W||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+  'const cap=W.querySelector(".abcap"),cN=cap.querySelector(".n"),cT=cap.querySelector(".t");'
+  'const C=[["01","A store sets the rules once: zones from ZIP codes, delivery windows by the hour"],["02","An approved, packed order lands on the dispatch map and goes out as a trip, roving or express"],["03","The courier app reports every stop, and the status comes back to the same map"]];'
+  'const sc=x=>{if(W.scrollWidth>W.clientWidth+4)W.scrollTo({left:x?W.scrollWidth:0,behavior:"smooth"})};'
+  'let i=-1,tm=0;const go=()=>{i=(i+1)%3;sc(i>0);cap.classList.add("abs");W.className="abflow jf df s"+(i+1);setTimeout(()=>{cN.textContent=C[i][0];cT.textContent=C[i][1];cap.classList.remove("abs")},450)};'
+  'new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!tm){go();tm=setInterval(go,3800)}}else{clearInterval(tm);tm=0}}),{threshold:.35}).observe(W)})();</script>')
+
+PULLS.update({
+  "How delivery works": "Three roles, one order, one map.",
+  "Problems first, then the map": "A dispatcher should not have to hunt for problems on a map.",
+  "A courier in focus": "One click shows a trip as plan against fact.",
+  "A trip built on the map": "Alt-click turns pins into a trip.",
+  "The route is the screen": "The next stop is a map, with the state of the trip on top.",
+  "A trip before it starts": "The law can block the start, but the courier always sees why.",
+  "Zones and their week": "A store sets where it delivers, and when.",
+})
+def _v(x): return '<div style="margin-top:calc(8*var(--u))">' + x + '</div>'
+MAPS = (MK_CSS + SC_CSS +
   study('<p class="state">Zones and dispatch: where a store delivers and how staff run the day</p>' +
-        body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom, and with how much product and cash in the car has to be controlled and provable. I designed the whole delivery product in Sweed. This case is the admin side: zone settings and the dispatch map.',
-                'I was the only designer on delivery. What a store sets up in its zones is what dispatch sees on the map and where a courier may deliver.')) +
+        body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom, and with how much product and cash in the car has to be controlled and provable. I was the only designer on delivery in Sweed and designed the whole product, from zone settings to the courier at the door.',
+                'This case is the side that watches the map. Most of the work was turning live positions into states a person reads at a glance: where a van is, whether it runs late, what it carries and what needs a human right now.')) +
         '<div style="margin-top:calc(48*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~800", "Stores (estimate)", ""), ("+15%", "Delivery orders in 2025", "")], "three") + '</div>', "Case study") + LIVEMAP +
-  chapter("Where delivery is legal", US_MAP + _cap("US states that allow cannabis delivery, early 2024. Source: Vaping360") +
-      _txt('Every state sets its own rules: who may deliver, at what hours, with which documents and how much a customer may buy in one order. That is why zones, windows, documents and limits are settings per store rather than fixed behavior, and the courier app follows whatever the store has set.')) +
-  chapter("Zones and their week", _sched() + _cap("A zone’s weekly schedule, from the design mocks") +
-      _txt('A store builds zones from cities and ZIP codes, each with its own fee, minimum order and free-delivery threshold. A ZIP code that another zone already uses is shown, but cannot be picked twice. Every zone has a weekly timeline of delivery and blocked windows, plus cut-off rules that close a window earlier when it is long.',
-           'Exceptions are free shapes drawn point by point on the map, such as a student campus inside a zone, and blocked addresses import from xlsx or csv. A trip also has a cap on how much product a car may carry.')) +
+  chapter("How delivery works", DFLOW +
+      _txt('A store sets the rules once: zones, delivery windows and limits. Every order is checked against them at checkout, and only approved, packed orders reach dispatch. The dispatcher turns them into trips, the courier app runs each stop, and every status flows back to the same map, so nobody has to call a courier to ask where they are.')) +
   chapter("Dispatch on one screen", _vid("sweed-dispatch", "Walkthrough: the dispatch map with selected orders, couriers by status, alerts and the table view") + _cap("Dispatch: orders on the map, couriers by status, alerts, the table view") +
-      _txt('Orders sit on the map by time window, next to a list of how full each window is. Alt-click picks several pins to assign at once. The side panel follows an order’s life, from approval and packing to ready, scheduled, active, delivered or failed, and alerts surface couriers who are late or broke down.',
-           'A courier’s card shows the trip as a bar of stops, how late it runs and how much product and cash is in the car. Picking a courier draws the route, done in color and the rest in white. The same orders are also there as a table, for dispatchers who think in lists.')) +
+      _txt('Dispatch was one screen with two halves: the map shows where things are, the panel on the right shows what to do about them. The panel is stacked by urgency: what is selected, then alerts, then delivery windows with how full each one is, then orders and drivers.',
+           'Orders follow their life in the panel, from approval and packing to ready, scheduled, active, delivered or failed, while the map shows the same orders as places. Filters double as the legend, and the same orders are also there as a table, for dispatchers who think in addresses rather than streets.')) +
+  chapter("Problems first, then the map", _pnl("teal", '<div class="pcs"><img class="col" src="img/sweed-dp-alertcol.jpg" alt="Dispatch panel: alerts for an emergency, a pickup delay and a late delivery, then delivery windows" loading="lazy" style="aspect-ratio:570/1251"><img class="pop" src="img/sweed-pop-emerg.png" alt="Courier card in emergency: a red trip bar, minutes in status, product and cash in the car" loading="lazy" style="aspect-ratio:640/888"></div>') + _cap("Alerts above everything, a courier in emergency") +
+      _txt('Alerts sit at the top of the panel, above everything else: an emergency, a pickup delay, a late delivery, each with the courier’s name and progress, such as 2 of 6 stops. The map then only has to answer where. A pin or a van with a badge needs a person, and picking a courier in emergency dims the rest of the map and centers it on that van.')) +
+  chapter("A courier in focus", _desk("dp-focus", "A courier picked on the dispatch map: the route done in green, the rest in white, stops with ETAs in the panel", "pop-way", "Courier card: 7 minutes late, a bar of stops, work hours, sold and unsold product, money on hand") + _cap("A picked courier: the route, the stops, the card") +
+      _txt('Picking a courier draws the route: done in color, the rest in white, the van as a square on the line, everything else dimmed. The panel lists the stops with ETAs and the last item, Rove Downtown, so the dispatcher sees what comes after the trip.',
+           'The courier card puts the trip into one bar of stops: green for done, yellow for the current stop, gray for what is ahead, red in an emergency. Under it are how late the trip runs and how much product and cash is in the car, because the state caps both.')) +
+  chapter("A trip built on the map", _desk("dp-select", "Orders picked on the map with Alt-click, grouped by delivery window in the panel", "cpop-sched", "Order card: address, time window, ETA, amount, order ID, phone", "704/816") + _cap("Picked orders grouped by window, an order card") +
+      _txt('Holding Alt and clicking pins picks several orders at once. The panel groups them by delivery window, so the dispatcher sees whether a trip mixes windows before assigning it to a courier. An order card answers what a dispatcher checks before a call: the window, the ETA, the amount and the phone.')) +
   chapter("One visual language for the map", MARKERS +
-      _txt('Orders are pins and couriers are squares, so they never mix. Color says the status of each, a letter inside says ASAP or Express, and a badge says a person is needed. The same set runs through the filters, the legend and the lists, so a busy map reads at a glance without opening every pin.')) +
-  chapter("Delivery orders grew every year", "%%GROWCH%%" + _txt("Delivery orders on the platform grew every year: by 10% in 2023, by 12% in 2024 and by 15% in 2025, mostly as new chains joined Sweed. These are platform-wide numbers, and the delivery product above is what every one of those orders went through."))
+      _txt('Orders are pins, couriers are squares and zones are shapes, so the three never mix. Color says the status, a letter inside says ASAP or Express, and a badge says a person is needed. The same set runs through the filters, the legend, the lists and the courier app. On the live map above, vans stand in for the squares.')) +
+  chapter("Delivery orders grew every year", "%%GROWCH%%" + _txt("Delivery orders on the platform grew every year: by 10% in 2023, by 12% in 2024 and by 15% in 2025, mostly as new chains joined Sweed. These are platform-wide numbers, and the delivery product above is what every one of those orders went through.")) +
+  chapter("Zones and their week", _pnl("white", '<div class="ovl"><div class="big"><img src="img/sweed-st-zones.jpg" alt="Delivery settings: zones on the map, the list of ZIP codes by zone, an exception" loading="lazy" style="aspect-ratio:1800/987"></div><div class="card"><img src="img/sweed-st-card.jpg" alt="Zone card: city, delivery fee, minimum order and the week of delivery windows" loading="lazy" style="aspect-ratio:704/904"></div></div>') + _cap("Zones built from ZIP codes, a zone card with its week") +
+      _txt('A store builds zones from cities and ZIP codes, each with its own fee, minimum order and free-delivery threshold. A ZIP code already used by another zone is shown, but cannot be picked twice. Exceptions are free shapes drawn point by point, such as a student campus inside a zone, and blocked addresses import from a spreadsheet.') +
+      '<div style="margin-top:calc(40*var(--u))">' + _wide("st-windows", "Delivery windows in the store schedule: number, max orders per window, cut-off point and time, from and to", "1800/529") + _cap("Delivery windows: a cap on orders and a cut-off for each") + '</div>' +
+      _txt('A delivery window is a slot a customer picks at checkout, such as 1 to 3 PM, with its own cap on orders and a cut-off before it starts. Each zone has a week of such windows, green when it delivers and red when it is blocked, so dispatch only ever gets orders a courier is allowed to take. A trip also has a cap on how much product a car may carry.'))
 )
+
 
 MORE_CSS = ('<style>.more{margin:calc(120*var(--u)) var(--m) 0;border-top:1px solid var(--line)}'
   '.more>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:calc(28*var(--u)) 0}'
@@ -1320,15 +1410,54 @@ def more_at(inner):
     inner = inner.replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">More at Sweed</p>')
     return (MORE_CSS + '  <details class="more" id="more">\n    <summary><span><span class="t">More at Sweed</span><span class="lbl gray s">Reports and dashboards · A/B testing with Sweed AI in Workflows</span></span>'
             '<span class="lbl ul tg"><span class="o">Show</span><span class="c">Hide</span></span></summary>\n' + inner + '  </details>\n')
+CFLOW = ('<div class="abflow jf df s0" id="cflow"><div class="abhd"><p class="lbl gray abcap"><span class="n">01</span><span class="t">Before a trip: a vehicle, a PIN pad, every package scanned against the manifest</span></p></div>'
+  '<div class="abst"><svg viewBox="0 28 760 266" role="img" aria-label="A shift: clock in with a vehicle and a PIN pad, scan every package, wait for the state to approve the manifest; then the next stop, roving in a zone or the way back; back at the store unsold product and cash are checked before the next trip.">'
+  '<path class="bs p1" d="M118 150H150"/><path class="fx p1" d="M118 150H150" pathLength="100"/>'
+  '<path class="bs p1" d="M268 150H300"/><path class="fx p1" d="M268 150H300" pathLength="100"/>'
+  '<path class="bs p2 ai" d="M418 150C444 150 444 70 470 70"/><path class="fx p2 ai" d="M418 150C444 150 444 70 470 70" pathLength="100"/>'
+  '<path class="bs p2 ai" d="M418 150H470"/><path class="fx p2 ai" d="M418 150H470" pathLength="100"/>'
+  '<path class="bs p2" d="M418 150C444 150 444 230 470 230"/><path class="fx p2" d="M418 150C444 150 444 230 470 230" pathLength="100"/>'
+  '<path class="bs p3" d="M580 70C603 70 603 150 626 150"/><path class="fx p3" d="M580 70C603 70 603 150 626 150" pathLength="100"/>'
+  '<path class="bs p3" d="M580 150H626"/><path class="fx p3" d="M580 150H626" pathLength="100"/>'
+  '<path class="bs p3" d="M580 230C603 230 603 150 626 150"/><path class="fx p3" d="M580 230C603 230 603 150 626 150" pathLength="100"/>'
+  '<path class="bk p3" d="M693 170C693 280 209 286 209 176"/><text class="ns g p3" x="400" y="288">NEXT TRIP</text>'
+  '<g class="nodes p1"><g transform="translate(0,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Clock in</text><text class="ns" x="14" y="40">VEHICLE, PIN PAD</text></g>'
+  '<g transform="translate(150,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Scan</text><text class="ns" x="14" y="40">EVERY PACKAGE</text></g>'
+  '<g transform="translate(300,124)"><rect width="118" height="52" rx="10"/><text class="nt" x="14" y="24">Manifest</text><text class="ns" x="14" y="40">STATE APPROVAL</text></g></g>'
+  '<text class="ns p2" x="470" y="44">ON THE MAP</text>'
+  '<g class="v ai p2" transform="translate(470,52)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Next stop</text></g>'
+  '<g class="v ai p2" transform="translate(470,132)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Roving</text></g>'
+  '<g class="v p2" transform="translate(470,212)"><rect width="110" height="36" rx="18"/><text class="nt" x="18" y="23">Way back</text></g>'
+  '<text class="ns p3" x="626" y="122">UNSOLD, CASH</text>'
+  '<g class="rest p3" transform="translate(626,130)"><rect width="134" height="40" rx="20"/><text class="nt" x="18" y="25">At the store</text></g>'
+  '</svg></div><p class="lbl gray abkey"><b></b>The courier sees it on the map</p></div>'
+  '<script>(()=>{const W=document.getElementById("cflow");if(!W||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+  'const cap=W.querySelector(".abcap"),cN=cap.querySelector(".n"),cT=cap.querySelector(".t");'
+  'const C=[["01","Before a trip: a vehicle, a PIN pad, every package scanned against the manifest"],["02","On the road: the next stop on the map, roving in a zone or the way back"],["03","Back at the store: unsold product and cash are checked before the next trip"]];'
+  'const sc=x=>{if(W.scrollWidth>W.clientWidth+4)W.scrollTo({left:x?W.scrollWidth:0,behavior:"smooth"})};'
+  'let i=-1,tm=0;const go=()=>{i=(i+1)%3;sc(i>0);cap.classList.add("abs");W.className="abflow jf df s"+(i+1);setTimeout(()=>{cN.textContent=C[i][0];cT.textContent=C[i][1];cap.classList.remove("abs")},450)};'
+  'new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!tm){go();tm=setInterval(go,3800)}}else{clearInterval(tm);tm=0}}),{threshold:.35}).observe(W)})();</script>')
+PULLS.update({"How a shift runs": "The app shows only the part of the shift the courier is in."})
 COURIER = (
   study('<p class="state">The courier app: a whole shift in one app</p>' +
-        body(ps('The other half of delivery is the courier. Couriers had to stay inside the Sweed app, because the route, the manifest and the payment must stay in the system. I designed the app from clock-in to the signature at the door.',
-                'Every rule of the state sits where it happens in the shift: the manifest before the trip, the ID check at the door, the reason when an order fails.')), "Case study") +
-  chapter("A courier’s day in one app", _vid("sweed-courier-app", "The courier app: the route on the map in the middle, roving in a zone and a new order on the sides") + _cap("The route on the map, roving in a zone, a new order") +
-      _txt('The map of the next order is the main screen: only the route is in color, Navigate and Info are the only buttons, and a red line says how late the courier runs. A shift starts with a PIN pad, a vehicle and a scan of every package against the manifest. A courier with unsold product from the last trip cannot take a new one until it is back in the store.')) +
-  chapter("Roving in a zone", _vid("sweed-roving", "Roving: a zone on the map with a timer, then the next trip") + _cap("Roving in Downtown, then a planned trip") +
-      _txt('Besides planned trips there is roving: the courier is on duty in a zone with product in the car, a timer shows how long is left, and new orders arrive one by one with Skip and Accept.')) +
-  chapter("At the door", _txt('At the door the courier takes a photo, checks the ID and the medical card limits, then takes the signature and the payment: cash with change, AeroPay or Reverse ATM. If an order fails, the courier picks one of nine reasons, from a wrong address to a failed ID check, and holds the button to confirm, so a fail is never a slip of the thumb.'))
+        body(ps('The other half of delivery is the courier, who sees the same map from the street. Couriers had to stay inside the Sweed app, because the route, the manifest and the payment must stay in the system. I designed the app from clock-in to the signature at the door.',
+                'The map of the next stop is the main screen. Every state the dispatcher sees, late, stopped, returning or roving, the courier sees too, in the same colors.')) +
+        '<div style="margin-top:calc(48*var(--u))">' + nums([("1", "App from clock-in to the signature", ""), ("9", "Reasons a delivery can fail", ""), ("3", "Ways to pay at the door", "")], "three") + '</div>', "Case study") +
+  chapter("How a shift runs", CFLOW +
+      _txt('A shift has three parts, and the app shows only the one the courier is in. Before a trip: a vehicle, a PIN pad and a scan of every package against the manifest. On the road: the next stop on the map, roving in a zone or the way back. At the store: unsold product and cash are checked before the next trip can start.')) +
+  chapter("The route is the screen", _pnl("green", _phones([("map", "Order map: the address, the route to it, Navigate and Info", "Next stop"), ("late", "Order map with a red 7 minutes late line", "7 minutes late"),
+                                              ("stopped", "Order map under a yellow Trip stopped bar with Resume trip", "Trip stopped"), ("return", "Map back to the store under a green Trip completion bar", "Back to the store")])) +
+      _txt('The map of the next order is the main screen: only the route is in color, and Navigate and Info are the only buttons. The state of the trip sits on top in the colors of the dispatch map: red when the courier runs late, yellow when the trip is stopped, green on the way back to the store.',
+           'A courier never has to read the map to know how the trip is going. The screen says where to go next and whether anything is wrong, and the dispatcher sees the same state at the same moment.')) +
+  chapter("Roving in a zone", _phones([("rove", "Roving: Downtown zone on the map with a timer", "Roving in Downtown"), ("rove-new", "A new order nearby with Skip and Accept", "A new order nearby"),
+                                       ("trips-rove", "Trip list with Rove Downtown and Return to depot as stops", "Roving as a stop of its own")], 3, "stag") +
+      _txt('Besides planned trips there is roving: the courier is on duty in a zone with product in the car. The zone is drawn on the map with a timer of how long is left, and new orders arrive one by one with Skip and Accept. Roving also sits in the trip list as a stop of its own, so the courier and the dispatcher read it the same way.')) +
+  chapter("A trip before it starts", (_phones([("trip", "Trip summary: 6 orders, 44 miles, 58 minutes, Add change and Start", "6 orders, 44 miles"), ("manifest", "Delivery manifest approved", "Manifest approved"),
+                                              ("trips", "Stops of the trip with their status, Emergency and Stop trip on top", "Stops in order"), ("unsold", "Unable to accept: return unsold inventory", "Unsold product blocks a trip")], 4)) +
+      _txt('A shift starts with a PIN pad and a vehicle. Before a trip the courier scans every package against the manifest, and the trip can start only once the state system approves it. If approval takes too long, the screen says so and offers a manual check instead of an endless spinner. A courier with unsold product from the last trip cannot take a new one until it is back in the store.')) +
+  chapter("At the door", _pnl("navy", _phones([("pay", "Checkout: total due, rounding for Reverse ATM, change due", "Payment and change"), ("sign", "Tip and the customer’s signature", "Tip and signature"),
+                                  ("fail", "Nine reasons an order can fail", "Nine reasons to fail"), ("hold", "Hold to fail: a ring fills while the button is held", "Hold to confirm")])) +
+      _txt('At the door the courier takes a photo, checks the ID and the medical card limits, then takes the signature and the payment: cash with change, AeroPay or Reverse ATM. If an order fails, the courier picks one of nine reasons, from a wrong address to a failed ID check, and holds the button to confirm, so a fail is never a slip of the thumb.'))
 )
 
 
@@ -1384,7 +1513,7 @@ def content(slug):
         s = re.sub(r'  <section class="panel">\s*<p class="lbl gray">Results</p>.*?</section>\n', '', s, count=1, flags=re.S)
         # роль: акцент на A/B и Sweed AI
         a = "<p>I drove the redesign of core operational workflows"; assert a in s
-        s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the dispatch map and the courier app.</p><p>I also led marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
+        s = s.replace(a, "<p>I designed delivery end to end: the zone settings, the live dispatch map and the courier app, where most of the work was turning live locations into states people read at a glance.</p><p>I also led marketing automation: I designed A/B testing for Workflows, the campaign builder, and the Sweed AI tools inside it.</p>" + a, 1)
         # старый обзор платформы уходит в конец, перед ним новая история про A/B и AI
         st = s.index('  <section class="study">')
         hb = [("2023", 10), ("2024", 12), ("2025", 15)]
@@ -1613,7 +1742,7 @@ SR_CSS = """<style>
 .syn{--k0:#111216;--k1:#17181d;--k2:#202228;--kl:rgba(255,255,255,.08);--kt:#ecebe6;--kg:#8d8f99;--ac:#f5b641;
  margin-top:calc(36*var(--u));background:var(--k0);color:var(--kt);border-radius:0;overflow:hidden;font-family:var(--grot);font-size:max(15px,calc(10.6*var(--u)));line-height:1.5}
 .syn[data-p="1"]{--ac:#8fb3ff}
-.syn .tb{display:flex;align-items:center;gap:14px;padding:24px 32px;border-bottom:1px solid var(--kl)}
+.syn .tb{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--kl)}
 .syn .tb b{font-weight:600}.syn .tb svg.wm{height:max(20px,calc(15*var(--u)));width:auto;display:block;flex:none}
 .syn .tb small{margin-left:auto;font-size:.95em;font-weight:700;letter-spacing:.1em;line-height:1;color:#c4b0ff;background:rgba(150,110,255,.22);padding:.6em .95em;border-radius:8px}
 .syn .md{display:flex;gap:2px;margin-left:auto;white-space:nowrap;background:var(--k1);border-radius:10px;padding:3px}
@@ -1621,14 +1750,14 @@ SR_CSS = """<style>
 .syn .md button:hover{color:var(--kt)}
 .syn .md button.on{background:var(--k2);color:var(--kt)}
 .syn{display:flex;flex-direction:column;height:min(86vh,calc(540*var(--u)))}
-.syn .bd{display:grid;grid-template-columns:calc(240*var(--u)) minmax(0,1fr);flex:1;min-height:0}
-.syn .pp{display:flex;flex-direction:column;gap:16px;padding:24px;border-right:1px solid var(--kl);min-height:0}
+.syn .bd{display:grid;grid-template-columns:max(300px,calc(240*var(--u))) minmax(0,1fr);flex:1;min-height:0}
+.syn .pp{display:flex;flex-direction:column;gap:10px;padding:14px;border-right:1px solid var(--kl);min-height:0}
 .syn .pv{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:#000}
 .syn .pv img,.syn .pv video{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:50%% 24%%;opacity:0;transition:opacity .6s}
 .syn .pv .on{opacity:1}
 .syn .pv img.on{animation:kb 14s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.07) translateY(-1.2%%)}}
-.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 28px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.86));pointer-events:none}
+.syn .pnm{position:absolute;left:0;right:0;bottom:0;padding:80px 18px 18px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.86));pointer-events:none}
 .syn .pnm .nl{display:flex;align-items:baseline;gap:8px}
 .syn .pnm b{font-weight:600;font-size:1.18em;letter-spacing:-.01em}
 .syn .pnm span{color:#c9cbd2;font-size:.84em}
@@ -1636,14 +1765,14 @@ SR_CSS = """<style>
 .syn .pnm i{display:inline-block;width:7px;height:7px;border-radius:50%%;background:#3ccf75;margin-right:6px;vertical-align:.08em;box-shadow:0 0 0 3px rgba(60,207,117,.18)}
 .syn .pnm .gl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.78em;line-height:1.35}.syn .pnm .gl dt{color:rgba(255,255,255,.6)}.syn .pnm .gl dd{margin:0;color:#fff}
 .syn .sw{display:flex;gap:6px;flex:none}
-.syn .sw button{flex:1;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;text-align:left;color:var(--kg);font-size:.9em;font-weight:500;border:1px solid var(--kl)}
+.syn .sw button{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;text-align:left;color:var(--kg);font-size:.9em;font-weight:500;border:1px solid var(--kl)}
 .syn .sw button:hover{color:var(--kt)}
 .syn .sw button.on{background:var(--k2);color:var(--kt);border-color:transparent}
 .syn .sw img{width:40px;height:40px;border-radius:50%%;flex:none;object-fit:cover}
 .syn .sw button.on img{box-shadow:0 0 0 2px var(--ac)}
-.syn .sw span{display:flex;flex-direction:column;line-height:1.25;min-width:0}.syn .sw b{font-weight:500}.syn .sw small{color:var(--kg);font-size:.86em}
+.syn .sw span{display:flex;flex-direction:column;line-height:1.25;min-width:0;white-space:nowrap}.syn .sw b{font-weight:500}.syn .sw small{color:var(--kg);font-size:.86em}
 .syn .cv{display:flex;flex-direction:column;min-width:0;min-height:0}
-.syn .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:28px 32px 20px;min-height:0;overflow:auto}
+.syn .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:18px 20px 12px;min-height:0;overflow:auto}
 .syn .log{gap:14px}
 .syn .t{max-width:min(36em,82%)}
 .syn .t small{display:block;font-size:.8em;font-weight:600;color:var(--kg);margin:0 0 5px 4px}
@@ -1659,7 +1788,7 @@ SR_CSS = """<style>
 @keyframes si{from{opacity:0;transform:translateY(6px)}}
 .syn .dots{display:inline-flex;gap:5px;padding:.5em 0}.syn .dots i{width:6px;height:6px;border-radius:50%%;background:var(--ac);animation:sd 1s infinite}.syn .dots i:nth-child(2){animation-delay:.15s}.syn .dots i:nth-child(3){animation-delay:.3s}
 @keyframes sd{0%%,100%%{opacity:.25}50%%{opacity:1}}
-.syn .sg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:12px 32px 20px}
+.syn .sg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:8px 20px 12px}
 .syn .sg::-webkit-scrollbar{display:none}
 .syn .sg button{flex:none;white-space:nowrap}
 .syn .sg{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
@@ -1669,12 +1798,12 @@ SR_CSS = """<style>
 .syn .sg button:hover{border-color:var(--ac)}
 .syn .sg button[disabled]{display:none}
 .syn .sg button:nth-child(n+6){display:none}
-.syn .phd{padding:28px 32px;border-bottom:1px solid var(--kl)}
+.syn .phd{padding:16px 20px;border-bottom:1px solid var(--kl)}
 .syn .phd .hn{display:block}
 .syn .phd .hn b{font-weight:600}
 .syn .phd .hn span{color:var(--kg)}
 .syn .phd p{margin-top:6px;color:var(--kg);max-width:48em;font-size:max(13px,.86em);line-height:1.45}
-.syn .ask{display:flex;gap:8px;margin:0 32px 32px;padding:8px 8px 8px 20px;border-radius:12px;background:#22242b}
+.syn .ask{display:flex;gap:8px;margin:0 20px 20px;padding:8px 8px 8px 20px;border-radius:12px;background:#22242b}
 .syn .ask:focus-within{background:#272a31}
 .syn .ask input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--kt);font:inherit;font-size:max(15px,.95em)}
 .syn .ask input::placeholder{color:#8d8f99}
@@ -1684,16 +1813,17 @@ SR_CSS = """<style>
 .syn .t.nt small{color:var(--kg)}.syn .t.nt p{color:var(--kg);font-size:.92em;background:transparent;border:1px dashed var(--kl)}
 .syn button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.syn .dots i,.syn .t.in{animation:none}}
+@media (max-width:1100px){.syn .bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:12px 16px}.syn .pv{display:none}.syn .sw{max-width:520px}.syn{height:min(86vh,620px)}}
 @media (max-width:700px){
  .pipe{grid-template-columns:1fr}
- .syn .tb{flex-wrap:wrap;padding:20px 24px}.syn .md{margin-left:0;width:100%%}.syn .md button{flex:1;padding:.5em .2em;font-size:.84em}
+ .syn .tb{flex-wrap:wrap;padding:14px 16px}.syn .md{margin-left:0;width:100%%}.syn .md button{flex:1;padding:.5em .2em;font-size:.84em}
  .syn{height:min(86svh,760px)}.syn .sg button{font-size:14px;padding:8px 12px}.syn .ask input{font-size:16px}
  .syn .bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- .syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:16px 20px}
+ .syn .pp{border-right:0;border-bottom:1px solid var(--kl);padding:12px 16px}
  .syn .pv{display:none}.syn .pnm .gl{display:none}
  .syn .sw button{font-size:15px;border-radius:14px;padding:6px 12px 6px 6px;gap:10px;text-align:left}.syn .sw img{width:44px;height:52px;border-radius:10px}.syn .sw button.on img{box-shadow:none}.syn .sw button.on{box-shadow:inset 0 0 0 1px var(--ac)}
  .syn .sw span{display:flex;flex-direction:column;line-height:1.25}.syn .sw small{display:block;color:var(--kg);font-size:13px}
- .syn .log{padding:24px 20px;max-height:none;min-height:0}.syn .phd{padding:20px}.syn .sg{padding:10px 20px 18px}.syn .ask{margin:0 20px 24px}
+ .syn .log{padding:16px 16px;max-height:none;min-height:0}.syn .phd{padding:14px 16px}.syn .sg{padding:8px 16px 12px}.syn .ask{margin:0 16px 16px}
  .syn .log{min-height:0}.syn .sg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}.syn .sg::-webkit-scrollbar{display:none}.syn .sg button{flex:none;white-space:nowrap}
 }
 /* stages */
@@ -1857,11 +1987,10 @@ def profi_content():
                    "The work went from interviews and usability tests to A/B tests on the internal experiment platform, and prototypes I built in code with Claude and Claude Code."))) +
       results(nums([("~2.8M", "Monthly users<br>(estimate)", ""), ("~1M", "Orders<br>a month", ""),
                     ("~$58M", "Revenue<br>in 2026", ""), ("17→22%", "Client retention,<br>Jan to Dec 2026", "")], "four"), "Scale") +
-      premium_study() + _reset() +
       study('<p class="state">Teaching an LLM to pick a tutor, and earning the client’s trust in that pick</p>' +
-            body(ps("A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. The gap between interest in a specialist and the first message was the biggest drop in the funnel.",
+            body(ps("A client posts a request and gets a stream of offers, often more than they can read. Many read a few and never write to anyone. In tutoring the client is often a parent choosing for a child, and the child has a say too. The gap between interest in a specialist and the first message was the biggest drop in the funnel.",
                     "The idea was to let the product do the first round of choosing: show the best few offers for this task, say why each one fits, and let the client ask for others in plain words. It took four stages to get there. Before the first one, we went and listened.")) +
-            '<div style="margin-top:calc(48*var(--u))">' + nums([("+23.5%", "Client-to-contact<br>conversion", ""), ("4", "Iterations, each<br>A/B tested", ""), ("5+", "A/B tests<br>in 6 months", "")], "three cs") + '</div>', "Case study 2") +
+            '<div style="margin-top:calc(48*var(--u))">' + nums([("+23.5%", "Client-to-contact<br>conversion", ""), ("4", "Iterations, each<br>A/B tested", ""), ("5+", "A/B tests<br>in 6 months", "")], "three cs") + '</div>', "Case study 1") +
       SR_CSS +
       chapter("Synthetic respondents", body(ps("Before the first iteration we ran in-depth interviews with parents and students who had looked for a tutor on Profi, and turned two of them into synthetic respondents: AI personas on Claude, each with a system prompt built from interview quotes, habits and contradictions.",
                  "There were always more hypotheses than A/B slots. The personas let us cut weak ideas in a chat window before they took a test, in three modes: interview, prototype test and hypothesis check. I later packaged the approach as a reusable Claude skill.")) + pipe + syn) +
@@ -1878,7 +2007,8 @@ def profi_content():
       chapter("Iteration IV: the same LLM, grounded in the client’s criteria and reviews", body(ps("We kept the model and rebuilt the frame. Each explanation now starts from the client’s own criteria, budget, time, format, shown as tags, and ends with one fact from reviews with its source. Two picks of the same task can no longer sound the same.",
                  "The shortlist became a highlight on top of the full list, so nothing is hidden. Re-picking got hint chips next to the prefilled prompt, and the loader says what the AI is doing. On mobile web the tags fit inside the card without opening it. Conversion grew by 23.5%, the best result of the four.")) + pair(4, "explanations built from the client’s criteria and a sourced review fact")) +
       chapter("Outcome", body(ps("Four iterations, each tested against the same original. The LLM in iteration III and iteration IV was the same model; the difference between +18% and +23.5% is design: what the explanation is built from, what stays visible and how the client asks for another pick.",
-                 "By the end AI did four jobs in the product: it reads the task, ranks the offers, explains each pick with the client’s criteria and a sourced fact, and turns the order into an editable prompt. And two jobs in the process: synthetic respondents on Claude to cut weak ideas before an A/B slot, and prototypes built in code with Claude and Claude Code.")) + pvid("profi-match", "Walkthrough: AI shortlist with explanations, opening a chat") + '<p class="lbl gray cap">The final design: the client opens an explanation and writes to the first tutor</p>' + '<div class="chb"><p class="pull">Four iterations, one original: how conversion moved</p><div class="body">' + ps("Each iteration ran against the same original list, so the bars compare like with like. The shortlist alone lifted conversion by 21%. Reasons from reviews and a fixed form gave less, 13%, and showed that people want to say what they need in their own words. The LLM pick brought it back to 18%. The same LLM, grounded in the client’s criteria and a sourced review fact, reached 23.5%.") + '</div></div>' + chart)
+                 "By the end AI did four jobs in the product: it reads the task, ranks the offers, explains each pick with the client’s criteria and a sourced fact, and turns the order into an editable prompt. And two jobs in the process: synthetic respondents on Claude to cut weak ideas before an A/B slot, and prototypes built in code with Claude and Claude Code.")) + pvid("profi-match", "Walkthrough: AI shortlist with explanations, opening a chat") + '<p class="lbl gray cap">The final design: the client opens an explanation and writes to the first tutor</p>' + '<div class="chb"><p class="pull">Four iterations, one original: how conversion moved</p><div class="body">' + ps("Each iteration ran against the same original list, so the bars compare like with like. The shortlist alone lifted conversion by 21%. Reasons from reviews and a fixed form gave less, 13%, and showed that people want to say what they need in their own words. The LLM pick brought it back to 18%. The same LLM, grounded in the client’s criteria and a sourced review fact, reached 23.5%.") + '</div></div>' + chart) +
+      _reset() + premium_study()
     )
 
 PULLS.update({
@@ -2013,7 +2143,7 @@ def premium_study():
       study('<p class="state">Premium for specialists: turning a one-off purchase into a subscription people keep on purpose</p>' +
             body(ps("On Profi specialists pay to reply to orders, and can buy Premium on top: more orders in the feed, boosted replies and a few protections for their profile. Premium used to be a pass for a fixed term. When it ran out, it simply stopped, and each renewal was a new decision.",
                     "The price of Premium moves with demand: it goes up in the busy season and down in the quiet one. So Premium 2.0 with auto-renewal had a real promise to make: turn it on, and today’s price stays yours. I designed it in the app and on web, tutors first, and the job was to make that promise clear at every step while keeping cancelling as easy as subscribing.")) +
-            '<div style="margin-top:calc(48*var(--u))">' + nums([("94%", "Subscribers on<br>auto-renewal", ""), ("2.9%", "Churn<br>a month", ""), ("~$140", "Specialist LTV<br>(estimate)", "")], "three cs") + '</div>', "Case study 1") +
+            '<div style="margin-top:calc(48*var(--u))">' + nums([("94%", "Subscribers on<br>auto-renewal", ""), ("2.9%", "Churn<br>a month", ""), ("~$140", "Specialist LTV<br>(estimate)", "")], "three cs") + '</div>', "Case study 2") +
       chapter("Joining Premium", body(ps("Premium lives where specialists already look at money and work: the balance screen and the order feed. The card on the balance shows status in one line, and when the price drops it says so. The first open is a short onboarding in the specialist’s own terms: twice as many orders, a reply that goes first, a badge that survives one low rating.",
                  "Checkout starts from the specialty and the term, 1, 2 or 4 weeks, with the total next to the saved card. Auto-renewal is a switch on the confirmation sheet, on by default, with “Cancel any time” right under it, not in the terms. If someone turns it off and pays, the success screen offers it once more, framed as keeping the price.")) +
               pvid("prem-join", "Walkthrough: from the balance screen to a paid Premium with auto-renewal") + '<p class="lbl gray cap">From the balance screen to Premium in five steps</p>') +

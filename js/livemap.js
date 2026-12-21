@@ -7,7 +7,7 @@ import { mergeGeometries } from './BufferGeometryUtils.js';
 const COL = {
   ground: 0xe3e1dc, road: 0xfbfaf7, fwy: 0xffffff, bld: 0xdedbd4, park: 0xd3e0cc,
   yellow: 0xf5b641, green: 0x22a25c, gray: 0x8d8f99, red: 0xe23a4e, teal: 0x1b7073,
-  onway: 0xf5b641, stopped: 0x111111, idle: 0xffffff, rove: 0x2ba9d8, ret: 0x22a25c, emerg: 0xe23a4e, done: 0x22a25c, active: 0xf5b641, express: 0x2ba9d8
+  onway: 0xf5b641, stopped: 0x111111, sched: 0xffffff, ready: 0x111111, failed: 0xe23a4e, idle: 0xffffff, rove: 0x2ba9d8, ret: 0x22a25c, emerg: 0xe23a4e, done: 0x22a25c, active: 0xf5b641, express: 0x2ba9d8
 };
 // zones drawn after the mocks (local metres, x east, y north)
 // order pins follow the Sweed dispatch legend: active yellow, express blue, delivered green
@@ -149,6 +149,19 @@ export async function initLiveMap(root) {
     return { pts, cum, len: cum[cum.length - 1], plan, done, doneG, car, mat, ring, stops, base, rove, off: k * 9.5, speed: 34 + (k % 3) * 6 };
   });
 
+  // orders waiting in the store, not on a trip yet: black pins (Ready for dispatch)
+  const readyPins = [];
+  C.slice(0, 3).forEach((c, k) => { const i = Math.floor(c.pts.length * (.3 + k * .17)); const [x, y] = c.pts[i];
+    const m = new THREE.MeshLambertMaterial({ color: COL.ready }); const g = new THREE.Group(); g.position.set(x + 26, 0, -y - 22);
+    const head = new THREE.Mesh(pinHead, m); head.position.y = 40; const stem = new THREE.Mesh(pinStem, m); stem.rotation.x = Math.PI; stem.position.y = 20.6; m.side = THREE.DoubleSide;
+    g.add(head, stem); og.add(g); readyPins.push(g); });
+  // late badge: a white circle with "!" over a van that runs late
+  const lateTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 96; const g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 8; g.beginPath(); g.arc(48, 48, 40, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#111'; g.font = '700 58px "Inter Tight", Inter, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', 48, 52);
+    const t = new THREE.CanvasTexture(cv); t.anisotropy = 4; return t; })();
+  C.forEach(c => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: lateTex, depthTest: false, transparent: true })); sp.scale.set(22, 22, 1); sp.renderOrder = 9; sp.visible = false; cg.add(sp); c.late = sp; });
+
   // status bubbles over couriers (capture only)
   const BUB = !!(window.LM_CAPTURE && window.LM_CAPTURE.bubbles);
   const NAMES = ['John Doe', 'Jane Roe', 'Alex Kim', 'Sam Lee', 'Maria Diaz', 'Leo Park', 'Nina Cole'], TRIPS = ['#82382', '#53248', '#61907', '#47215', '#90433', '#38562', '#72014'];
@@ -231,10 +244,13 @@ export async function initLiveMap(root) {
     halo.scale.setScalar(1 + .25 * Math.sin(simT * 3));
     let n = { way: 0, stop: 0, rove: 0 };
     for (const c of C) {
-      const cycle = c.len / c.speed + c.stops.length * 2.2 + 3;   // driving + stop dwell + rest at store
+      const ci = C.indexOf(c), PAUSE = ci === 1 ? 3.5 : 0;   // courier 2 stops mid-trip once a cycle (Stopped)
+      const cycle = c.len / c.speed + c.stops.length * 2.2 + 3 + PAUSE;   // driving + stop dwell + rest at store
       let t = ((simT + c.off) % cycle);
+      const P0 = cycle * .22, paused = PAUSE > 0 && t > P0 && t < P0 + PAUSE;
+      const tm = PAUSE > 0 && t > P0 ? t - Math.min(t - P0, PAUSE) : t;
       // travelled distance with dwell at each stop
-      let d = 0, state = c.rove ? 'rove' : 'way', tt = t;
+      let d = 0, state = c.rove ? 'rove' : 'way', tt = tm;
       let k = 0;
       for (; k <= c.stops.length; k++) {
         const segEnd = k < c.stops.length ? c.stops[k].d : c.len, segStart = k ? c.stops[k - 1].d : 0, dur = (segEnd - segStart) / c.speed;
@@ -255,12 +271,15 @@ export async function initLiveMap(root) {
       const em = C.indexOf(c) === 2 && t > cycle * .42 && t < cycle * .42 + 3.5;
       let lastPin = -1; c.stops.forEach((st, j) => { if (d >= st.d - 1) lastPin = j; });
       const back = state === 'way' && lastPin === c.stops.length - 1 && !c.rove;
-      const col = em ? COL.emerg : state === 'idle' ? COL.idle : c.rove ? COL.rove : back ? COL.ret : COL.onway; c.col = col;
+      const late = ci === 0 && state === 'way' && !back && lastPin >= 0;
+      if (paused) state = 'paused';
+      const col = em ? COL.emerg : paused ? COL.stopped : state === 'idle' ? COL.idle : c.rove ? COL.rove : back ? COL.ret : COL.onway; c.col = col;
+      c.late.visible = late && !em; if (late) c.late.position.set(c.car.position.x, 42, c.car.position.z);
       c.mat.color.setHex(col); c.ring.material.opacity = em ? .5 + .4 * Math.sin(simT * 10) : 0;
       if (state === 'idle') c.doneG.setDrawRange(0, 0);
       if (state === 'way') n.way++; else if (state === 'stop') n.stop++; else if (state === 'rove') n.rove++;
       { const left0 = Math.max(1, Math.round((c.len - d) / c.speed / 6));
-        c.st = em ? 'Emergency' : state === 'stop' ? 'Delivering' : state === 'idle' ? 'At the store' : state === 'rove' ? 'Roving · Downtown' : back ? 'Returning · ' + left0 + ' min' : (left0 > 4 ? 'On the way · ' + left0 + ' min' : 'Arriving · ' + left0 + ' min'); }
+        c.st = em ? 'Emergency' : paused ? 'Stopped · lunch' : late ? 'On the way · 7 min late' : state === 'stop' ? 'Delivering' : state === 'idle' ? 'At the store' : state === 'rove' ? 'Roving · Downtown' : back ? 'Returning · ' + left0 + ' min' : (left0 > 4 ? 'On the way · ' + left0 + ' min' : 'Arriving · ' + left0 + ' min'); }
       if (BUB) {
         c.bub.position.set(c.car.position.x, 48, c.car.position.z);
         { const ki0 = C.indexOf(c), per = C.length * 1.6, ph = ((simT - 9.4 - ki0 * 1.6) % per + per) % per, live = simT - 9.4 - ki0 * 1.6 > 0;
@@ -268,6 +287,7 @@ export async function initLiveMap(root) {
           if (c.bub.material.map) { const e = 1 - Math.pow(1 - sc, 3); c.bub.scale.set(34 * c.bubA * e, 34 * e, 1); } c.bub.position.y = 56; }
         const ki = C.indexOf(c), left = Math.max(1, Math.round((c.len - d) / c.speed / 6));
         if (em) setBub(c, 'em', 'Emergency', '#e23a4e');
+        else if (paused) setBub(c, 'pa', 'Stopped · lunch', '#d9d6cf');
         else if (state === 'stop') setBub(c, 'st' + k, ['Delivering', 'ID check', '$56.21 paid', 'Signed'][(k + ki) % 4], '#d9d6cf');
         else if (state === 'idle') setBub(c, 'id', 'At the store', '#e8e6e0');
         else if (state === 'rove') setBub(c, 'ro', 'Roving · Downtown', '#2ba9d8');
@@ -282,8 +302,10 @@ export async function initLiveMap(root) {
         if (state === 'idle') { s.g.scale.setScalar(Math.max(.001, 1 - (t - (cycle - 3)) / .6)); return; }
         s.g.scale.setScalar(Math.max(.001, ease(appear)) * (doneNow ? 1 + .15 * Math.sin(simT * 8) : 1));
 
-        s.m.color.setHex(reached && !doneNow ? COL.done : s.pc);
-        if (doneNow && !s.counted) { s.counted = true; delivered++; }
+        const next = !reached && (j === 0 || d >= c.stops[j - 1].d - 1);
+        const failed = ci === 3 && j === 1;
+        s.m.color.setHex(reached && !doneNow ? (failed ? COL.failed : COL.done) : next || doneNow ? s.pc : COL.sched);
+        if (doneNow && !s.counted && !failed) { s.counted = true; delivered++; }
         if (!reached) s.counted = false;
       });
     }
