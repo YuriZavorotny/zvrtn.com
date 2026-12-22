@@ -23,7 +23,8 @@ export const MobileClip: React.FC = () => {
   const H = 1060;
   const sc = 1;
   const scroll = interpolate(t, [1.0, 2.2], [0, 420], { ...clamp, easing: inOut }) - interpolate(t, [2.6, 3.4], [0, 420], { ...clamp, easing: inOut });
-  const open = spring({ frame: f - 4.1 * fps, fps, config: { damping: 200 } }) - spring({ frame: f - 7.2 * fps, fps, config: { damping: 200 } });
+  // the state changes at once, as in a live site
+  const open = t >= 4.1 && t < 7.2 ? 1 : 0;
   const tapQ = (t - 4.0) / 0.45;
   const tap2 = (t - 7.1) / 0.45;
   return (
@@ -36,6 +37,23 @@ export const MobileClip: React.FC = () => {
         <div style={{ transformOrigin: "0 0", scale: `${W / 412}` }}>
           <Mobile open={Math.max(0, open)} height={H / (W / 412)} scroll={scroll} tap={{ x: 150, y: 296, q: tapQ >= 0 && tapQ <= 1 ? tapQ : tap2 }} />
         </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** The same walkthrough, the phone screen only: v/profi-match-m.mp4 */
+export const MobileScreen: React.FC = () => {
+  const { width } = useVideoConfig();
+  const t = useCurrentFrame() / useVideoConfig().fps;
+  const k = width / 412;
+  const scroll = interpolate(t, [1.0, 2.3], [0, 430], { ...clamp, easing: inOut }) - interpolate(t, [3.1, 4.0], [0, 430], { ...clamp, easing: inOut });
+  const q1 = (t - 4.6) / 0.45, q2 = (t - 7.3) / 0.45;
+  return (
+    <AbsoluteFill style={{ background: "#fff", overflow: "hidden" }}>
+      <style>{fontCss}</style>
+      <div style={{ transformOrigin: "0 0", scale: String(k), width: 412 }}>
+        <Mobile open={t >= 4.7 && t < 7.4 ? 1 : 0} height={(1060 * 412) / 480} scroll={scroll} tap={{ x: 150, y: 296, q: q1 >= 0 && q1 <= 1 ? q1 : q2 }} />
       </div>
     </AbsoluteFill>
   );

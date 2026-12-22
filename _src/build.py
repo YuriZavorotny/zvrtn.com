@@ -22,7 +22,7 @@ CASES = [
  dict(slug="profi", title="Profi", role="Senior Product Designer", period="Mar 2026 – Dec 2026", video="v/profi.mp4", big=True,
       product="Premium and AI tutor matching, service marketplace", link=("Crunchbase", "https://www.crunchbase.com/organization/profi-ru"),
       metric=["Client-to-contact conversion +23.5%", "94% of Premium subscribers on auto-renewal", "5+ A/B tests in 6 months"]),
- dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Mar 2026", video="v/sweed-maps.mp4", big=True,
+ dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Mar 2026", video="v/sweed-cover.mp4", big=True,
       product="Delivery maps, dispatch and a courier app for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
       metric=["Delivery orders +15% in 2025", "30+ retail chains", "~800 stores (estimate)"]),
  dict(slug="juro", title="Juro", role="Lead Product Designer", period="Sep 2020 – Dec 2023", video="v/juro.mp4", big=True,
@@ -1219,7 +1219,7 @@ LM_CSS = ('<style>.lmw{margin:calc(28*var(--u)) var(--m) 0}.livemap{position:rel
 LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage" role="img" aria-label="Simulated delivery zones and couriers on downtown San Diego streets"><div class="lm-labs"></div>'
   '<div class="lm-hint"><button class="lm-hb" type="button" aria-label="How to use the map"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g class=\"hd\"><path d=\"M22 14a8 8 0 0 1-8 8\"/><path d=\"M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1\"/><path d=\"M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></g></svg></button>'
   '<div class="lm-hp"><b>Try it, this map is live</b><ul class="lm-hd"><li>Drag to turn the city</li><li>Click a van to see its order</li><li>Toggle the layers below</li></ul><ul class="lm-ht"><li>Swipe sideways to turn the city</li><li>Tap a van to see its order</li><li>Toggle the layers below</li></ul></div></div>'
-  '<div class="lm-hud">%%HUDLEG%%<button class="lgb" type="button" aria-expanded="false"><span class="o">More</span><span class="x">Less</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><span class="sep"></span><span class="cnt">Orders delivered <b data-k="done">0</b></span><b data-k="way" hidden></b><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div>'
+  '<div class="lm-hud">%%HUDLEG%%<span class="sep"></span><button class="lgb" type="button" aria-expanded="false"><span class="o">Show more</span><span class="x">Show less</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><b data-k="done" hidden></b><b data-k="way" hidden></b><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div>'
   '<div class="lm-layers" role="group" aria-label="Map layers"><button data-layer="zones" aria-pressed="true">Zones</button><button data-layer="exc" aria-pressed="true">Exceptions</button>'
   '<button data-layer="cour" aria-pressed="true">Vans</button><button data-layer="ord" aria-pressed="true">Orders</button><button data-layer="bld" aria-pressed="true">Buildings</button></div></div></div>'
   '<p class="lbl gray cap">Live simulation on San Diego streets, following the delivery designs. Map data © OpenStreetMap contributors</p></div>'
@@ -1264,8 +1264,8 @@ HUD_LEG = ('<div class="lg"><b class="lh">Orders</b>' + "".join(_hi(a, b) for a,
 LIVEMAP = LIVEMAP.replace("%%HUDLEG%%", HUD_LEG, 1).replace('<p class="lbl gray cap">Live simulation', LM_LEG + '<p class="lbl gray cap">Live simulation', 1)
 HUDL_CSS = ('<style>.lm-hud{grid-template-columns:auto auto auto!important;gap:0 24px!important;align-items:start}.lm-hud .lg{display:flex;flex-direction:column;gap:6px}.lm-hud .lh{font-weight:500;color:#86857f;margin:0 0 2px;padding:0}'
   '.lm-hud .lg span{gap:8px;white-space:nowrap}.lm-hud .lg svg{flex:none;width:18px;height:22px}.lm-hud .sep{margin:10px 0 8px!important}.lm-hud:not(.open) .lg span:nth-of-type(n+2){display:none}'
-  '.lgb{grid-column:1/-1;justify-self:start;background:none;border:0;padding:0;margin:10px 0 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#86857f;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px}'
-  '.lm-hud .lgb span{display:inline}.lm-hud .lgb svg{width:10px;height:7px;transition:transform .3s}.lm-hud.open .lgb svg{transform:rotate(180deg)}.lm-hud .lgb:hover{color:#000}.lm-hud .lgb .x,.lm-hud.open .lgb .o{display:none}.lm-hud.open .lgb .x{display:inline}'
+  '.lgb{grid-column:1/-1;justify-self:center;background:none;border:0;padding:4px 12px;margin:-2px 0 -4px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#86857f;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px}'
+  '.lm-hud .lgb span{display:inline}.lm-hud .lgb svg{width:10px;height:7px;transition:transform .3s}.lm-hud.open .lgb svg{transform:rotate(180deg)}.lm-hud .lgb:active{color:#000}@media (hover:hover){.lm-hud .lgb:hover{color:#000}}.lm-hud .lgb .x,.lm-hud.open .lgb .o{display:none}.lm-hud.open .lgb .x{display:inline}'
   '.lgb:focus-visible{outline:2px solid #000;outline-offset:4px}.lmk{display:none!important}'
   '@media (max-width:700px){.lm-hud{gap:0 14px!important;max-width:calc(100% - 20px)}.lm-hud.open{z-index:4}.lm-hud .lg{gap:4px}.lm-hud .lg span{gap:5px}.lm-hud .lg svg{width:15px;height:19px}}</style>')
 LG_JS = ('<script>(function(){var h=document.querySelector(".lm-hud"),b=h&&h.querySelector(".lgb");if(!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)})})()</script>')
@@ -1344,7 +1344,7 @@ SC_CSS = ('<style>.phs{display:grid;grid-template-columns:repeat(var(--n,4),1fr)
   '.ovl{position:relative}.ovl .big img{display:block;width:100%;height:auto}.ovl .card{position:absolute;right:calc(-24*var(--u));bottom:calc(-40*var(--u));width:30%}.ovl .card img{display:block;width:100%;height:auto;box-shadow:none!important;filter:drop-shadow(0 18px 36px rgba(0,0,0,.25))}'
   '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.phs.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phs.tri figcaption{white-space:normal;font-size:9.5px;line-height:1.3;margin-top:8px}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
 def _ph(f, a, c):
-    m = ('<video src="v/sweed-p-%s.mp4?v=4" poster="v/sweed-p-%s.jpg?v=4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video>' % (f[2:], f[2:], esc(a))) if f.startswith("v:") else ('<img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async">' % (f, esc(a)))
+    m = ('<video src="v/sweed-p-%s.mp4?v=5" poster="v/sweed-p-%s.jpg?v=5" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video>' % (f[2:], f[2:], esc(a))) if f.startswith("v:") else ('<img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async">' % (f, esc(a)))
     return '<figure>%s<figcaption class="lbl gray">%s</figcaption></figure>' % (m, esc(c))
 def _phones(items, n=4, cls=""):
     if len(items) == 3: cls += " tri"; n = 3
@@ -1390,7 +1390,7 @@ FLOW = ('<style>.fl{margin-top:calc(8*var(--u));background:rgba(255,255,255,.45)
 # desktop and phone versions of one clip: the source is picked before the video loads
 def _rvid(n, label, ar, arm, bg):
     return ('<div class="vshot" style="margin-top:0"><video class="rv" data-v="v/%s" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s" style="--ar:%s;--arm:%s;background:%s"></video>'
-            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=4";v.src=s+".mp4?v=4"})(document.currentScript.previousElementSibling)</script>'
+            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=5";v.src=s+".mp4?v=5"})(document.currentScript.previousElementSibling)</script>'
             '<noscript><img src="v/%s.jpg" alt="%s" style="display:block;width:100%%;height:auto"></noscript></div>') % (n, esc(label), ar, arm, bg, n, esc(label))
 RV_CSS = '<style>.vshot video.rv{aspect-ratio:var(--ar)}@media (max-width:700px){.vshot video.rv{aspect-ratio:var(--arm)}}</style>'
 DUO = RV_CSS + _rvid("sweed-duo", "One courier in five states: the courier app, the courier’s card in Dispatch and the dispatch panel change together", "2000/1126", "1000/1040", "#124e52")
@@ -1917,7 +1917,7 @@ function run(){f.classList.add('go');vs.forEach(function(e,i){var to=parseFloat(
 var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});io.observe(f)})();</script>"""
 
 def pvid(n, label):
-    return ('<div class="vshot"><video src="v/%s.mp4" poster="v/%s.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video></div>' % (n, n, label))
+    return ('<div class="vshot"><video src="v/%s.mp4?v=2" poster="v/%s.jpg?v=2" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video></div>' % (n, n, label))
 
 def pair(n, alt):
     return ('<figure class="pair"><img class="m" src="big/profi-s%dm.jpg" alt="Iteration %d on mobile web" loading="lazy" decoding="async">'
@@ -1925,7 +1925,7 @@ def pair(n, alt):
             '<p class="lbl gray cap tap">Tap a screen to enlarge</p>') % (n, n, n, n, esc(alt))
 
 def pair_vid(n, alt):
-    v = lambda f, c, d: '<video class="%s" src="v/%s.mp4" poster="v/%s.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="On %s: %s"></video>' % (c, f, f, d, esc(alt))
+    v = lambda f, c, d: '<video class="%s" src="v/%s.mp4?v=2" poster="v/%s.jpg?v=2" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="On %s: %s"></video>' % (c, f, f, d, esc(alt))
     return '<figure class="pair">' + v(n + "-m", "m", "mobile web") + v(n, "d", "desktop") + '</figure>'
 
 def quad(alts):

@@ -82,3 +82,9 @@ npx remotion render src/index.ts SweedDash out/SweedDash.mp4 --codec=h264 --crf=
 npx remotion render src/index.ts SweedRep out/SweedRep.mp4 --codec=h264 --crf=12
 ```
 Потом ffmpeg crf 20, preset slow, faststart в v/sweed-dashboard.mp4 и v/sweed-reports.mp4. Постер дашборда с 1.6 с (на первом кадре графики ещё пустые).
+
+## Мгновенные переходы на мобилке (proto/instant)
+
+Правило Юры (23.12): экраны телефона в роликах сменяются сразу, без выезда и растворения; кружок тапа виден только в момент нажатия.
+`python3 instant.py <исходные mp4 из коммита 999253e> <куда>` правит готовые ролики по кадрам: sweed-p-*, sweed-duo, sweed-duo-m (там же срезан статус-бар), prem-*, и собирает v/sweed-cover.mp4 из старого sweed-maps.mp4 без кадров дашборда. Второй раз по уже исправленным файлам не запускать.
+v/profi-match-m.mp4 рендерится из remotion/: композиция ProfiMatchM.
