@@ -1401,6 +1401,9 @@ function pick(){var best=null,br=.6;vs.forEach(function(v){var r=ratio.get(v)||0
  if(cur){try{cur.currentTime=0}catch(e){}var p=cur.play();if(p&&p.catch)p.catch(function(){})}}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){ratio.set(e.target,e.intersectionRatio)});pick()},{threshold:[0,.2,.4,.6,.7,.8,.9,1]});
 vs.forEach(function(v){io.observe(v)})})();
+(function(){var ps=[].slice.call(document.querySelectorAll(".phs video"));if(!ps.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});
+ps.forEach(function(v){io.observe(v)})})();
 </script>
 </body>
 </html>

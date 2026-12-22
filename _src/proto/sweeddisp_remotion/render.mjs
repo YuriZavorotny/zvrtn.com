@@ -1,0 +1,4 @@
+import {bundle} from '@remotion/bundler'; import {selectComposition, renderMedia, openBrowser} from '@remotion/renderer';
+const serveUrl = await bundle({entryPoint: process.cwd() + '/src/index.tsx'});
+const FR = process.env.FR ? process.env.FR.split('-').map(Number) : null; for (const id of process.argv.slice(2)) { const c = await selectComposition({serveUrl, id, browserExecutable: '/usr/bin/google-chrome'}); const t0 = Date.now();
+ await renderMedia({composition: c, serveUrl, codec: 'h264', crf: id.startsWith('p-') ? 21 : 20, x264Preset: 'slow', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 95, muted: true, ...(FR ? {frameRange: FR} : {}), chromiumOptions: {gl: process.env.GL || null}, colorSpace: 'bt709', concurrency: +(process.env.CC || 2), outputLocation: `${process.env.OUT || 'out'}/${id}.mp4`, browserExecutable: '/usr/bin/google-chrome', logLevel: 'error'}); console.log(id, Math.round((Date.now() - t0) / 1000) + 's'); } process.exit(0);

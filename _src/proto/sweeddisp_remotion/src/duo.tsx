@@ -1,0 +1,33 @@
+import React from 'react';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {C, Card, col, Fonts, Head, k, LateRow, mix, OUT, Pill, Row, SqI, TX, useT, Dots, IO} from './lib';
+import {PEmerg, PLate, PReturn, PStopped, S, slide} from './phones';
+const D = 3.4, ST = [['idle', 'Idle at the store', '#fff', 'Idle'], ['way', 'On the way, 7 min late', C.y, 'On the way'], ['stop', 'Stopped', C.k, 'Stopped'], ['emerg', 'Emergency', C.r, 'Emergency'], ['ret', 'Returning', C.g, 'Returning']] as const;
+const scr = (i: number, t: number) => [<S key={0} n="active-trip-accept" />, <PLate key={1} t={t} hold />, <PStopped key={2} t={t} />, <PEmerg key={3} t={t} hold />, <PReturn key={4} t={t * .8 + .6} />][i];
+const Sh: React.FC<{w: number; h: number; r: number}> = ({w, h, r}) => <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, borderRadius: r, boxShadow: '0 50px 90px rgba(0,0,0,.34)'}} />;
+const Phone: React.FC<{i: number; l: number}> = ({i, l}) => { const x = k(l, 0, .65, OUT), p = (i + 4) % 5; return <div style={{position: 'absolute', width: 750, height: 1624, overflow: 'hidden', borderRadius: 38, background: '#fff'}}>{x < 1 ? slide(x, scr(p, l + D), scr(i, l)) : scr(i, l)}</div>; };
+const GR: [string, string, string | null, string | null][] = [['Emergency', C.r, null, null], ['Stopped', C.k, null, null], ['Idle', '#fff', 'Esther Howard', '5/5'], ['On the way', C.y, 'Marvin McKinney', '2/4'], ['Returning', C.g, 'Arlene McCoy', '6/6']];
+const ORDER = [2, 3, 1, 0, 4]; // group index for each state
+const Drv: React.FC<{f: string; n: string; c: string; hi?: number}> = ({f, n, c, hi = 0}) => <div style={{height: 60, display: 'flex', alignItems: 'center', gap: 16, padding: '0 16px', borderRadius: 12, background: hi ? C.y : 'transparent'}}><SqI f={f} /><span style={{...TX, flex: 1, fontWeight: hi ? 600 : 500}}>{n}</span><Pill t={c} bg={hi ? 'rgba(0,0,0,.12)' : undefined} /><Dots c={hi ? '#7a5c00' : undefined} /></div>;
+const Panel: React.FC<{i: number; l: number}> = ({i, l}) => { const x = k(l, .3, 1, IO), p = (i + 4) % 5, w = (s: number) => (s === i ? x : s === p ? 1 - x : 0), late = w(1), em = w(3), g0 = ORDER[p], g1 = ORDER[i];
+  const inG = (g: number) => (g === g1 ? x : g === g0 ? 1 - x : 0);
+  let y = 0; const ys = GR.map((g, q) => { const a = y; y += g[2] ? 130 + 60 * inG(q) : 130 * inG(q); return a; }); const yRE = mix(ys[g0] + 56, ys[g1] + 56, x);
+  const NUM = ['0/6', '2/6', '2/6', '2/6', '6/6'], num = NUM[x > .5 ? i : p];
+  const f = col(x, ST[p][2] === '#fff' ? '#ffffff' : ST[p][2], ST[i][2] === '#fff' ? '#ffffff' : ST[i][2]);
+  return <div style={{width: 576, height: 1300, background: '#fff', padding: '34px 30px 0 28px', boxSizing: 'border-box', overflow: 'hidden'}}><Head t="Alerts" n={x > .5 ? (i === 1 || i === 3 ? '3' : '2') : p === 1 || p === 3 ? '3' : '2'} bg={C.r} c="#fff" />
+    {em > 0 && <Row icon={<SqI f={C.r} />} a="Ralph Edwards" b="emergency" d="Mechanical issue" n="2/6" open={em} />}{late > 0 && <LateRow a="Ralph Edwards" b="7 minutes late delivery" n="2/6" open={late} />}
+    <LateRow a="Jacob Jones" b="17 minutes pickup delay" /><LateRow a="Darrell Steward" b="17 minutes late delivery" n="3/5" /><div style={{height: 18}} /><Head t="Drivers" n="15" />
+    <div style={{position: 'relative'}}>{GR.map((g, q) => { const cnt = (g[2] ? 1 : 0) + (inG(q) > .5 ? 1 : 0); return <div key={q} style={{position: 'absolute', left: 0, right: 0, top: ys[q], opacity: g[2] ? 1 : k(inG(q), .4, 1)}}><div style={{height: 48, background: C.k, borderRadius: 12, display: 'flex', alignItems: 'center', gap: 14, padding: '0 16px', opacity: 1}}><span style={{...TX, color: '#fff', flex: 1}}>{g[0]}</span><Pill t={String(cnt)} bg={cnt ? (q === 0 ? C.r : '#4c4c47') : '#4c4c47'} c="#fff" /></div>{g[2] && <div style={{position: 'absolute', left: 0, right: 0, top: 56 + 60 * inG(q)}}><Drv f={g[1]} n={g[2]} c={g[3]!} /></div>}</div>; })}
+      <div style={{position: 'absolute', left: 0, right: 0, top: yRE, zIndex: 2, borderRadius: 12, boxShadow: `0 ${10 * Math.sin(Math.PI * x)}px ${20 * Math.sin(Math.PI * x)}px rgba(0,0,0,${.22 * Math.sin(Math.PI * x)})`}}><Drv f={f} n="Ralph Edwards" c={num} hi={1} /></div></div></div>; };
+const Lab: React.FC<{i: number; l: number; s: React.CSSProperties}> = ({i, l, s}) => { const x = k(l, .1, .6, OUT); return <div style={{position: 'absolute', display: 'flex', alignItems: 'center', gap: 18, fontFamily: 'Mont', fontWeight: 600, fontSize: 30, color: '#fff', ...s}}><svg width={34} height={34}><rect x={4} y={4} width={26} height={26} rx={4} fill={ST[i][2]} stroke={i === 2 ? '#fff' : C.k} strokeWidth={5} /></svg><span style={{opacity: x, translate: `0 ${10 * (1 - x)}px`}}>{ST[i][1]}</span></div>; };
+const bg = <Img src={staticFile('teal.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover'}} />;
+const useS = () => { const t = (useT() + 1.6) % (D * 5), n = Math.floor(t / D + 1e-6); return {i: n % 5, l: Math.max(0, t - n * D)}; };
+const Crd: React.FC<{i: number; l: number}> = ({i, l}) => <Card from={ST[(i + 4) % 5][0]} to={ST[i][0]} x={k(l, .15, .8, IO)} bar={k(l, .45, 1.5)} />;
+export const DUR = D * 5;
+export const Duo: React.FC = () => { const {i, l} = useS(); return <AbsoluteFill style={{background: '#124e52', overflow: 'hidden'}}><Fonts />{bg}
+  <div style={{position: 'absolute', left: 110, top: 76, transformOrigin: '0 0', transform: 'scale(.6)'}}><Sh w={750} h={1624} r={38} /><Phone i={i} l={l} /><div style={{width: 750, height: 1624}} /></div>
+  <div style={{position: 'absolute', left: 690, top: 196, transformOrigin: '0 0', transform: 'scale(.98)'}}><Sh w={640} h={824} r={32} /><Crd i={i} l={l} /></div><Lab i={i} l={l} s={{left: 696, top: 106}} />
+  <div style={{position: 'absolute', right: 0, top: 0, transformOrigin: '100% 0', transform: 'scale(.98)'}}><Panel i={i} l={l} /></div></AbsoluteFill>; };
+export const DuoM: React.FC = () => { const {i, l} = useS(); return <AbsoluteFill style={{background: '#124e52', overflow: 'hidden'}}><Fonts />{bg}
+  <div style={{position: 'absolute', left: 50, top: 60, transformOrigin: '0 0', transform: 'scale(.56)'}}><Sh w={750} h={1624} r={38} /><Phone i={i} l={l} /><div style={{width: 750, height: 1624}} /></div>
+  <Lab i={i} l={l} s={{left: 520, top: 78, fontSize: 32}} /><div style={{position: 'absolute', left: 514, top: 150, transformOrigin: '0 0', transform: 'scale(.7)'}}><Sh w={640} h={824} r={32} /><Crd i={i} l={l} /></div><div style={{position: 'absolute', left: 514, top: 756, width: 448, height: 214, borderRadius: 22, overflow: 'hidden'}}><div style={{transformOrigin: '0 0', transform: 'scale(.778)'}}><Panel i={i} l={l} /></div></div></AbsoluteFill>; };

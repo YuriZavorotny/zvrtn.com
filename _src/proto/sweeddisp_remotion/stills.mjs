@@ -1,0 +1,3 @@
+import {bundle} from '@remotion/bundler'; import {selectComposition, renderStill, openBrowser} from '@remotion/renderer';
+const serveUrl = await bundle({entryPoint: process.cwd() + '/src/index.tsx'}); const b = await openBrowser('chrome', {browserExecutable: '/usr/bin/google-chrome'});
+for (const a of process.argv.slice(2)) { const [id, ts] = a.split(':'); const c = await selectComposition({serveUrl, id, puppeteerInstance: b}); for (const s of ts.split(',')) { await renderStill({composition: c, serveUrl, frame: Math.min(c.durationInFrames - 1, Math.round(+s * 60)), output: `/tmp/st/${id}-${s}.png`, puppeteerInstance: b, scale: +(process.env.SC || .5)}); } } await b.close({silent: true}); process.exit(0);
