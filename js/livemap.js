@@ -202,7 +202,7 @@ export async function initLiveMap(root) {
     const r = renderer.domElement.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(mp, cam); let best = null, bd = 1e9;
     for (const c of C) { const v3 = c.car.position.clone(); v3.y = 12; const pr = v3.clone().project(cam); const dd = Math.hypot(pr.x - mp.x, (pr.y - mp.y) * r.height / r.width); if (dd < bd) { bd = dd; best = c; } }
-    if (best && bd < .06) { tipC = best; tipT = performance.now(); root.dispatchEvent(new Event('lm-used')); } else tipC = null;
+    if (best && bd < (touch ? .16 : .06)) { tipC = best; tipT = performance.now(); root.dispatchEvent(new Event('lm-used')); } else tipC = null;
   });
   function placeTip() {
     if (!tipC || performance.now() - tipT > 5000) { tip.style.opacity = 0; return; }
@@ -216,7 +216,7 @@ export async function initLiveMap(root) {
   const controls = new OrbitControls(cam, renderer.domElement);
   controls.target.copy(target); controls.enableDamping = true; controls.addEventListener('start', () => root.dispatchEvent(new Event('lm-used'))); controls.enableZoom = false; controls.enablePan = false;
   controls.minPolarAngle = .35; controls.maxPolarAngle = 1.05; controls.autoRotate = false;
-  if (touch) controls.enabled = false;
+  if (touch) renderer.domElement.style.touchAction = 'pan-y';   // вертикальный свайп листает страницу, горизонтальный крутит город
   cam.position.set(target.x - 500, 1900, target.z + 1150);
   let intro = still ? 1 : 0;
   const camEnd = cam.position.clone(), camStart = new THREE.Vector3(target.x, 2600, target.z + 60);

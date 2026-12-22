@@ -467,6 +467,9 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .asset,.early .asset{position:relative;left:0!important;width:100%%;height:auto;aspect-ratio:449/280}
   .txt,.early .txt{position:static;width:auto;margin-top:18px;padding:0 20px}
   .ttl,.early .ttl{font-size:38px}
+  .row.l .ttl{display:block}
+  .row.l .ttl .ar svg{left:auto;right:0;transform:translateX(-110%%)}
+  .row.l.hov .ttl .ar svg,.row.l .ttl .ar svg:is(.hov *){transform:none}
   .meta,.early .meta{margin-top:12px}
   .early{margin:0;display:block}.early>.side{display:none}.early .grid3{display:block}
   .recs{padding:48px 0 0;margin-top:0}.recs .grid{grid-template-columns:1fr;row-gap:64px}.recs .rn{font-size:22px}
@@ -712,6 +715,10 @@ vs.forEach(function(v){io.observe(v)})})();
 (function(){var ps=[].slice.call(document.querySelectorAll(".phs video,.pair video"));if(!ps.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});
 ps.forEach(function(v){io.observe(v)})})();
+/* iPhone в режиме энергосбережения не запускает видео сам: запускаем по касанию */
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+["touchend","click"].forEach(function(ev){addEventListener(ev,function(){[].forEach.call(document.querySelectorAll(".vshot video,.phs video,.pair video"),function(v){
+ if(!v.paused)return;var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){var p=v.play();if(p&&p.catch)p.catch(function(){})}})},{passive:true})})})();
 '''
 
 _old = open(os.path.join(HERE, "content_src.py"), encoding="utf-8").read()
@@ -1211,12 +1218,12 @@ LM_CSS = ('<style>.lmw{margin:calc(28*var(--u)) var(--m) 0}.livemap{position:rel
   '@media (max-width:700px){.lmw{margin:40px 0 0}.lm-stage{aspect-ratio:3/4}.lm-hud{left:10px;top:10px;gap:4px 14px}.lm-layers{left:10px;right:10px;bottom:10px;gap:5px;flex-wrap:nowrap}.lm-layers button{padding:7px 9px}.lm-hint{right:10px;top:10px;bottom:auto;gap:8px;flex-direction:column;transform:translateY(-6px)}.lm-hint.on{transform:none}.lm-hp{transform:translateY(-4px)}.lm-hb{width:36px;height:36px}.lm-hb svg{width:16px;height:16px}.lm-hp{padding:10px 12px 11px;max-width:216px;font-size:10px}.lm-hp b{margin-bottom:6px}.lmw .cap{padding:0 var(--m)}}</style>')
 LIVEMAP = (LM_CSS + '<div class="lmw"><div class="livemap" data-src="js/sdmap.json" data-bg="#ecebe8"><div class="lm-stage" role="img" aria-label="Simulated delivery zones and couriers on downtown San Diego streets"><div class="lm-labs"></div>'
   '<div class="lm-hint"><button class="lm-hb" type="button" aria-label="How to use the map"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g class=\"hd\"><path d=\"M22 14a8 8 0 0 1-8 8\"/><path d=\"M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1\"/><path d=\"M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></g></svg></button>'
-  '<div class="lm-hp"><b>Try it, this map is live</b><ul class="lm-hd"><li>Drag to turn the city</li><li>Click a van to see its order</li><li>Toggle the layers below</li></ul><ul class="lm-ht"><li>Tap a van to see its order</li><li>Toggle the layers below</li></ul></div></div>'
-  '<div class="lm-hud">%%HUDLEG%%<button class="lgb" type="button" aria-expanded="false"><span class="o">Show more</span><span class="x">Show less</span></button><span class="sep"></span><span class="cnt">Orders delivered <b data-k="done">0</b></span><b data-k="way" hidden></b><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div>'
+  '<div class="lm-hp"><b>Try it, this map is live</b><ul class="lm-hd"><li>Drag to turn the city</li><li>Click a van to see its order</li><li>Toggle the layers below</li></ul><ul class="lm-ht"><li>Swipe sideways to turn the city</li><li>Tap a van to see its order</li><li>Toggle the layers below</li></ul></div></div>'
+  '<div class="lm-hud">%%HUDLEG%%<button class="lgb" type="button" aria-expanded="false"><span class="o">More</span><span class="x">Less</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><span class="sep"></span><span class="cnt">Orders delivered <b data-k="done">0</b></span><b data-k="way" hidden></b><b data-k="stop" hidden></b><b data-k="rove" hidden></b></div>'
   '<div class="lm-layers" role="group" aria-label="Map layers"><button data-layer="zones" aria-pressed="true">Zones</button><button data-layer="exc" aria-pressed="true">Exceptions</button>'
   '<button data-layer="cour" aria-pressed="true">Vans</button><button data-layer="ord" aria-pressed="true">Orders</button><button data-layer="bld" aria-pressed="true">Buildings</button></div></div></div>'
   '<p class="lbl gray cap">Live simulation on San Diego streets, following the delivery designs. Map data © OpenStreetMap contributors</p></div>'
-  '<script type="module" src="js/livemap.js"></script>'
+  '<script type="module" src="js/livemap.js?v=2"></script>'
   '<script>(function(){var r=document.querySelector(".livemap"),h=r&&r.querySelector(".lm-hint");if(!h)return;var t=matchMedia("(hover: none)").matches;h.querySelector(t?".lm-hd":".lm-ht").remove();'
   'var seen=false;try{seen=sessionStorage.getItem("lmh")}catch(e){}var tm;h.querySelector(".lm-hb").addEventListener("click",function(){clearTimeout(tm);h.classList.toggle("open")});'
   'new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){h.classList.add("on");if(!seen&&!t){h.classList.add("open");try{sessionStorage.setItem("lmh",1)}catch(e){}tm=setTimeout(function(){h.classList.remove("open")},5500)}},700)}},{threshold:.4}).observe(r);r.addEventListener("lm-used",function(){h.classList.add("quiet");clearTimeout(tm);h.classList.remove("open")})})()</script>')
@@ -1257,8 +1264,8 @@ HUD_LEG = ('<div class="lg"><b class="lh">Orders</b>' + "".join(_hi(a, b) for a,
 LIVEMAP = LIVEMAP.replace("%%HUDLEG%%", HUD_LEG, 1).replace('<p class="lbl gray cap">Live simulation', LM_LEG + '<p class="lbl gray cap">Live simulation', 1)
 HUDL_CSS = ('<style>.lm-hud{grid-template-columns:auto auto auto!important;gap:0 24px!important;align-items:start}.lm-hud .lg{display:flex;flex-direction:column;gap:6px}.lm-hud .lh{font-weight:500;color:#86857f;margin:0 0 2px;padding:0}'
   '.lm-hud .lg span{gap:8px;white-space:nowrap}.lm-hud .lg svg{flex:none;width:18px;height:22px}.lm-hud .sep{margin:10px 0 8px!important}.lm-hud:not(.open) .lg span:nth-of-type(n+2){display:none}'
-  '.lgb{grid-column:1/-1;justify-self:start;background:none;border:0;padding:0;margin:10px 0 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#000;cursor:pointer;text-align:left}'
-  '.lm-hud .lgb span{display:inline;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}.lgb:hover span{text-decoration-thickness:2px}.lm-hud .lgb .x,.lm-hud.open .lgb .o{display:none}.lm-hud.open .lgb .x{display:inline}'
+  '.lgb{grid-column:1/-1;justify-self:start;background:none;border:0;padding:0;margin:10px 0 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#86857f;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px}'
+  '.lm-hud .lgb span{display:inline}.lm-hud .lgb svg{width:10px;height:7px;transition:transform .3s}.lm-hud.open .lgb svg{transform:rotate(180deg)}.lm-hud .lgb:hover{color:#000}.lm-hud .lgb .x,.lm-hud.open .lgb .o{display:none}.lm-hud.open .lgb .x{display:inline}'
   '.lgb:focus-visible{outline:2px solid #000;outline-offset:4px}.lmk{display:none!important}'
   '@media (max-width:700px){.lm-hud{gap:0 14px!important;max-width:calc(100% - 20px)}.lm-hud.open{z-index:4}.lm-hud .lg{gap:4px}.lm-hud .lg span{gap:5px}.lm-hud .lg svg{width:15px;height:19px}}</style>')
 LG_JS = ('<script>(function(){var h=document.querySelector(".lm-hud"),b=h&&h.querySelector(".lgb");if(!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)})})()</script>')
@@ -1335,11 +1342,12 @@ SC_CSS = ('<style>.phs{display:grid;grid-template-columns:repeat(var(--n,4),1fr)
   '.pnl{padding:calc(56*var(--u)) calc(52*var(--u));background-size:cover;background-position:center}.pnl figcaption{color:rgba(255,255,255,.62)}.pnl.green{background-color:#0f3a2b;background-image:url(img/sweed-streets.jpg)}.pnl.teal{background-color:#124e52;background-image:url(img/sweed-streets-teal.jpg)}.pnl.navy{background:linear-gradient(160deg,#1d2350,#0d1030)}.pnl.white{background:#fff}.pnl img{box-shadow:0 2px 6px rgba(0,0,0,.18),0 24px 50px rgba(0,0,0,.28)}.pnl.white img{box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}'
   '.phs.stag figure:nth-child(even){margin-top:calc(56*var(--u))}.pcs{display:flex;justify-content:center;align-items:flex-start;gap:calc(40*var(--u))}.pcs img{display:block;height:auto}.pcs .col{width:30%;border-radius:8px}.pcs .pop{width:36%;margin-top:calc(60*var(--u));box-shadow:none!important;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}'
   '.ovl{position:relative}.ovl .big img{display:block;width:100%;height:auto}.ovl .card{position:absolute;right:calc(-24*var(--u));bottom:calc(-40*var(--u));width:30%}.ovl .card img{display:block;width:100%;height:auto;box-shadow:none!important;filter:drop-shadow(0 18px 36px rgba(0,0,0,.25))}'
-  '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
+  '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.phs.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phs.tri figcaption{white-space:normal;font-size:9.5px;line-height:1.3;margin-top:8px}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
 def _ph(f, a, c):
     m = ('<video src="v/sweed-p-%s.mp4?v=4" poster="v/sweed-p-%s.jpg?v=4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video>' % (f[2:], f[2:], esc(a))) if f.startswith("v:") else ('<img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async">' % (f, esc(a)))
     return '<figure>%s<figcaption class="lbl gray">%s</figcaption></figure>' % (m, esc(c))
 def _phones(items, n=4, cls=""):
+    if len(items) == 3: cls += " tri"; n = 3
     return ('<div class="phs %s" style="--n:%d">' % (cls, n)) + "".join(_ph(*i) for i in items) + '</div>'
 def _desk(big, alt, pop, palt, ar="640/888"):
     return ('<div class="dsk"><div class="big"><img src="img/sweed-%s.jpg" alt="%s" loading="lazy" decoding="async"></div>'
@@ -1365,10 +1373,13 @@ FLOW = ('<style>.fl{margin-top:calc(8*var(--u));background:rgba(255,255,255,.45)
   '.fl .vn{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border:3.5px solid #111;border-radius:3px;z-index:2;transition:transform 1.15s cubic-bezier(.65,0,.35,1),background .6s ease .4s;visibility:hidden}.fl.js .vn{visibility:visible}'
   '@media (max-width:700px){.fl{padding:18px 12px 14px}.fl .ln.b{display:none}.fl .ln.a{justify-content:space-between}.fl .ln.a span{display:none}.fl .ln.a .mob{display:flex!important;align-items:center;gap:8px}.fl .g{grid-template:none/1fr;gap:16px;margin:16px 0 0}.fl .st{grid-row:auto;grid-template:auto auto/1fr 44px 1fr;gap:7px 0;align-items:stretch}.fl .st>.cd:first-child{grid-area:2/1}.fl .st>.cd:last-child{grid-area:2/3}.fl .cd{padding:11px 11px 12px}.fl .ml{grid-area:1/1/3/4;pointer-events:none}'
   '.fl .ml::before{left:50%!important;right:auto!important;margin-left:-1px;top:-16px;bottom:0;width:2px;height:auto}.fl .st:first-child .ml::before{top:18px}.fl .st:nth-child(5) .ml::before{bottom:34%}.fl .ml i{top:62%}.fl .ml em{top:0;left:50%;right:auto;translate:-50% 0;background:#f4f3f1;padding:1px 9px;font-size:10.5px;z-index:1}.fl .vn{width:18px;height:18px;margin:-9px 0 0 -9px}}'
+  '.fl .st>.cd:first-child{justify-self:center;align-self:end;box-sizing:border-box;width:min(100%,150px);aspect-ratio:3/4.3;border-radius:20px;padding-top:24px;position:relative}.fl .st>.cd:first-child::before{content:"";position:absolute;top:8px;left:50%;width:30px;height:4px;margin-left:-15px;border-radius:2px;background:#d3d1cb}'
+  '.fl .st>.cd:last-child{border-radius:5px;border-top:9px solid #dddbd5;align-self:start;box-sizing:border-box;min-height:96px}'
+  '@media (max-width:700px){.fl .ln.a .mob{margin-right:0}.fl .st{grid-template:20px auto/minmax(0,1fr) 30px minmax(0,1fr);gap:8px 0}.fl .st>.cd:first-child,.fl .st>.cd:last-child{align-self:center;justify-self:center;width:100%}.fl .st>.cd:first-child{width:76%}.fl .st>.cd:first-child{aspect-ratio:auto;min-height:154px;border-radius:18px;padding:22px 9px 11px}.fl .st>.cd:last-child{min-height:92px;padding:10px 10px 11px}}'
   '@media (prefers-reduced-motion:reduce){.fl .vn{display:none}}</style>'
-  '<div class="fl" id="fl"><p class="lbl ln a"><b style="display:flex;align-items:center;gap:9px;font-weight:400">' + _FI["c"] + 'Courier</b><b class="mob" style="display:none;font-weight:400">' + _FI["d"] + 'Dispatcher</b></p><div class="g">' +
+  '<div class="fl" id="fl"><p class="lbl ln a"><b style="font-weight:400">Courier</b><b class="mob" style="display:none;font-weight:400">Dispatcher</b></p><div class="g">' +
   "".join('<div class="st" style="--c:%s"><div class="cd"><b>%s</b><span>%s</span></div><div class="ml"><i></i><em>%s</em></div><div class="cd"><b>%s</b><span>%s</span></div></div>' % (c, esc(a), esc(a2), esc(l), esc(b), esc(b2)) for c, l, a, a2, b, b2 in FL_STEPS) +
-  '<div class="vn" aria-hidden="true"></div></div><p class="lbl ln b">' + _FI["d"] + 'Dispatcher</p></div>'
+  '<div class="vn" aria-hidden="true"></div></div><p class="lbl ln b">Dispatcher</p></div>'
   '<script>(()=>{const W=document.getElementById("fl");if(!W||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
   'const G=W.querySelector(".g"),S=[...W.querySelectorAll(".st")],V=W.querySelector(".vn");let i=0,tm=0;'
   'const show=()=>{S.forEach((s,k)=>s.classList.toggle("now",k===i));const d=S[i].querySelector(".ml i").getBoundingClientRect(),g=G.getBoundingClientRect();V.style.transform=`translate(${d.left+d.width/2-g.left}px,${d.top+d.height/2-g.top}px)`;V.style.background=S[i].style.getPropertyValue("--c")};'
@@ -1379,7 +1390,7 @@ FLOW = ('<style>.fl{margin-top:calc(8*var(--u));background:rgba(255,255,255,.45)
 # desktop and phone versions of one clip: the source is picked before the video loads
 def _rvid(n, label, ar, arm, bg):
     return ('<div class="vshot" style="margin-top:0"><video class="rv" data-v="v/%s" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s" style="--ar:%s;--arm:%s;background:%s"></video>'
-            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=3";v.src=s+".mp4?v=3"})(document.currentScript.previousElementSibling)</script>'
+            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=4";v.src=s+".mp4?v=4"})(document.currentScript.previousElementSibling)</script>'
             '<noscript><img src="v/%s.jpg" alt="%s" style="display:block;width:100%%;height:auto"></noscript></div>') % (n, esc(label), ar, arm, bg, n, esc(label))
 RV_CSS = '<style>.vshot video.rv{aspect-ratio:var(--ar)}@media (max-width:700px){.vshot video.rv{aspect-ratio:var(--arm)}}</style>'
 DUO = RV_CSS + _rvid("sweed-duo", "One courier in five states: the courier app, the courier’s card in Dispatch and the dispatch panel change together", "2000/1126", "1000/1040", "#124e52")
@@ -1405,10 +1416,10 @@ MAPS = (MK_CSS + SC_CSS +
         '<div style="margin-top:calc(48*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~800", "Stores (estimate)", ""), ("+15%", "Delivery orders in 2025", "")], "three") + '</div>', "Case study") + LIVEMAP +
   chapter("How a dispatcher follows a courier", FLOW +
       _txt('A courier and a dispatcher work on the same trip from two screens. Whatever happens to the courier shows up on the dispatcher’s map in the same color: the route, the delay, a problem, the minutes left on the way back. It works the other way too: when the dispatcher sends a van to rove a zone, the zone and a timer appear in the courier’s app.')) +
-  chapter("A problem finds the dispatcher", _rvid("sweed-alert", "A van stops with a mechanical issue, an alert comes up on top of the panel, and one click opens the courier’s card and route on the map", "2000/1196", "1/1", "#d6e9da") + _cap("An emergency and a roving van: one card, two states") +
+  chapter("A problem finds the dispatcher", _rvid("sweed-alert", "A van stops with a mechanical issue, an alert comes up on top of the panel, and one click opens the courier’s card and route on the map", "2000/1196", "2000/1196", "#d6e9da") + _cap("An emergency and a roving van: one card, two states") +
       _txt('With dozens of vans on the map nobody can watch each one. So a problem goes to the top of the panel by itself: an emergency, a late pickup, a late delivery. A click on the alert dims everything else, draws the route, done in green and left in white, and opens the courier’s card. The same card opens from any van on the map.',
            'On the map a square is a courier, a pin is an order and a green outline is a delivery zone, so the dispatcher can tell what stopped and where before reading a word. A yellow exclamation mark means a delay: a late pickup or a late delivery.')) +
-  chapter("A trip built on the map", _rvid("sweed-trip", "Three order pins are selected on the map, become a trip for one courier, and the van drives the route from stop to stop", "2000/1196", "1/1", "#d6e9da") + _cap("Three orders become a trip, and the trip goes live") +
+  chapter("A trip built on the map", _rvid("sweed-trip", "Three order pins are selected on the map, become a trip for one courier, and the van drives the route from stop to stop", "2000/1196", "2000/1196", "#d6e9da") + _cap("Three orders become a trip, and the trip goes live") +
       _txt('Orders that are packed wait on the map as black pins. The dispatcher holds Alt and clicks the ones that lie close together, and the panel collects them with their delivery window and amount. Once the trip has a courier, the same list turns into stops with an ETA for each.',
            'From then on the trip reads itself: the pin turns green when the order is delivered, the next one turns yellow, and the counter shows how many stops are left.')) +
   chapter("One courier, two screens", DUO + _cap("The courier app, the courier’s card, the dispatch panel") +

@@ -448,6 +448,9 @@ html.vt .item.gl-on .asset video{opacity:1!important}
   .asset,.early .asset{position:relative;left:0!important;width:100%;height:auto;aspect-ratio:449/280}
   .txt,.early .txt{position:static;width:auto;margin-top:18px;padding:0 20px}
   .ttl,.early .ttl{font-size:38px}
+  .row.l .ttl{display:block}
+  .row.l .ttl .ar svg{left:auto;right:0;transform:translateX(-110%)}
+  .row.l.hov .ttl .ar svg,.row.l .ttl .ar svg:is(.hov *){transform:none}
   .meta,.early .meta{margin-top:12px}
   .early{margin:0;display:block}.early>.side{display:none}.early .grid3{display:block}
   .recs{padding:48px 0 0;margin-top:0}.recs .grid{grid-template-columns:1fr;row-gap:64px}.recs .rn{font-size:22px}
@@ -794,6 +797,10 @@ vs.forEach(function(v){io.observe(v)})})();
 (function(){var ps=[].slice.call(document.querySelectorAll(".phs video,.pair video"));if(!ps.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});
 ps.forEach(function(v){io.observe(v)})})();
+/* iPhone в режиме энергосбережения не запускает видео сам: запускаем по касанию */
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+["touchend","click"].forEach(function(ev){addEventListener(ev,function(){[].forEach.call(document.querySelectorAll(".vshot video,.phs video,.pair video"),function(v){
+ if(!v.paused)return;var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){var p=v.play();if(p&&p.catch)p.catch(function(){})}})},{passive:true})})})();
 </script>
 </body>
 </html>
