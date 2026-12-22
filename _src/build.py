@@ -1337,7 +1337,7 @@ SC_CSS = ('<style>.phs{display:grid;grid-template-columns:repeat(var(--n,4),1fr)
   '.ovl{position:relative}.ovl .big img{display:block;width:100%;height:auto}.ovl .card{position:absolute;right:calc(-24*var(--u));bottom:calc(-40*var(--u));width:30%}.ovl .card img{display:block;width:100%;height:auto;box-shadow:none!important;filter:drop-shadow(0 18px 36px rgba(0,0,0,.25))}'
   '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
 def _ph(f, a, c):
-    m = ('<video src="v/sweed-p-%s.mp4?v=3" poster="v/sweed-p-%s.jpg?v=3" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video>' % (f[2:], f[2:], esc(a))) if f.startswith("v:") else ('<img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async">' % (f, esc(a)))
+    m = ('<video src="v/sweed-p-%s.mp4?v=4" poster="v/sweed-p-%s.jpg?v=4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video>' % (f[2:], f[2:], esc(a))) if f.startswith("v:") else ('<img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async">' % (f, esc(a)))
     return '<figure>%s<figcaption class="lbl gray">%s</figcaption></figure>' % (m, esc(c))
 def _phones(items, n=4, cls=""):
     return ('<div class="phs %s" style="--n:%d">' % (cls, n)) + "".join(_ph(*i) for i in items) + '</div>'
