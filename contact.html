@@ -311,7 +311,7 @@ html{scroll-behavior:smooth}
 .chap{display:grid;grid-template-columns:calc(250*var(--u)) 1fr;column-gap:calc(60*var(--u));margin:calc(120*var(--u)) var(--m) 0;align-items:start}
 .chap .ct{position:sticky;top:calc(var(--hh) + 24px)}
 .chap .ct h3{font-family:var(--serif);font-weight:400;font-size:max(22px,calc(20*var(--u)));line-height:1.02;letter-spacing:-.005em;margin-top:.45em;text-wrap:balance}
-.pull{font-family:var(--grot);font-weight:700;font-size:max(18px,calc(14.5*var(--u)));line-height:1.22;letter-spacing:-.012em;max-width:26em;margin-bottom:max(16px,calc(20*var(--u)));text-wrap:balance}
+.pull{font-family:var(--grot);font-weight:700;font-size:max(18px,calc(14.5*var(--u)));line-height:1.22;letter-spacing:-.012em;max-width:46em;margin-bottom:max(16px,calc(20*var(--u)));text-wrap:pretty}
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(8*var(--u));margin-top:calc(40*var(--u))}
 .shots.c3{grid-template-columns:repeat(3,1fr)}
 .shots.c5{grid-template-columns:repeat(5,1fr)}
@@ -791,7 +791,7 @@ function pick(){var best=null,br=.6;vs.forEach(function(v){var r=ratio.get(v)||0
  if(cur){try{cur.currentTime=0}catch(e){}var p=cur.play();if(p&&p.catch)p.catch(function(){})}}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){ratio.set(e.target,e.intersectionRatio)});pick()},{threshold:[0,.2,.4,.6,.7,.8,.9,1]});
 vs.forEach(function(v){io.observe(v)})})();
-(function(){var ps=[].slice.call(document.querySelectorAll(".phs video"));if(!ps.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+(function(){var ps=[].slice.call(document.querySelectorAll(".phs video,.pair video"));if(!ps.length||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});
 ps.forEach(function(v){io.observe(v)})})();
 </script>

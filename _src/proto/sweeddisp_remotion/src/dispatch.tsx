@@ -13,29 +13,35 @@ const Panel: React.FC<{children: React.ReactNode}> = ({children}) => <div style=
 const MapL: React.FC<{children: React.ReactNode}> = ({children}) => <svg style={{position: 'absolute', left: 0, top: 126}} width={2298} height={H - 126} viewBox={`0 126 2298 ${H - 126}`}>{children}</svg>;
 const LOOP1: P[] = [[600, 358], [600, 820], [261, 820], [261, 358], [600, 358]], LOOP2: P[] = [[941, 587], [1283, 587], [1283, 820], [941, 820], [941, 587]], LOOP3: P[] = [[430, 1051], [773, 1051], [773, 1507], [430, 1507], [430, 1051]];
 const loop = (p: P[], t: number, d: number, o = 0) => at(p, (((t / d + o) % 1) + 1) % 1 * len(p));
-const Rest: React.FC<{t: number; d: number; o: number}> = ({t, d, o}) => <>
+const Shade = () => <div style={{position: 'absolute', inset: 0, borderRadius: 32, boxShadow: '0 30px 60px rgba(0,0,0,.34)'}} />;
+const Rest: React.FC<{t: number; d: number; o: number; blue?: boolean}> = ({t, d, o, blue = true}) => <>
   <Pin x={172} y={280} f="#fff" o={o} /><Pin x={892} y={310} f={C.b} o={o} /><Pin x={1516} y={544} f="#fff" o={o} /><Pin x={1196} y={708} f="#fff" o={o} />
   <Pin x={312} y={716} f={C.k} o={o} /><Pin x={92} y={796} f={C.k} o={o} /><Pin x={444} y={828} f={C.k} o={o} /><Pin x={214} y={1600} f={C.g} o={o} /><Pin x={1860} y={1660} f={C.r} o={o} /><Pin x={2158} y={1398} f={C.k} ch="?" o={o} />
   <g opacity={o}><circle cx={934} cy={764} r={40} fill={C.k} /><text x={934} y={772} textAnchor="middle" fontFamily="Mont" fontWeight={600} fontSize={22} fill="#fff">12</text></g>
   <Sq x={86} y={484} f={C.g} o={o} /><Sq x={2076} y={914} f="#fff" o={o} />
-  {[[LOOP1, C.y, 0], [LOOP2, C.b, .3], [LOOP3, C.y, .55]].map(([p, f, q], i) => { const [x, y] = loop(p as P[], t, d, q as number); return <Sq key={i} x={x} y={y} f={f as string} o={o} />; })}</>;
+  {[[LOOP1, C.y, 0], [LOOP2, C.b, .3], [LOOP3, C.y, .55]].filter((_, i) => blue || i !== 1).map(([p, f, q], i) => { const [x, y] = loop(p as P[], t, d, q as number); return <Sq key={i} x={x} y={y} f={f as string} o={o} />; })}</>;
 
 /* 1. a problem comes to the dispatcher */
 const RA: P[] = [[1113, 1279], [1560, 1279], [1795, 1279], [1795, 1507], [1283, 1507], [1283, 1279], [1420, 1279]];
-export const Alert: React.FC = () => { const t = useT();
-  const z = k(t, 1.3, 2.9) * (1 - k(t, 11, 12.8)), stop = 2.4, go = 10.2;
-  const d0 = 307, dStop = 447; // along RA: starts at x=1420
-  const d = t < stop ? mix(d0, dStop, k(t, 0, stop, x => 1 - (1 - x) ** 1.6)) : dStop + (len(RA) - dStop) * k(t, go, 14.1, x => x * x * .35 + x * .65);
-  const [x, y] = at(RA, d), em = k(t, stop, stop + .35) * (1 - k(t, 9.7, 10.1)), row = k(t, 2.75, 3.4, OUT) * (1 - k(t, 9.8, 10.5)), sel = k(t, 4.75, 5.15) * (1 - k(t, 9.2, 9.7)), pop = k(t, 5.1, 5.75, OUT) * (1 - k(t, 9.1, 9.5));
-  const o = mix(1, .32, sel), cx = mix(1980, 2560, k(t, 3.4, 4.5)) + (2080 - 2560) * k(t, 6.2, 7.6), cy = mix(980, 384, k(t, 3.4, 4.5)) + (1180 - 384) * k(t, 6.2, 7.6);
-  return <Stage z={z} t={t} keys={[[0, 860, 560, 1160], [4.1, 1720, 190, 1160], [5.9, 980, 330, 1160], [10.4, 860, 560, 1160]]}><Base /><MapL><Rest t={t} d={14} o={o} /><Pin x={1200} y={1262} f={C.g} o={1} /><Pin x={1845} y={1440} f="#fff" /><Pin x={1500} y={1490} f="#fff" /><Home x={1113} y={1279} />
-    <Line p={RA} from={dStop} to={dStop + (447 + 235 + 228 + 300 - 447) * k(t, 5.1, 6, OUT) * (sel > 0 ? 1 : 0)} c="#fff" w={10} o={sel} /><Line p={RA} to={dStop * k(t, 4.8, 5.5, OUT)} c={C.g} w={10} o={sel} />
-    <Sq x={x} y={y} f={col(em, C.y, C.r)} ring={em > .2 ? (t - stop) * .62 : -1} s={1 + .25 * press(t, stop + .15)} /></MapL>
-    {pop > 0 && <div style={{position: 'absolute', left: x - 320, top: y - 40 - 824, opacity: k(t, 5.1, 5.5, x => x) * (1 - k(t, 9.1, 9.5, x => x)), scale: String(mix(.94, 1, pop)), transformOrigin: '50% 100%', filter: 'drop-shadow(0 24px 44px rgba(0,0,0,.28))'}}><Card to="emerg" bar={k(t, 5.3, 6.6)} /></div>}
-    <Panel><Head t="Alerts" n={t > 2.85 && t < 9.95 ? '3' : '2'} bg={C.r} c="#fff" s={1 + .28 * press(t, 2.95)} />
-      <Row icon={<SqI f={C.r} />} a="Ralph Edwards" b="emergency" d="Mechanical issue" n="2/6" open={row} hi={sel} hov={k(t, 4.2, 4.4)} />
+export const ALERT_D = 16.2;
+export const Alert: React.FC<{wide?: boolean}> = ({wide}) => { const t = useT();
+  const z = wide ? 0 : k(t, 1.3, 2.9) * (1 - k(t, 14.7, 16.1)), stop = 2.4;
+  const d = 307 + 140 * k(t, 0, stop, x => 1 - (1 - x) ** 1.6), [x, y] = at(RA, d), em = k(t, stop, stop + .35), row = k(t, 2.75, 3.4, OUT), sel = k(t, 4.75, 5.15) * (1 - k(t, 9.2, 9.7)), pop = k(t, 5.1, 5.75, OUT) * (1 - k(t, 9.1, 9.5));
+  // the roving van: same card, another state
+  const [bx, by] = loop(LOOP2, t, ALERT_D, 1 - 10.3 / ALERT_D), bs = k(t, 11, 11.4) * (1 - k(t, 14.4, 14.8)), bp = k(t, 11.1, 11.75, OUT) * (1 - k(t, 14.3, 14.7));
+  const o = mix(1, .32, Math.max(sel, bs));
+  const m1 = k(t, 3.4, 4.5), m2 = k(t, 6.2, 7.6), m3 = k(t, 9.4, 10.9), m4 = k(t, 11.5, 12.7);
+  const cx = mix(mix(mix(mix(1980, 2560, m1), 2080, m2), bx + 6, m3), 1760, m4), cy = mix(mix(mix(mix(980, 384, m1), 1180, m2), by + 8, m3), 1010, m4);
+  return <Stage z={z} t={t} keys={[[0, 860, 560, 1160], [4.1, 1720, 190, 1160], [5.9, 980, 330, 1160], [10.6, 540, 440, 1160], [15.9, 860, 560, 1160]]}><Base /><MapL><Rest t={t} d={ALERT_D} o={o} blue={false} /><Pin x={1200} y={1262} f={C.g} o={mix(1, .32, bs)} /><Pin x={1845} y={1440} f="#fff" o={mix(1, .32, bs)} /><Pin x={1500} y={1490} f="#fff" o={mix(1, .32, bs)} /><Home x={1113} y={1279} />
+    <Line p={RA} from={447} to={447 + 763 * k(t, 5.1, 6, OUT)} c="#fff" w={10} o={sel} /><Line p={RA} to={447 * k(t, 4.8, 5.5, OUT)} c={C.g} w={10} o={sel} />
+    <Sq x={bx} y={by} f={C.b} o={mix(1, .32, sel)} s={1 + .25 * press(t, 11)} />
+    <Sq x={x} y={y} f={col(em, C.y, C.r)} ring={em > .2 ? (t - stop) * .5 : -1} s={1 + .25 * press(t, stop + .15)} /></MapL>
+    {pop > 0 && <div style={{position: 'absolute', left: x - 320, top: y - 40 - 824, opacity: k(t, 5.1, 5.5, x => x) * (1 - k(t, 9.1, 9.5, x => x)), scale: String(mix(.94, 1, pop)), transformOrigin: '50% 100%'}}><Shade /><Card to="emerg" bar={k(t, 5.3, 6.6)} /></div>}
+    {bp > 0 && <div style={{position: 'absolute', left: bx - 320, top: by + 40, opacity: k(t, 11.1, 11.5, x => x) * (1 - k(t, 14.3, 14.7, x => x)), scale: String(mix(.94, 1, bp)), transformOrigin: '50% 0'}}><Shade /><Card to="rove" bar={k(t, 11.3, 12.6)} who={['DC', 'Devon', 'Carter']} /></div>}
+    <Panel><Head t="Alerts" n={t > 2.85 ? '3' : '2'} bg={C.r} c="#fff" s={1 + .28 * press(t, 2.95)} />
+      <Row icon={<SqI f={C.r} />} a="Ralph Edwards" b="emergency" d="Mechanical issue" n="2/6" open={row} hi={sel} hov={k(t, 4.2, 4.4) * (1 - k(t, 6.4, 6.8))} />
       <LateRow a="Jacob Jones" b="17 minutes pickup delay" /><LateRow a="Darrell Steward" b="17 minutes late delivery" n="3/5" /><div style={{height: 24}} /><Windows /></Panel>
-    <Cursor x={cx} y={cy} down={press(t, 4.7)} /></Stage>; };
+    <Cursor x={cx} y={cy} down={Math.max(press(t, 4.7), press(t, 11))} /></Stage>; };
 
 /* 2. a trip built from pins */
 const RB: P[] = [[1200, 1279], [1283, 1279], [1283, 1051], [1620, 1051], [1620, 1279], [1795, 1279], [1795, 1420]];

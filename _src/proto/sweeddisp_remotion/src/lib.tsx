@@ -14,7 +14,7 @@ export const Line: React.FC<{p: P[]; from?: number; to: number; c: string; w: nu
   const L = len(p); if (to - from <= .5) return null;
   return <polyline points={p.map(q => q.join(',')).join(' ')} fill="none" stroke={c} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" opacity={o} strokeDasharray={`${to - from} ${L * 2}`} strokeDashoffset={-from} />;
 };
-export const Fonts = () => <style>{[400, 500, 600, 700].map(w => `@font-face{font-family:Mont;font-weight:${w};src:url(${staticFile(`montserrat-latin-${w}-normal.woff2`)})}`).join('') + [600, 700].map(w => `@font-face{font-family:Spart;font-weight:${w};src:url(${staticFile(`spartan-latin-${w}-normal.woff2`)})}`).join('')}</style>;
+export const Fonts = () => <style>{[400, 500, 600, 700].map(w => `@font-face{font-family:Mont;font-weight:${w};src:url(${staticFile(`montserrat-latin-${w}-normal.woff2`)})}`).join('') + [400, 600, 700].map(w => `@font-face{font-family:Spart;font-weight:${w};src:url(${staticFile(`spartan-latin-${w}-normal.woff2`)})}`).join('')}</style>;
 
 export const Cursor: React.FC<{x: number; y: number; down?: number; s?: number}> = ({x, y, down = 0, s = 2.6}) => <div style={{position: 'absolute', left: x, top: y, zIndex: 50}}>
   <div style={{position: 'absolute', left: -34, top: -34, width: 68, height: 68, borderRadius: 99, background: 'rgba(20,20,15,.22)', scale: String(mix(.3, 1, down)), opacity: down * .9}} />
@@ -63,6 +63,7 @@ export const CARD: Record<string, CS> = {
   way: {pill: 'ON THE WAY', bg: C.y, fg: C.k, bd: C.y, line: '7 minutes late', segs: [[.3, C.g], [.21, C.y], [.21, GR], [.05, GR], [.2, GR]], a: '09:12 AM', b: 'ETA: 10:34 AM'},
   stop: {pill: 'STOPPED', bg: C.k, fg: '#fff', bd: '#9a9a96', line: '20 minutes in status', segs: [[1, C.k]], a: '10:33 AM', b: ''},
   emerg: {pill: 'EMERGENCY', bg: C.r, fg: '#fff', bd: C.r, line: '3 minutes in status', segs: [[1, C.r]], a: '10:04 AM', b: ''},
+  rove: {pill: 'ROVE', bg: C.b, fg: '#fff', bd: C.b, line: '12 minutes left', segs: [[1, C.b]], a: '10:04 AM', b: '10:46 AM'},
   ret: {pill: 'RETURNING', bg: C.g, fg: '#fff', bd: C.g, line: 'In time', segs: [[.3, C.g], [.21, C.g], [.21, C.g], [.05, C.g], [.2, C.y]], a: '09:12 AM', b: 'ETA: 10:34 AM'},
 };
 const CardTop: React.FC<{s: CS; x: number}> = ({s, x}) => <div style={{position: 'absolute', inset: 0}}>
@@ -71,9 +72,10 @@ const CardTop: React.FC<{s: CS; x: number}> = ({s, x}) => <div style={{position:
   <div style={{position: 'absolute', left: 32, right: 32, top: 224, height: 8, display: 'flex', gap: 8}}>{s.segs.map(([w, c], i) => <div key={i} style={{flex: `${w * 100} 0 0`, borderRadius: 4, background: GR, overflow: 'hidden', border: c === C.k ? '2px solid #9a9a96' : undefined, boxSizing: 'border-box'}}>{c !== C.k && <div style={{height: '100%', width: `${100 * k(x, i / s.segs.length * .7, i / s.segs.length * .7 + .3 + .7 / s.segs.length * .6, OUT)}%`, background: c, borderRadius: 4}} />}</div>)}</div>
   <div style={{...T, position: 'absolute', left: 32, top: 248, color: '#fff'}}>{s.a}</div><div style={{...T, position: 'absolute', right: 32, top: 248, color: '#fff'}}>{s.b}</div></div>;
 // from -> to with x 0..1
-export const Card: React.FC<{from?: string; to: string; x?: number; bar?: number; sq?: boolean}> = ({from, to, x = 1, bar = 1}) => <div style={{position: 'relative', width: 640, height: 824, borderRadius: 32, overflow: 'hidden', background: C.k}}>
+export const Card: React.FC<{from?: string; to: string; x?: number; bar?: number; who?: [string, string, string]}> = ({from, to, x = 1, bar = 1, who}) => <div style={{position: 'relative', width: 640, height: 824, borderRadius: 32, overflow: 'hidden', background: C.k}}>
   <Img src={staticFile('sweed-cp-way.png')} style={{position: 'absolute', left: 0, top: 0, width: 640}} />
   {(to === 'idle' || from === 'idle') && <Img src={staticFile('sweed-cp-idle.png')} style={{position: 'absolute', left: 0, top: 0, width: 640, opacity: to === 'idle' ? k(x, .2, .9) : 1 - k(x, .2, .9)}} />}
   <div style={{position: 'absolute', left: 400, right: 3, top: 3, height: 120, background: '#13130e'}} /><div style={{position: 'absolute', left: 3, right: 3, top: 160, height: 136, background: '#13130e'}} />
+  {who && <div style={{position: 'absolute', left: 3, top: 3, width: 400, height: 124, background: '#13130e'}}><div style={{...T, position: 'absolute', left: 25, top: 25, width: 86, height: 86, lineHeight: '86px', borderRadius: 99, background: '#3b3b37', color: '#8f8f8a', textAlign: 'center', fontSize: 32}}>{who[0]}</div><div style={{...T, position: 'absolute', left: 141, top: 28, color: '#fff', fontWeight: 600, fontSize: 32, lineHeight: '40px'}}>{who[1]}<br />{who[2]}</div></div>}
   {from && x < 1 && <div style={{position: 'absolute', inset: 0, opacity: 1 - k(x, 0, .45), translate: `0 ${-10 * x}px`}}><CardTop s={CARD[from]} x={1} /></div>}
   <div style={{position: 'absolute', inset: 0, opacity: from ? k(x, .35, 1) : 1, translate: `0 ${from ? 12 * (1 - x) : 0}px`}}><CardTop s={CARD[to]} x={bar} /></div></div>;
