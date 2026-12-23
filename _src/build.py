@@ -1379,7 +1379,7 @@ FLOW = ("""<style>.fl{margin-top:calc(8*var(--u));background:rgba(255,255,255,.4
 .fl.js .st:not(.now) .cd{opacity:.4}.fl.js .now .cd{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.07)}.fl.js .now .cd::before{background:var(--c)}
 .fl .ml{position:relative}.fl .ml i{position:absolute;left:50%;top:42px;width:12px;height:12px;margin:-6px 0 0 -6px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid var(--c);z-index:1}
 .fl .ml em{position:absolute;left:0;right:0;top:64px;text-align:center;font:500 var(--lbs)/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#86857f;transition:color .4s ease,opacity .4s ease;z-index:1}.fl.js .st:not(.now) .ml em{color:#b3b1ab}.fl.js .now .ml em{color:#000}
-.fl .rd{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.fl .rd .a{stroke:#fff;stroke-width:9}.fl .rd .b{stroke:#b9b7b0;stroke-width:1.6;stroke-dasharray:.1 6}.fl .rd .d{stroke-width:4}
+.fl .rd{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.fl .rd .b{stroke:#a9a7a0;stroke-width:2;stroke-dasharray:.1 6.5}.fl .rd .d{stroke-width:4}
 .fl .vn{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border:3px solid #111;border-radius:4px;z-index:2;transition:background .5s ease;visibility:hidden}.fl.js .vn{visibility:visible}
 @media (max-width:700px){.fl{padding:18px 14px 20px}.fl .ln.b{display:none}.fl .ln .mob{display:flex}.fl .g{grid-template:none/1fr;gap:14px;margin:14px 0 0}
 .fl .st{grid-row:auto;grid-template:22px auto/104px 44px minmax(0,1fr);gap:0;align-items:center}.fl .fph{grid-area:2/1;align-self:center;width:104px}.fl .ds{grid-area:2/3;align-self:center}
@@ -1395,7 +1395,7 @@ const mk=(c,d,st)=>{const p=document.createElementNS(NS,"path");p.setAttribute("
 const leg=(a,b,k)=>{const m=matchMedia("(max-width:700px)").matches,s=k%2?-1:1,w=m?8:15,r=m?6:8;if(m){const y1=a.y+(b.y-a.y)*.22,y2=a.y+(b.y-a.y)*.5;const x=a.x+s*w;return `M${a.x} ${a.y}V${y1-r}Q${a.x} ${y1} ${a.x+s*w/2} ${y1}T${x} ${y1+r}V${y2-r}Q${x} ${y2} ${a.x+s*w/2} ${y2}T${a.x} ${y2+r}V${b.y}`}
 const x1=a.x+(b.x-a.x)*.3,x2=a.x+(b.x-a.x)*.7,y=a.y-s*w;return `M${a.x} ${a.y}H${x1-r}Q${x1} ${a.y} ${x1} ${a.y-s*w/2}T${x1+r} ${y}H${x2-r}Q${x2} ${y} ${x2} ${a.y-s*w/2}T${x2+r} ${a.y}H${b.x}`};
 const put=q=>{pos=q;const k=Math.min(N-2,Math.floor(q)),f=q-k;legs.forEach((l,n)=>{const t=n<k?1:n===k?f:0;l.p.style.strokeDasharray=l.n*t+" "+(l.n+20);l.p.style.opacity=t>0?1:0});const p=legs[k].p.getPointAtLength(legs[k].n*f);V.style.transform=`translate(${p.x}px,${p.y}px)`};
-const draw=()=>{const g=G.getBoundingClientRect(),P=S.map(s=>{const r=s.querySelector(".ml i").getBoundingClientRect();return{x:r.left+r.width/2-g.left,y:r.top+r.height/2-g.top}});R.innerHTML="";const D=P.slice(1).map((p,k)=>leg(P[k],p,k));D.forEach(d=>mk("a",d));D.forEach(d=>mk("b",d));legs=D.map((d,k)=>{const p=mk("d",d,C[k]);return{p,n:p.getTotalLength()}});put(pos)};
+const draw=()=>{const g=G.getBoundingClientRect(),P=S.map(s=>{const r=s.querySelector(".ml i").getBoundingClientRect();return{x:r.left+r.width/2-g.left,y:r.top+r.height/2-g.top}});R.innerHTML="";const D=P.slice(1).map((p,k)=>leg(P[k],p,k));D.forEach(d=>mk("b",d));legs=D.map((d,k)=>{const p=mk("d",d,C[k]);return{p,n:p.getTotalLength()}});put(pos)};
 draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const mark=()=>{S.forEach((s,k)=>s.classList.toggle("now",k===i));V.style.background=C[i]};
@@ -1407,7 +1407,7 @@ new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!tm&&!raf)tm=s
 # desktop and phone versions of one clip: the source is picked before the video loads
 def _rvid(n, label, ar, arm, bg):
     return ('<div class="vshot" style="margin-top:0"><video class="rv" data-v="v/%s" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s" style="--ar:%s;--arm:%s;background:%s"></video>'
-            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=6";v.src=s+".mp4?v=6"})(document.currentScript.previousElementSibling)</script>'
+            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=7";v.src=s+".mp4?v=7"})(document.currentScript.previousElementSibling)</script>'
             '<noscript><img src="v/%s.jpg" alt="%s" style="display:block;width:100%%;height:auto"></noscript></div>') % (n, esc(label), ar, arm, bg, n, esc(label))
 RV_CSS = '<style>.vshot video.rv{aspect-ratio:var(--ar)}@media (max-width:700px){.vshot video.rv{aspect-ratio:var(--arm)}}</style>'
 DUO = RV_CSS + _rvid("sweed-duo", "One courier in five states: the courier app, the courier’s card in Dispatch and the dispatch panel change together", "2000/1126", "1000/1040", "#124e52")
@@ -1432,7 +1432,7 @@ MAPS = (MK_CSS + SC_CSS +
                 'This case is the dispatcher’s map. Most of the work was turning live positions into states a person reads at a glance: where a van is, whether it runs late, what it carries, when it is back and what needs a human right now.')) +
         '<div style="margin-top:calc(48*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~800", "Stores (estimate)", ""), ("+15%", "Delivery orders in 2025", "")], "three") + '</div>', "Case study") + LIVEMAP +
   chapter("How a dispatcher follows a courier", FLOW +
-      _txt('A courier and a dispatcher work on the same trip from two screens. Whatever happens to the courier shows up on the dispatcher’s map in the same color: the route, the delay, a problem, the minutes left on the way back. It works the other way too: when the dispatcher sends a van to rove a zone, the zone and a timer appear in the courier’s app.')) +
+      _txt('A courier and a dispatcher work on the same trip from two screens. Whatever happens to the courier shows up on the dispatcher’s map right away: the route, the delay, a problem, the minutes left on the way back. It works the other way too: when the dispatcher sends a van to rove a zone, the zone and a timer appear in the courier’s app.')) +
   chapter("A problem finds the dispatcher", _rvid("sweed-alert", "A van stops with a mechanical issue, an alert comes up on top of the panel, and one click opens the courier’s card and route on the map", "2000/1196", "2000/1196", "#d6e9da") + _cap("An emergency and a roving van: one card, two states") +
       _txt('With dozens of vans on the map nobody can watch each one. So a problem goes to the top of the panel by itself: an emergency, a late pickup, a late delivery. A click on the alert dims everything else, draws the route, done in green and left in white, and opens the courier’s card. The same card opens from any van on the map.',
            'On the map a square is a courier, a pin is an order and a green outline is a delivery zone, so the dispatcher can tell what stopped and where before reading a word. A yellow exclamation mark means a delay: a late pickup or a late delivery.')) +
@@ -1443,7 +1443,7 @@ MAPS = (MK_CSS + SC_CSS +
       _txt('The courier’s card in Dispatch and the courier’s own screen always show the same state: idle at the store, on the way and how late, stopped, in an emergency, or on the way back. The card turns the trip into one bar of stops, green for done, yellow for the current one, red in an emergency, with how much product and cash is in the car, because the state caps both.',
            'In the panel the courier moves between groups by state, so the list of drivers always answers who is free, who is driving and who needs help.')) +
   chapter("One visual language for the map", MARKERS +
-      _txt('Orders are pins, couriers are squares and zones are shapes, so the three never mix. Color says the status, a letter inside says ASAP or Express, and a badge says a person is needed. The same set runs through the filters, the legend, the lists and the courier app. On the live map above, vans stand in for the squares.')) +
+      _txt('Orders are pins, couriers are squares and zones are shapes, so the three never mix. Color says the status, a letter inside says ASAP or Express, and a badge says a person is needed. The same set runs through the filters, the legend and the lists. On the live map above, vans stand in for the squares.')) +
   chapter("Delivery orders grew every year", "%%GROWCH%%" + _txt("Delivery orders on the platform grew every year: by 10% in 2023, by 12% in 2024 and by 15% in 2025, mostly as new chains joined Sweed. These are platform-wide numbers, and the delivery product above is what every one of those orders went through."))
 )
 
@@ -1470,7 +1470,7 @@ def more_at(inner):
 COURIER = (
   study('<p class="state">Courier app maps: a whole shift on the map, from clock-in to the door</p>' +
         body(ps('The other half of delivery is the courier, who sees the same map from the street. Couriers had to stay inside the Sweed app, because the route, the manifest and the payment must stay in the system. I designed the app from clock-in to the signature at the door.',
-                'The map of the next stop is the main screen. Every state the dispatcher sees, late, stopped, returning or roving, the courier sees too, in the same colors.')) +
+                'The map of the next stop is the main screen. Every state the dispatcher sees, late, stopped, returning or roving, the courier sees too.')) +
         '<div style="margin-top:calc(48*var(--u))">' + nums([("1", "App from clock-in to the signature", ""), ("9", "Reasons a delivery can fail", ""), ("3", "Ways to pay at the door", "")], "three") + '</div>', "Case study") +
   chapter("The route is the screen", _phones([("v:map", "Order map: the courier moves along the route to the customer", "Next stop"), ("v:late", "A tap on the red alert opens the late order: customer, notes, Call and Chat", "7 minutes late"),
                                               ("v:stopped", "Order map under a yellow Trip stopped bar with Resume trip", "Trip stopped"), ("v:return", "The courier moves along the route back to the store under a green Trip completion bar", "Back to the store")]) +

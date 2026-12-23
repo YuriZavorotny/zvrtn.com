@@ -35,7 +35,7 @@ export const Alert: React.FC<{wide?: boolean}> = ({wide}) => { const t = useT();
   return <Stage z={z} t={t} keys={[[0, 860, 560, 1160], [4.1, 1720, 190, 1160], [5.9, 980, 330, 1160], [10.6, 540, 440, 1160], [15.9, 860, 560, 1160]]}><Base /><MapL><Rest t={t} d={ALERT_D} o={o} blue={false} /><Pin x={1200} y={1262} f={C.g} o={mix(1, .32, bs)} /><Pin x={1845} y={1440} f="#fff" o={mix(1, .32, bs)} /><Pin x={1500} y={1490} f="#fff" o={mix(1, .32, bs)} /><Home x={1113} y={1279} />
     <Line p={RA} from={447} to={447 + 763 * k(t, 5.1, 6, OUT)} c="#fff" w={10} o={sel} /><Line p={RA} to={447 * k(t, 4.8, 5.5, OUT)} c={C.g} w={10} o={sel} />
     <Sq x={bx} y={by} f={C.b} o={mix(1, .32, sel)} s={1 + .25 * press(t, 11)} />
-    <Sq x={x} y={y} f={col(em, C.y, C.r)} ring={em > .2 ? (t - stop) / 1.9 : -1} s={1 + .25 * press(t, stop + .15)} /></MapL>
+    <Sq x={x} y={y} f={col(em, C.y, C.r)} ring={em > .2 ? (t - stop) / 2.4 : -1} s={1 + .25 * press(t, stop + .15)} /></MapL>
     {pop > 0 && <div style={{position: 'absolute', left: x - 320, top: y - 40 - 824, opacity: k(t, 5.1, 5.5, x => x) * (1 - k(t, 9.1, 9.5, x => x)), scale: String(mix(.94, 1, pop)), transformOrigin: '50% 100%'}}><Shade /><Card to="emerg" bar={k(t, 5.3, 6.6)} /></div>}
     {bp > 0 && <div style={{position: 'absolute', left: bx - 320, top: by + 40, opacity: k(t, 11.1, 11.5, x => x) * (1 - k(t, 14.3, 14.7, x => x)), scale: String(mix(.94, 1, bp)), transformOrigin: '50% 0'}}><Shade /><Card to="rove" bar={k(t, 11.3, 12.6)} who={['DC', 'Devon', 'Carter']} /></div>}
     <Panel><Head t="Alerts" n={t > 2.85 ? '3' : '2'} bg={C.r} c="#fff" s={1 + .28 * press(t, 2.95)} />
