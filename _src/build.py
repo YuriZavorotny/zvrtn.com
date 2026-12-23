@@ -343,7 +343,8 @@ html{scroll-behavior:smooth}
 .shots:hover figure:not(:hover) img,.mq:hover figure:not(:hover) img,.ndaw:has(figure:hover) figure:not(:hover) img{filter:grayscale(1);opacity:.35}
 .ndaw figure{cursor:default}
 .cap{font-size:var(--lbs)}
-.cap{margin-top:calc(10*var(--u))}
+/* одна подпись на весь сайт: под картинкой, роликом, экраном и графиком; серая, var(--lbs), отступ 10 */
+.cap,.phs figcaption,.hb .cap,.ch .cap{font-size:var(--lbs);line-height:1.45;color:var(--gray);margin-top:max(10px,calc(10*var(--u)))}
 /* компактные карточки Juro */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);column-gap:calc(40*var(--u));row-gap:max(34px,calc(48*var(--u)));margin-top:max(24px,calc(36*var(--u)))}
 .qc{border-top:1px solid var(--line);padding-top:max(30px,calc(40*var(--u)));display:flex;flex-direction:column;gap:.5em}
@@ -1270,8 +1271,10 @@ HUDL_CSS = ('<style>.lm-hud{grid-template-columns:auto auto auto!important;gap:0
   '@media (max-width:700px){.lm-hud{gap:0 14px!important;max-width:calc(100% - 20px)}.lm-hud.open{z-index:4}.lm-hud .lg{gap:4px}.lm-hud .lg span{gap:5px}.lm-hud .lg svg{width:15px;height:19px}}</style>')
 LG_JS = ('<script>(function(){var h=document.querySelector(".lm-hud"),b=h&&h.querySelector(".lgb");if(!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)})})()</script>')
 LIVEMAP = HUDL_CSS + LIVEMAP + LG_JS
-def _blk(t, rows): return '<div><p class="lbl gray" style="margin:0 0 8px">%s</p>%s</div>' % (esc(t), _mk(rows))
-MARKERS = ('<style>.mkw{grid-template-columns:1fr!important;gap:calc(20*var(--u))!important}.mkw .mk{margin-bottom:0!important}.mkw .mk{grid-template-columns:repeat(5,1fr)!important;gap:16px 12px!important}.mkw .mk-i{flex-direction:column;align-items:flex-start;gap:7px}.mkw .mk-i .lbl{margin:0;line-height:1.25}@media (max-width:700px){.mkw{gap:28px!important}.mkw .mk{grid-template-columns:repeat(3,1fr)!important}}</style><div class="mkw">' +
+def _blk(t, rows): return '<div><p class="mkt">%s</p>%s</div>' % (esc(t), _mk(rows))
+MARKERS = ('<style>.mkw{display:flex!important;flex-direction:column;gap:max(38px,calc(38*var(--u)))!important}.mkw>div>.mkt{font-size:max(15px,calc(11.4*var(--u)));font-weight:500;line-height:1.2;color:#000;margin:0 0 max(16px,calc(14*var(--u)))}'
+  '.mkw .mk{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:max(12px,calc(11*var(--u))) 14px!important;margin:0!important}.mkw .mk-i{align-items:center;gap:9px}.mkw .mk-i svg{width:21px;height:27px}.mkw .mk-i .lbl{margin:0;font-size:var(--lbs);line-height:1.25;color:var(--gray)}'
+  '@media (max-width:700px){.mkw .mk{grid-template-columns:1fr 1fr!important}}</style><div class="mkw">' +
   _blk("Orders: pins", [(_pin("#111"), "Ready for dispatch"), (_pin(), "Scheduled"), (_pin("#111", txt="A"), "ASAP"), (_pin("#2ba9d8", txt="E"), "Express"),
            (_pin("#f5b641"), "Active"), (_pin("#22a25c"), "Delivered"), (_pin("#e23a4e"), "Failed"), (_pin("#111", txt="?"), "No time window"),
            (_pin(badge=True), "Needs attention"), (_CLU, "A group of orders")]) +
@@ -1337,12 +1340,12 @@ PULLS.update({"Delivery orders grew every year": "Each year grew faster than the
 PULLS.update({"Roving in a zone": "Not every order needs a planned route.", "At the door": "Every rule of the state is a step at the door, not a form."})
 SC_CSS = ('<style>.phs{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:calc(24*var(--u))}.phs figure{margin:0}'
   '.phs img,.phs video{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:560/1213;border-radius:5%/2.3%;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08);background:#fff}'
-  '.phs figcaption{margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dsk{display:grid;grid-template-columns:1fr 26%;gap:calc(24*var(--u));align-items:start}.dsk img{display:block;width:100%;height:auto}'
+  '.phs figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dsk{display:grid;grid-template-columns:1fr 26%;gap:calc(24*var(--u));align-items:start}.dsk img{display:block;width:100%;height:auto}'
   '.dsk .big img{aspect-ratio:1800/987;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}.wide img{display:block;width:100%;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}'
   '.pnl{padding:calc(56*var(--u)) calc(52*var(--u));background-size:cover;background-position:center}.pnl figcaption{color:rgba(255,255,255,.62)}.pnl.green{background-color:#0f3a2b;background-image:url(img/sweed-streets.jpg)}.pnl.teal{background-color:#124e52;background-image:url(img/sweed-streets-teal.jpg)}.pnl.navy{background:linear-gradient(160deg,#1d2350,#0d1030)}.pnl.white{background:#fff}.pnl img{box-shadow:0 2px 6px rgba(0,0,0,.18),0 24px 50px rgba(0,0,0,.28)}.pnl.white img{box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}'
   '.phs.stag figure:nth-child(even){margin-top:calc(56*var(--u))}.pcs{display:flex;justify-content:center;align-items:flex-start;gap:calc(40*var(--u))}.pcs img{display:block;height:auto}.pcs .col{width:30%;border-radius:8px}.pcs .pop{width:36%;margin-top:calc(60*var(--u));box-shadow:none!important;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}'
   '.ovl{position:relative}.ovl .big img{display:block;width:100%;height:auto}.ovl .card{position:absolute;right:calc(-24*var(--u));bottom:calc(-40*var(--u));width:30%}.ovl .card img{display:block;width:100%;height:auto;box-shadow:none!important;filter:drop-shadow(0 18px 36px rgba(0,0,0,.25))}'
-  '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.phs.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phs.tri figcaption{white-space:normal;font-size:9.5px;line-height:1.3;margin-top:8px}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
+  '@media (max-width:700px){.pnl{padding:26px 18px}.phs.stag figure:nth-child(even){margin-top:0}.pcs{gap:14px}.pcs .col{width:44%}.pcs .pop{width:52%;margin-top:20px}.ovl .card{position:static;width:70%;margin:18px auto 0}.phs{grid-template-columns:1fr 1fr;gap:18px 14px}.phs.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phs.tri figcaption{white-space:normal}.dsk{grid-template-columns:1fr}.dsk .pop{max-width:300px}}</style>')
 def _ph(f, a, c):
     m = ('<video src="v/sweed-p-%s.mp4?v=5" poster="v/sweed-p-%s.jpg?v=5" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s"></video>' % (f[2:], f[2:], esc(a))) if f.startswith("v:") else ('<img src="img/sweed-sc-%s.jpg" alt="%s" loading="lazy" decoding="async">' % (f, esc(a)))
     return '<figure>%s<figcaption class="lbl gray">%s</figcaption></figure>' % (m, esc(c))
@@ -1357,40 +1360,54 @@ def _wide(src, alt, ar):
 
 def _pnl(cls, inner): return '<div class="pnl %s">%s</div>' % (cls, inner)
 
-FL_STEPS = [("#f5b641", "On the way", "Starts the trip", "Six orders on board", "Sees the route", "And the time of return"),
-            ("#f5b641", "7 min late", "Runs late", "Stuck on stop 3", "Gets an alert", "On top of the panel"),
-            ("#e23a4e", "Emergency", "Calls for help", "Mechanical issue", "Opens the card", "Reason, place, contact"),
-            ("#2ba9d8", "Roving, 30 min", "Waits in a zone", "Takes orders nearby", "Sets the zone", "And watches the timer"),
-            ("#22a25c", "Back in 12 min", "Heads back", "All orders are done", "Plans the next trip", "Knows when the van is free")]
-_FI = {"c": '<svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#111"/><rect x="6.6" y="4" width="6.8" height="12" rx="1.6" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M9 13.6h2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>',
-       "d": '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x=".75" y=".75" width="18.5" height="18.5" rx="4.4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="4.4" y="5.2" width="11.2" height="7.4" rx="1.2" fill="none" stroke="#111" stroke-width="1.4"/><path d="M8 15.4h4" stroke="#111" stroke-width="1.4" stroke-linecap="round"/></svg>'}
-FLOW = ('<style>.fl{margin-top:calc(8*var(--u));background:rgba(255,255,255,.45);padding:calc(28*var(--u)) calc(28*var(--u)) calc(30*var(--u))}.fl .ln{display:flex;align-items:center;gap:9px;margin:0}.fl .ln svg{width:18px;height:18px;flex:none}'
-  '.fl .g{position:relative;display:grid;grid-template:auto 92px auto/repeat(5,1fr);gap:0 12px;margin:14px 0}.fl .st{display:grid;grid-row:1/4;grid-template-rows:subgrid}'
-  '.fl .cd{background:rgba(255,255,255,.6);border-radius:6px;padding:12px 13px 13px;transition:background .5s ease}.fl .cd b{display:block;font-weight:500;font-size:max(14px,calc(10.6*var(--u)));line-height:1.2}.fl .cd span{display:block;margin-top:4px;color:#86857f;font-size:max(12.5px,calc(9.4*var(--u)));line-height:1.28}'
-  '.fl.js .now .cd{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05)}'
-  '.fl .ml{position:relative}.fl .ml::before{content:"";position:absolute;left:-6px;right:-6px;top:35px;height:2px;background:#d3d1cb}.fl .st:first-child .ml::before{left:50%}.fl .st:nth-child(5) .ml::before{right:50%}'
-  '.fl .ml i{position:absolute;left:50%;top:31px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--c)}.fl .ml em{position:absolute;left:0;right:0;top:54px;text-align:center;font:400 max(10.5px,calc(8*var(--u)))/1.2 var(--mono);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#86857f;transition:color .4s ease}.fl.js .now .ml em{color:#000}'
-  '.fl .vn{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border:3.5px solid #111;border-radius:3px;z-index:2;transition:transform 1.15s cubic-bezier(.65,0,.35,1),background .6s ease .4s;visibility:hidden}.fl.js .vn{visibility:visible}'
-  '@media (max-width:700px){.fl{padding:18px 12px 14px}.fl .ln.b{display:none}.fl .ln.a{justify-content:space-between}.fl .ln.a span{display:none}.fl .ln.a .mob{display:flex!important;align-items:center;gap:8px}.fl .g{grid-template:none/1fr;gap:16px;margin:16px 0 0}.fl .st{grid-row:auto;grid-template:auto auto/1fr 44px 1fr;gap:7px 0;align-items:stretch}.fl .st>.cd:first-child{grid-area:2/1}.fl .st>.cd:last-child{grid-area:2/3}.fl .cd{padding:11px 11px 12px}.fl .ml{grid-area:1/1/3/4;pointer-events:none}'
-  '.fl .ml::before{left:50%!important;right:auto!important;margin-left:-1px;top:-16px;bottom:0;width:2px;height:auto}.fl .st:first-child .ml::before{top:18px}.fl .st:nth-child(5) .ml::before{bottom:34%}.fl .ml i{top:62%}.fl .ml em{top:0;left:50%;right:auto;translate:-50% 0;background:#f4f3f1;padding:1px 9px;font-size:10.5px;z-index:1}.fl .vn{width:18px;height:18px;margin:-9px 0 0 -9px}}'
-  '.fl .st>.cd:first-child{justify-self:center;align-self:end;box-sizing:border-box;width:min(100%,150px);aspect-ratio:3/4.3;border-radius:20px;padding-top:24px;position:relative}.fl .st>.cd:first-child::before{content:"";position:absolute;top:8px;left:50%;width:30px;height:4px;margin-left:-15px;border-radius:2px;background:#d3d1cb}'
-  '.fl .st>.cd:last-child{border-radius:5px;border-top:9px solid #dddbd5;align-self:start;box-sizing:border-box;min-height:96px}'
-  '@media (max-width:700px){.fl .ln.a .mob{margin-right:0}.fl .st{grid-template:20px auto/minmax(0,1fr) 30px minmax(0,1fr);gap:8px 0}.fl .st>.cd:first-child,.fl .st>.cd:last-child{align-self:center;justify-self:center;width:100%}.fl .st>.cd:first-child{width:76%}.fl .st>.cd:first-child{aspect-ratio:auto;min-height:154px;border-radius:18px;padding:22px 9px 11px}.fl .st>.cd:last-child{min-height:92px;padding:10px 10px 11px}}'
-  '@media (prefers-reduced-motion:reduce){.fl .vn{display:none}}</style>'
-  '<div class="fl" id="fl"><p class="lbl ln a"><b style="font-weight:400">Courier</b><b class="mob" style="display:none;font-weight:400">Dispatcher</b></p><div class="g">' +
-  "".join('<div class="st" style="--c:%s"><div class="cd"><b>%s</b><span>%s</span></div><div class="ml"><i></i><em>%s</em></div><div class="cd"><b>%s</b><span>%s</span></div></div>' % (c, esc(a), esc(a2), esc(l), esc(b), esc(b2)) for c, l, a, a2, b, b2 in FL_STEPS) +
-  '<div class="vn" aria-hidden="true"></div></div><p class="lbl ln b">Dispatcher</p></div>'
-  '<script>(()=>{const W=document.getElementById("fl");if(!W||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
-  'const G=W.querySelector(".g"),S=[...W.querySelectorAll(".st")],V=W.querySelector(".vn");let i=0,tm=0;'
-  'const show=()=>{S.forEach((s,k)=>s.classList.toggle("now",k===i));const d=S[i].querySelector(".ml i").getBoundingClientRect(),g=G.getBoundingClientRect();V.style.transform=`translate(${d.left+d.width/2-g.left}px,${d.top+d.height/2-g.top}px)`;V.style.background=S[i].style.getPropertyValue("--c")};'
-  'const go=()=>{i=(i+1)%S.length;show();tm=setTimeout(go,i===S.length-1?4200:2600)};'
-  'W.classList.add("js");show();addEventListener("resize",show);if(document.fonts)document.fonts.ready.then(show);'
-  'new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!tm)tm=setTimeout(go,1600)}else{clearTimeout(tm);tm=0}}),{threshold:.3}).observe(W)})();</script>')
+FL_STEPS = [("#f5b641", "On the way", "Starts<br>the trip", "Six orders<br>on board", "Sees the route", "And the time<br>of return"),
+            ("#e23a4e", "Emergency", "Calls<br>for help", "Mechanical<br>issue", "Opens the card", "Reason, place<br>and contact"),
+            ("#2ba9d8", "Roving, 30 min", "Waits<br>in a zone", "Takes orders<br>nearby", "Sets the zone", "And watches<br>the timer"),
+            ("#22a25c", "Back in 12 min", "Heads<br>back", "All orders<br>are done", "Plans ahead", "Knows when<br>the van is free")]
+_FI = {"c": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5H14V17H2Z"/><path d="M14 10H18.5L22 13.5V17H14Z"/><circle cx="7" cy="17.6" r="2.1" fill="#f4f3f1"/><circle cx="17.6" cy="17.6" r="2.1" fill="#f4f3f1"/></svg>',
+       "d": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14V12A8 8 0 0 1 20 12V14"/><path d="M4 13H7V19H5.5A1.5 1.5 0 0 1 4 17.5Z"/><path d="M20 13H17V19H18.5A1.5 1.5 0 0 0 20 17.5Z"/><path d="M19 19C19 21 17 21.5 13.5 21.5"/></svg>'}
+# телефон и окно: сверху полоса, у текущего шага она красится в цвет состояния, остальные шаги гаснут
+FLOW = ("""<style>.fl{margin-top:calc(8*var(--u));background:rgba(255,255,255,.45);padding:calc(26*var(--u)) calc(28*var(--u))}
+.fl .ln{display:flex;justify-content:space-between;margin:0;color:#000}.fl .ln span{display:flex;align-items:center;gap:9px}.fl .ln svg{width:20px;height:20px;flex:none}.fl .ln .mob{display:none}
+.fl .g{position:relative;display:grid;grid-template:auto 104px auto/repeat(4,1fr);gap:0 calc(14*var(--u));margin:calc(16*var(--u)) 0}.fl .st{display:grid;grid-row:1/4;grid-template-rows:subgrid}
+.fl .cd{position:relative;box-sizing:border-box;overflow:hidden;background:rgba(255,255,255,.75);transition:opacity .6s ease,box-shadow .6s ease,background .6s ease}
+.fl .cd::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bar);background:#dddbd5;transition:background .6s ease}
+.fl .cd b{display:block;font-weight:500;font-size:max(14px,calc(10.4*var(--u)));line-height:1.2}.fl .cd span{display:block;margin-top:5px;color:#86857f;font-size:max(12.5px,calc(9.2*var(--u)));line-height:1.3}
+.fl .fph{--bar:20px;justify-self:center;align-self:end;width:max(104px,calc(82*var(--u)));padding:31px 11px 15px;border-radius:18px}
+.fl .fph::after{content:"";position:absolute;top:8px;left:50%;width:26px;height:4px;margin-left:-13px;border-radius:2px;background:rgba(0,0,0,.22)}
+.fl .ds{--bar:11px;align-self:start;padding:24px 13px 15px;border-radius:6px}
+.fl.js .st:not(.now) .cd{opacity:.4}.fl.js .now .cd{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.07)}.fl.js .now .cd::before{background:var(--c)}
+.fl .ml{position:relative}.fl .ml i{position:absolute;left:50%;top:42px;width:12px;height:12px;margin:-6px 0 0 -6px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid var(--c);z-index:1}
+.fl .ml em{position:absolute;left:0;right:0;top:64px;text-align:center;font:500 var(--lbs)/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#86857f;transition:color .4s ease,opacity .4s ease;z-index:1}.fl.js .st:not(.now) .ml em{color:#b3b1ab}.fl.js .now .ml em{color:#000}
+.fl .rd{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.fl .rd .a{stroke:#fff;stroke-width:9}.fl .rd .b{stroke:#b9b7b0;stroke-width:1.6;stroke-dasharray:.1 6}.fl .rd .d{stroke-width:4}
+.fl .vn{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border:3px solid #111;border-radius:4px;z-index:2;transition:background .5s ease;visibility:hidden}.fl.js .vn{visibility:visible}
+@media (max-width:700px){.fl{padding:18px 14px 20px}.fl .ln.b{display:none}.fl .ln .mob{display:flex}.fl .g{grid-template:none/1fr;gap:14px;margin:14px 0 0}
+.fl .st{grid-row:auto;grid-template:22px auto/104px 44px minmax(0,1fr);gap:0;align-items:center}.fl .fph{grid-area:2/1;align-self:center;width:104px}.fl .ds{grid-area:2/3;align-self:center}
+.fl .ml{grid-area:1/1/3/4;align-self:stretch;pointer-events:none}.fl .ml i{left:126px;top:calc(50% + 11px)}.fl .ml em{left:126px;right:auto;top:2px;translate:-50% 0;background:#f4f3f1;padding:2px 9px}}
+@media (prefers-reduced-motion:reduce){.fl .vn{display:none}}</style>"""
+  '<div class="fl" id="fl"><p class="lbl ln a"><span>' + _FI["c"] + 'Courier</span><span class="mob">' + _FI["d"] + 'Dispatcher</span></p><div class="g"><svg class="rd" aria-hidden="true"></svg>' +
+  "".join('<div class="st" style="--c:%s"><div class="cd fph"><b>%s</b><span>%s</span></div><div class="ml"><i></i><em>%s</em></div><div class="cd ds"><b>%s</b><span>%s</span></div></div>' % (c, a, a2, esc(l), b, b2) for c, l, a, a2, b, b2 in FL_STEPS) +
+  '<div class="vn" aria-hidden="true"></div></div><p class="lbl ln b"><span>' + _FI["d"] + 'Dispatcher</span></p></div>'
+  """<script>(()=>{const W=document.getElementById("fl");if(!W)return;const G=W.querySelector(".g"),R=W.querySelector(".rd"),S=[...W.querySelectorAll(".st")],V=W.querySelector(".vn"),N=S.length,NS="http://www.w3.org/2000/svg";
+const C=S.map(s=>s.style.getPropertyValue("--c"));let legs=[],i=0,tm=0,raf=0,pos=0;
+const mk=(c,d,st)=>{const p=document.createElementNS(NS,"path");p.setAttribute("class",c);p.setAttribute("d",d);if(st)p.style.stroke=st;R.appendChild(p);return p};
+// путь идёт по кварталам: каждый отрезок делает один поворот в сторону, углы скруглены
+const leg=(a,b,k)=>{const m=matchMedia("(max-width:700px)").matches,s=k%2?-1:1,w=m?8:15,r=m?6:8;if(m){const y1=a.y+(b.y-a.y)*.22,y2=a.y+(b.y-a.y)*.5;const x=a.x+s*w;return `M${a.x} ${a.y}V${y1-r}Q${a.x} ${y1} ${a.x+s*w/2} ${y1}T${x} ${y1+r}V${y2-r}Q${x} ${y2} ${a.x+s*w/2} ${y2}T${a.x} ${y2+r}V${b.y}`}
+const x1=a.x+(b.x-a.x)*.3,x2=a.x+(b.x-a.x)*.7,y=a.y-s*w;return `M${a.x} ${a.y}H${x1-r}Q${x1} ${a.y} ${x1} ${a.y-s*w/2}T${x1+r} ${y}H${x2-r}Q${x2} ${y} ${x2} ${a.y-s*w/2}T${x2+r} ${a.y}H${b.x}`};
+const put=q=>{pos=q;const k=Math.min(N-2,Math.floor(q)),f=q-k;legs.forEach((l,n)=>{const t=n<k?1:n===k?f:0;l.p.style.strokeDasharray=l.n*t+" "+(l.n+20);l.p.style.opacity=t>0?1:0});const p=legs[k].p.getPointAtLength(legs[k].n*f);V.style.transform=`translate(${p.x}px,${p.y}px)`};
+const draw=()=>{const g=G.getBoundingClientRect(),P=S.map(s=>{const r=s.querySelector(".ml i").getBoundingClientRect();return{x:r.left+r.width/2-g.left,y:r.top+r.height/2-g.top}});R.innerHTML="";const D=P.slice(1).map((p,k)=>leg(P[k],p,k));D.forEach(d=>mk("a",d));D.forEach(d=>mk("b",d));legs=D.map((d,k)=>{const p=mk("d",d,C[k]);return{p,n:p.getTotalLength()}});put(pos)};
+draw();addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const mark=()=>{S.forEach((s,k)=>s.classList.toggle("now",k===i));V.style.background=C[i]};
+const go=()=>{tm=0;i=(i+1)%N;if(!i){put(0);mark();tm=setTimeout(go,2400);return}const a=i-1,t0=performance.now(),T=1500;let on=false;
+ const f=t=>{const x=Math.min(1,Math.max(0,(t-t0)/T)),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;put(a+e);if(x>.72&&!on){on=true;mark()}if(x<1)raf=requestAnimationFrame(f);else{raf=0;tm=setTimeout(go,i===N-1?3600:2400)}};raf=requestAnimationFrame(f)};
+W.classList.add("js");mark();
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!tm&&!raf)tm=setTimeout(go,1600)}else{clearTimeout(tm);tm=0;if(raf){cancelAnimationFrame(raf);raf=0;put(i);mark()}}}),{threshold:.3}).observe(W)})();</script>""")
 
 # desktop and phone versions of one clip: the source is picked before the video loads
 def _rvid(n, label, ar, arm, bg):
     return ('<div class="vshot" style="margin-top:0"><video class="rv" data-v="v/%s" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="%s" style="--ar:%s;--arm:%s;background:%s"></video>'
-            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=5";v.src=s+".mp4?v=5"})(document.currentScript.previousElementSibling)</script>'
+            '<script>(function(v){var s=v.dataset.v+(matchMedia("(max-width:700px)").matches?"-m":"");v.poster=s+".jpg?v=6";v.src=s+".mp4?v=6"})(document.currentScript.previousElementSibling)</script>'
             '<noscript><img src="v/%s.jpg" alt="%s" style="display:block;width:100%%;height:auto"></noscript></div>') % (n, esc(label), ar, arm, bg, n, esc(label))
 RV_CSS = '<style>.vshot video.rv{aspect-ratio:var(--ar)}@media (max-width:700px){.vshot video.rv{aspect-ratio:var(--arm)}}</style>'
 DUO = RV_CSS + _rvid("sweed-duo", "One courier in five states: the courier app, the courier’s card in Dispatch and the dispatch panel change together", "2000/1126", "1000/1040", "#124e52")
@@ -1876,7 +1893,7 @@ SR_CSS = """<style>
 .kv dt{font-family:var(--mono);font-weight:500;font-size:var(--lbl);text-transform:uppercase;letter-spacing:.04em;color:var(--gray);padding-top:.25em}
 .kv dd{margin:0;font-size:max(15.5px,calc(11*var(--u)));line-height:1.5}
 .kv dd.ai{border-left:2px solid #f5a524;padding-left:.8em}
-@media (max-width:700px){.quad{grid-template-columns:1fr 1fr;gap:8px}.pair{grid-template-columns:1366fr 368fr;gap:8px}.pair img.m,.pair video.m{order:2}.pair+.tap{display:block}.cb{column-gap:10px;max-width:none;grid-template-rows:minmax(190px,1fr) auto auto}.ch .cap{margin-top:14px}.cb i{width:100%%;min-width:0}.ch .n{font-size:12px}.track{padding:0;grid-template-columns:1fr 1fr;row-gap:24px;margin-top:56px}.kv{grid-template-columns:1fr;gap:.2em}.kv dd{margin-bottom:.8em}}
+@media (max-width:700px){.quad{grid-template-columns:1fr 1fr;gap:8px}.pair{grid-template-columns:1366fr 368fr;gap:8px}.pair img.m,.pair video.m{order:2}.pair+.tap{display:block}.cb{column-gap:10px;max-width:none;grid-template-rows:minmax(190px,1fr) auto auto}.cb i{width:100%%;min-width:0}.ch .n{font-size:12px}.track{padding:0;grid-template-columns:1fr 1fr;row-gap:24px;margin-top:56px}.kv{grid-template-columns:1fr;gap:.2em}.kv dd{margin-bottom:.8em}}
 </style>""".replace("%%", "%")
 
 SR_JS = """<script>(function(){var P=__P__,COL=['#f5b641','#8fb3ff'],M=[['interview','Interview'],['prototype','Prototype test'],['hypothesis','Hypothesis check']],
@@ -1909,7 +1926,7 @@ HB_CSS = ('<style>.hb{margin-top:calc(40*var(--u))}.hb-r{display:block;margin-to
   '.hb-t i{display:block;height:100%;width:var(--w);background:#000;border-radius:0 4px 4px 0;transform-origin:left center;transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}'
   '.hb.anim .hb-t i{transform:scaleX(0)}.hb.go .hb-t i{transform:none}'
   '.hb .v{position:absolute;left:calc(var(--w) + 12px);top:50%;translate:0 -50%;font-family:var(--mono);font-weight:500;font-size:max(15px,calc(12*var(--u)));font-variant-numeric:tabular-nums;font-style:normal}'
-  '.hb .cap{margin-top:calc(22*var(--u))}.hb .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>')
+  '.hb .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>')
 HB_JS = """<script>(function(){var f=document.querySelector('figure.hb');if(!f)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 f.classList.add('anim');var vs=[].slice.call(f.querySelectorAll('.v'));vs.forEach(function(e){e.textContent='+0%'});

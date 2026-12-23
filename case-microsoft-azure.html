@@ -324,7 +324,8 @@ html{scroll-behavior:smooth}
 .shots:hover figure:not(:hover) img,.mq:hover figure:not(:hover) img,.ndaw:has(figure:hover) figure:not(:hover) img{filter:grayscale(1);opacity:.35}
 .ndaw figure{cursor:default}
 .cap{font-size:var(--lbs)}
-.cap{margin-top:calc(10*var(--u))}
+/* одна подпись на весь сайт: под картинкой, роликом, экраном и графиком; серая, var(--lbs), отступ 10 */
+.cap,.phs figcaption,.hb .cap,.ch .cap{font-size:var(--lbs);line-height:1.45;color:var(--gray);margin-top:max(10px,calc(10*var(--u)))}
 /* компактные карточки Juro */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);column-gap:calc(40*var(--u));row-gap:max(34px,calc(48*var(--u)));margin-top:max(24px,calc(36*var(--u)))}
 .qc{border-top:1px solid var(--line);padding-top:max(30px,calc(40*var(--u)));display:flex;flex-direction:column;gap:.5em}
