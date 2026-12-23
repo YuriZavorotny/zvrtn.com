@@ -1436,10 +1436,20 @@ MORE_CSS = ('<style>.more{margin:calc(120*var(--u)) var(--m) 0;border-top:1px so
   '.more>summary .s{display:block;margin-top:10px}.more>summary .tg{white-space:nowrap}.more>summary .tg .c{display:none}.more[open]>summary .tg .o{display:none}.more[open]>summary .tg .c{display:inline}'
   '.more>summary:hover .t{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}.more .study{margin-left:0;margin-right:0}'
   '@media (max-width:700px){.more{margin:80px var(--m) 0}}</style>')
+MORE_JS = """<script>(function(){var d=document.getElementById("more"),stop=false;
+function go(){var t=document.getElementById(location.hash.slice(1));if(!t||!d.contains(t)||t===d)return;d.open=true;stop=false;
+ var f=function(){if(!stop)window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-90),behavior:"instant"})};
+ f();requestAnimationFrame(f);[150,500,1000,1800].forEach(function(m){setTimeout(f,m)});addEventListener("load",f,{once:true})}
+["wheel","touchstart","keydown","mousedown"].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true})});
+addEventListener("hashchange",go);go()})();</script>
+"""
 def more_at(inner):
     inner = inner.replace('<p class="lbl gray">Case study</p>', '<p class="lbl gray">More at Sweed</p>')
+    # прямые ссылки на свёрнутые кейсы: case-sweed.html#reports и #workflows
+    parts = inner.split('<section class="study">'); assert len(parts) == 3, len(parts)
+    inner = parts[0] + '<section class="study" id="reports">' + parts[1] + '<section class="study" id="workflows">' + parts[2]
     return (MORE_CSS + '  <details class="more" id="more">\n    <summary><span><span class="t">More at Sweed</span><span class="lbl gray s">Reports and dashboards · A/B testing with Sweed AI in Workflows</span></span>'
-            '<span class="lbl ul tg"><span class="o">Show</span><span class="c">Hide</span></span></summary>\n' + inner + '  </details>\n')
+            '<span class="lbl ul tg"><span class="o">Show</span><span class="c">Hide</span></span></summary>\n' + inner + '  </details>\n' + MORE_JS)
 COURIER = (
   study('<p class="state">Courier app maps: a whole shift on the map, from clock-in to the door</p>' +
         body(ps('The other half of delivery is the courier, who sees the same map from the street. Couriers had to stay inside the Sweed app, because the route, the manifest and the payment must stay in the system. I designed the app from clock-in to the signature at the door.',
