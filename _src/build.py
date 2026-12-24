@@ -24,7 +24,7 @@ CASES = [
       metric=["Client-to-contact conversion +23.5%", "94% of Premium subscribers on auto-renewal", "5+ A/B tests in 6 months"]),
  dict(slug="sweed", title="Sweed", role="Senior/Staff Product Designer", period="Dec 2023 – Mar 2026", video="v/sweed-cover-2.mp4", big=True,
       product="Delivery maps, dispatch and a courier app for regulated retail", link=("sweedpos.com", "https://www.sweedpos.com"),
-      metric=["Delivery orders +15% in 2025", "30+ retail chains", "~800 stores (estimate)"]),
+      metric=["Late deliveries 12% → 4%", "Delivery time −27%", "Order and route building time −56%"]),
  dict(slug="juro", title="Juro", role="Lead Product Designer", period="Sep 2020 – Dec 2023", video="v/juro.mp4", big=True,
       product="Self-serve monetization and contract editor, legal tech SaaS", link=("juro.com", "https://juro.com"),
       metric=["Trial to paid 23%", "Payments without a demo 26%", "Document import +29.5%"]),
@@ -211,6 +211,11 @@ img,video{display:block;max-width:100%%}
 .meta{margin-top:calc(16*var(--u))}
 .meta .mt{color:var(--gray)}
 .meta .dt + .mt{margin-top:.9em}
+/* на главной акцент на цифрах: метрики чёрные, роль и даты серые */
+.row .meta .role,.row .meta .dt{color:var(--gray)}
+.row .meta .mt{color:var(--ink)}
+/* на десктопе метрики прижаты к нижнему краю видео */
+@media (min-width:701px){.row .txt{height:calc(280*var(--u));display:flex;flex-direction:column}.row .meta{flex:1;display:flex;flex-direction:column}.row .meta .dt + .mt{margin-top:auto}}
 .item.gl-on .asset video{opacity:0}
 .asset video{transition:filter .45s,opacity .45s}
 @media (hover:hover){.stage:has(.item.hov) .item:not(.hov):not(.gl-on) .asset video{filter:grayscale(1);opacity:.38}}
@@ -1434,7 +1439,7 @@ MAPS = (MK_CSS + SC_CSS +
   study('<p class="state">Dispatch maps: following every van, its route and its delay live</p>' +
         body(ps('Cannabis delivery in the US is regulated: where a store may deliver, to whom, and with how much product and cash in the car has to be controlled and provable. I was the only designer on delivery in Sweed and designed the whole product, from zone settings to the courier at the door.',
                 'This case is the dispatcher’s map. Most of the work was turning live positions into states a person reads at a glance: where a van is, whether it runs late, what it carries, when it is back and what needs a human right now.')) +
-        '<div style="margin-top:calc(48*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~800", "Stores (estimate)", ""), ("+15%", "Delivery orders in 2025", "")], "three") + '</div>', "Case study") + LIVEMAP +
+        '<div style="margin-top:calc(48*var(--u))">' + nums([("12→4%", "Late deliveries", ""), ("−27%", "Delivery time", ""), ("−56%", "Time to build an order<br>and its route", "")], "three") + '</div>', "Case study") + LIVEMAP +
   chapter("How a dispatcher follows a courier", FLOW +
       _txt('A courier and a dispatcher work on the same trip from two screens. Whatever happens to the courier shows up on the dispatcher’s map right away: the route, the delay, a problem, the minutes left on the way back. It works the other way too: when the dispatcher sends a van to rove a zone, the zone and a timer appear in the courier’s app.')) +
   chapter("A problem finds the dispatcher", _rvid("sweed-alert", "A van stops with a mechanical issue, an alert comes up on top of the panel, and one click opens the courier’s card and route on the map", "2000/1196", "2000/1196", "#d6e9da") + _cap("An emergency and a roving van: one card, two states") +
@@ -1475,7 +1480,7 @@ COURIER = (
   study('<p class="state">Courier app maps: a whole shift on the map, from clock-in to the door</p>' +
         body(ps('The other half of delivery is the courier, who sees the same map from the street. Couriers had to stay inside the Sweed app, because the route, the manifest and the payment must stay in the system. I designed the app from clock-in to the signature at the door.',
                 'The map of the next stop is the main screen. Every state the dispatcher sees, late, stopped, returning or roving, the courier sees too.')) +
-        '<div style="margin-top:calc(48*var(--u))">' + nums([("1", "App from clock-in to the signature", ""), ("9", "Reasons a delivery can fail", ""), ("3", "Ways to pay at the door", "")], "three") + '</div>', "Case study") +
+        '<div style="margin-top:calc(48*var(--u))">' + nums([("30+", "Retail chains on the platform", ""), ("~800", "Stores (estimate)", ""), ("+15%", "Delivery orders in 2025", "")], "three") + '</div>', "Case study") +
   chapter("The route is the screen", _phones([("v:map", "Order map: the courier moves along the route to the customer", "Next stop"), ("v:late", "A tap on the red alert opens the late order: customer, notes, Call and Chat", "7 minutes late"),
                                               ("v:stopped", "Order map under a yellow Trip stopped bar with Resume trip", "Trip stopped"), ("v:return", "The courier moves along the route back to the store under a green Trip completion bar", "Back to the store")]) +
       _txt('The map of the next order is the main screen: only the route is in color, and Navigate and Info are the only buttons. The state of the trip sits on top: red when the courier runs late, yellow when the trip is stopped, green on the way back to the store. When an order is late, the customer, the notes and the chat are one tap away.',

@@ -192,6 +192,11 @@ img,video{display:block;max-width:100%}
 .meta{margin-top:calc(16*var(--u))}
 .meta .mt{color:var(--gray)}
 .meta .dt + .mt{margin-top:.9em}
+/* на главной акцент на цифрах: метрики чёрные, роль и даты серые */
+.row .meta .role,.row .meta .dt{color:var(--gray)}
+.row .meta .mt{color:var(--ink)}
+/* на десктопе метрики прижаты к нижнему краю видео */
+@media (min-width:701px){.row .txt{height:calc(280*var(--u));display:flex;flex-direction:column}.row .meta{flex:1;display:flex;flex-direction:column}.row .meta .dt + .mt{margin-top:auto}}
 .item.gl-on .asset video{opacity:0}
 .asset video{transition:filter .45s,opacity .45s}
 @media (hover:hover){.stage:has(.item.hov) .item:not(.hov):not(.gl-on) .asset video{filter:grayscale(1);opacity:.38}}
