@@ -2241,7 +2241,7 @@ def case(i):
     <div>
       <h1>{esc(c["title"])}</h1>
       {('<div class="links">%s</div>' % "".join(links)) if links else ""}
-      <p class="lbl rp">{esc(c["role"])}<br><span class="gray">{esc(c["period"])}</span></p>
+      <p class="lbl rp gray">{esc(c["role"])}<br>{esc(c["period"])}</p>
     </div>
     <article class="item"><div class="asset"><video src="{c["video"]}" poster="{c["video"][:-4]}.jpg" muted loop playsinline autoplay preload="auto"></video></div></article>
   </header>
