@@ -24,7 +24,7 @@ CASES = [
       link=("azure.microsoft.com", "https://azure.microsoft.com")),
  dict(slug="real-time-tech", title="Real Time Tech", role="Senior Product Designer", period="Oct 2017 – Oct 2019", years="2017–2019", video="v/webka.mp4",
       link=("webka.com", "https://webka.com")),
- dict(slug="it-test", title="IT Test", role="Lead UX/UI Designer", period="Dec 2015 – Oct 2017", years="2015–2017", video="v/freezio.mp4",
+ dict(slug="it-test", title="IT Test", role="Senior → Lead UX/UI Designer", period="Dec 2015 – Oct 2017", years="2015–2017", video="v/freezio.mp4",
       tint=[.975, .985, 1]),
  dict(slug="inter-rao", title="Inter RAO", role="UX/UI Designer", period="Feb 2013 – Dec 2015", years="2013–2015", video="v/inter-rao.mp4",
       link=("interrao.lt", "https://interrao.lt")),

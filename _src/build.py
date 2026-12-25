@@ -34,7 +34,7 @@ CASES = [
  dict(slug="real-time-tech", title="Real Time Tech", role="Senior Product Designer", period="Oct 2017 – Oct 2019", video="v/webka.mp4",
       product="Webka, live streaming with paid one-on-one sessions", link=("webka.com", "https://webka.com/air/3CZW98Zhk4"),
       stores=[("Google Play", "https://play.google.com/store/apps/details?id=com.webka.app"), ("App Store", "https://apps.apple.com/ru/app/webka-com/id1534358718?l=en-GB")]),
- dict(slug="it-test", title="IT Test", role="Lead UX/UI Designer", period="Dec 2015 – Oct 2017", video="v/streamdesk.mp4",
+ dict(slug="it-test", title="IT Test", role="Senior → Lead UX/UI Designer", period="Dec 2015 – Oct 2017", video="v/streamdesk.mp4",
       product="StreamDesk crypto exchange and Freezio skating app", link=("ittest-team.ru", "https://en.ittest-team.ru/")),
  dict(slug="inter-rao", title="Inter RAO", role="UX/UI Designer", period="Feb 2013 – Dec 2015", video="v/inter-rao.mp4",
       product="Mobile document management", link=("interrao.lt", "https://interrao.lt")),
@@ -1024,6 +1024,7 @@ def ul(*items): return "<ul>%s</ul>" % "".join("<li>%s</li>" % esc(i) for i in i
 def h3(t): return '<p class="h3">%s</p>' % esc(t)
 def qgroup(title, qs):
     q, w = qs[0]
+    w = w.split(", ", 1)[-1].split(" at ")[0]  # только должность, без имён и компаний
     return '<div class="qc"><p class="h3">%s</p><p class="js">%s</p><cite class="lbl gray">%s</cite></div>' % (esc(re.sub(r"^\d+\. ", "", title)), esc(q), esc(w))
 _pc = [0]
 def jobs(name, stories):
